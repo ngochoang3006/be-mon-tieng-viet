@@ -43,6 +43,18 @@ const ART_SONGS_DATA = [
     title: '🐸 Chú Ếch Con (カエルのうた)',
     notes: [0, 1, 2, 3, 2, 1, 0, -1, 2, 3, 4, 5, 4, 3, 2],
     labels: 'Đô - Rê - Mi - Pha - Mi - Rê - Đô • Mi - Pha - Son - La - Son - Pha - Mi'
+  },
+  {
+    id: 'motconvit',
+    title: '🦆 Một Con Vịt (Nhạc thiếu nhi Việt Nam)',
+    notes: [0, 0, 2, 4, 4, 5, 4, -1, 2, 4, 2, 0, 1, 1, 0],
+    labels: 'Đô - Đô - Mi - Son - Son - La - Son • Mi - Son - Mi - Đô - Rê - Rê - Đô'
+  },
+  {
+    id: 'canhathuongnhau',
+    title: '💖 Cả Nhà Thương Nhau (Nhạc thiếu nhi Việt Nam)',
+    notes: [0, 2, 4, 2, 4, 5, 4, -1, 4, 2, 1, 0, 1, 2, 0],
+    labels: 'Đô - Mi - Son - Mi - Son - La - Son • Son - Mi - Rê - Đô - Rê - Mi - Đô'
   }
 ];
 

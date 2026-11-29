@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sky11" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#f0fdf4"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="18" fill="url(#sky11)"/>
+  <rect x="0" y="246" width="640" height="114" fill="#86efac"/>
+  <!-- Recycle Yellow Bin & Green Organic Bin -->
+  <rect x="170" y="158" width="90" height="106" rx="10" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
+  <rect x="160" y="142" width="110" height="20" rx="6" fill="#eab308"/>
+  <circle cx="215" cy="212" r="20" fill="#fef9c3"/>
+  <rect x="380" y="158" width="90" height="106" rx="10" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+  <rect x="370" y="142" width="110" height="20" rx="6" fill="#16a34a"/>
+  <circle cx="425" cy="212" r="20" fill="#dcfce7"/>
+  <!-- Happy glowing Earth above -->
+  <circle cx="320" cy="86" r="44" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+  <path d="M292 78 Q314 60 336 74 Q326 98 302 96 Z" fill="#22c55e"/>
+  <path d="M332 96 Q348 84 356 102 Q342 118 326 112 Z" fill="#22c55e"/>
+  <path d="M308 100 Q320 112 332 100" stroke="#0f172a" stroke-width="2.5" fill="none"/>
+</svg>

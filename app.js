@@ -539,7 +539,7 @@ function initEventListeners() {
       requestAnimationFrame(() => {
         resizeCanvasToFit();
         clearCanvas();
-        drawLetterGuide(currentWordModal ? currentWordModal.word : '');
+        drawLetterGuide(getCanvasGuideWord());
         box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
@@ -658,7 +658,11 @@ function toggleAutoPlayList(btnEl, items, cardSelector, playFn) {
 // CHUYỂN CHẾ ĐỘ & RENDER CÁC MÀN HÌNH HỌC TẬP
 // ========================================================
 let phonicsShowStories = false;
+let phonicsShowSentences = false;
 let currentVnStoryIdx = 0;
+let currentAlphaFilter = 'all';
+let vnCanvasUpperCase = false;
+const VN_VOWELS_SET = new Set(['a', 'ă', 'â', 'e', 'ê', 'i', 'o', 'ô', 'ơ', 'u', 'ư', 'y']);
 
 function switchMode(mode) {
   if (explorerState.parentSettings?.focusHideGames && (mode === 'game' || mode === 'arcade')) {
@@ -673,6 +677,7 @@ function switchMode(mode) {
   currentMode = mode;
   currentLessonIdx = 0;
   phonicsShowStories = false;
+  phonicsShowSentences = false;
 
   document.body.classList.toggle('in-arcade-mode', mode === 'arcade');
   document.querySelectorAll('.mode-pill').forEach(btn => {
@@ -683,14 +688,14 @@ function switchMode(mode) {
   const msgs = {
     about: 'ℹ️ Giới thiệu: Tổng quan hệ thống học tập song ngữ Việt – Nhật Bảo Long!',
     vocab: '📖 Chế độ: Học từ mới (12 bài học cả năm Lớp 1)',
-    phonics: '🔤 Chế độ: Đánh vần (12 bài vần) & 6 Bài Đọc Hiểu HK2',
-    alphabet: '🔠 Bảng chữ cái, 11 Phụ âm ghép, 6 Thanh điệu & Chính tả',
+    phonics: '🔤 Chế độ: Đánh vần (12 bài), 12 Bài Đọc Hiểu & Luyện Câu Lớp 1',
+    alphabet: '🔠 29 Chữ cái (Nguyên âm/Phụ âm), 11 Phụ âm ghép, 8 Chính tả & Tư thế viết',
     dino: '🦖 Công viên Khủng Long (Ảnh chụp thực tế!)',
     dragons: '🐉 Chế độ: Vương Quốc Rồng Thần Của Bảo Long!',
     vehicles: '🚗 Ga Xe Cộ & Shinkansen (Ảnh chụp thực tế!)',
-    math: '🧮 Chế độ: Toán Lớp 1 (0–100, Sakura, 3D, cm, Giờ rưỡi & Lịch)',
-    science_life: '🌿 Chế độ: Tự nhiên & Đời sống / Seikatsuka (Trồng Asagao)',
-    ethics: '🌱 Chế độ: Đạo Đức Lớp 1 (12 Bài học & Tình huống)',
+    math: '🧮 Chế độ: Toán Lớp 1 KNTT 2026 (Tính 3 số, Lời văn, Vị trí, Hình 2D/3D)',
+    science_life: '🌿 Chế độ: Tự nhiên & Xã hội KNTT 2026 / Seikatsuka (7 Chủ đề)',
+    ethics: '🌱 Chế độ: Đạo Đức & HĐTN 2026 (13 Bài học & Công dân số 20-20-20)',
     arts_pe: '🎨 Chế độ: Âm nhạc (Đàn Pianica), Mỹ thuật & Thể dục',
     english: '🇬🇧 Chế độ: Tiếng Anh Lớp 1 (ABC & 8 Chủ đề)',
     japanese: '🇯🇵 Chế độ: Tiếng Nhật 小1 (Hiragana, Katakana, 80 Kanji & Truyện)',
@@ -708,7 +713,9 @@ function renderCurrentView() {
   const roadmapBox = document.getElementById('roadmapBox');
   const cardsContainer = document.getElementById('cardsContainer');
   const vnStoriesContainer = document.getElementById('vnStoriesContainer');
+  const vnSentencesContainer = document.getElementById('vnSentencesContainer');
   const btnToggleStories = document.getElementById('btnToggleVnStories');
+  const btnToggleSentences = document.getElementById('btnToggleVnSentences');
   const alphabetContainer = document.getElementById('alphabetContainer');
   const dinoContainer = document.getElementById('dinoContainer');
   const dragonContainer = document.getElementById('dragonContainer');
@@ -728,7 +735,9 @@ function renderCurrentView() {
   const phDecHost = document.getElementById('phonicsDecodableHost');
   if (phDecHost) phDecHost.style.display = 'none';
   if (vnStoriesContainer) vnStoriesContainer.style.display = 'none';
+  if (vnSentencesContainer) vnSentencesContainer.style.display = 'none';
   if (btnToggleStories) btnToggleStories.style.display = 'none';
+  if (btnToggleSentences) btnToggleSentences.style.display = 'none';
   alphabetContainer.style.display = 'none';
   if (dinoContainer) dinoContainer.style.display = 'none';
   if (dragonContainer) dragonContainer.style.display = 'none';
@@ -757,17 +766,32 @@ function renderCurrentView() {
     if (btnToggleStories) {
       btnToggleStories.style.display = 'inline-flex';
       btnToggleStories.classList.toggle('active-filter', phonicsShowStories);
-      btnToggleStories.innerHTML = phonicsShowStories ? '<span>🔤</span> Về 12 Bài Đánh Vần' : '<span>📖</span> 6 Bài Đọc Hiểu HK2';
+      btnToggleStories.innerHTML = phonicsShowStories ? '<span>🔤</span> Về 12 Bài Đánh Vần' : '<span>📖</span> 12 Bài Đọc Hiểu Lớp 1';
       btnToggleStories.onclick = () => {
         phonicsShowStories = !phonicsShowStories;
+        if (phonicsShowStories) phonicsShowSentences = false;
         window.soundMgr.playClick();
         renderCurrentView();
       };
     }
-    renderRoadmapHeader(PHONICS_LESSONS, 'TẬP ĐÁNH VẦN & ĐỌC HIỂU', 'Thử thách ghép vần');
+    if (btnToggleSentences) {
+      btnToggleSentences.style.display = 'inline-flex';
+      btnToggleSentences.classList.toggle('active-filter', phonicsShowSentences);
+      btnToggleSentences.innerHTML = phonicsShowSentences ? '<span>🔤</span> Về 12 Bài Đánh Vần' : '<span>✏️</span> Luyện Câu &amp; Dấu Câu (10)';
+      btnToggleSentences.onclick = () => {
+        phonicsShowSentences = !phonicsShowSentences;
+        if (phonicsShowSentences) phonicsShowStories = false;
+        window.soundMgr.playClick();
+        renderCurrentView();
+      };
+    }
+    renderRoadmapHeader(PHONICS_LESSONS, 'TẬP ĐÁNH VẦN, ĐỌC HIỂU & LUYỆN CÂU', 'Thử thách ghép vần');
     if (phonicsShowStories && vnStoriesContainer) {
       vnStoriesContainer.style.display = 'block';
       renderVnStoriesView();
+    } else if (phonicsShowSentences && vnSentencesContainer) {
+      vnSentencesContainer.style.display = 'block';
+      renderVnSentencesView();
     } else {
       cardsContainer.style.display = 'grid';
       renderLessonCards(PHONICS_LESSONS[currentLessonIdx].words, 'phonics');
@@ -894,6 +918,7 @@ function renderRoadmapHeader(lessonsList, tagLabel, challengeLabel) {
     tab.addEventListener('click', () => {
       currentLessonIdx = idx;
       phonicsShowStories = false;
+      phonicsShowSentences = false;
       window.soundMgr.playClick();
       renderCurrentView();
     });
@@ -933,10 +958,28 @@ function renderAlphabetView() {
   const alphaGrid = document.getElementById('alphabetGrid');
   alphaGrid.innerHTML = '';
 
-  ALPHABET_DATA.forEach(item => {
+  document.querySelectorAll('.alpha-filter-btn').forEach(btn => {
+    btn.classList.toggle('active-filter', btn.dataset.filter === currentAlphaFilter);
+    btn.onclick = () => {
+      currentAlphaFilter = btn.dataset.filter || 'all';
+      window.soundMgr.playClick();
+      renderAlphabetView();
+    };
+  });
+
+  const filteredAlpha = ALPHABET_DATA.filter(item => {
+    const isVowel = VN_VOWELS_SET.has(item.lower);
+    if (currentAlphaFilter === 'vowel') return isVowel;
+    if (currentAlphaFilter === 'consonant') return !isVowel;
+    return true;
+  });
+
+  filteredAlpha.forEach(item => {
+    const isVowel = VN_VOWELS_SET.has(item.lower);
     const card = document.createElement('div');
-    card.className = 'alpha-card';
+    card.className = `alpha-card ${isVowel ? 'is-vowel' : 'is-consonant'}`;
     card.innerHTML = `
+      <div class="alpha-type-tag ${isVowel ? 'vowel' : 'consonant'}">${isVowel ? 'Nguyên âm' : 'Phụ âm'}</div>
       <div class="alpha-letter">${item.char} ${item.lower}</div>
       <div class="alpha-phonetic-pill">"${item.phonetic}"</div>
       <div class="alpha-icon">${item.icon}</div>
@@ -979,7 +1022,7 @@ function renderAlphabetView() {
     btnAutoAlpha.onclick = () => {
       toggleAutoPlayList(
         btnAutoAlpha,
-        ALPHABET_DATA,
+        filteredAlpha,
         '#alphabetGrid .alpha-card',
         (item, done) => window.soundMgr.speakAlphabet(item.lower, item.phonetic, done)
       );
@@ -1113,8 +1156,19 @@ function renderVnPostureAndCapCard() {
         <div class="vn-posture-item"><span>✏️</span><strong>Cầm bút 3 ngón tay</strong><p>Cầm bằng ngón cái, ngón trỏ và ngón giữa; tay trái giữ nhẹ mép vở.</p></div>
         <div class="vn-posture-item"><span>🔠</span><strong>Chữ Hoa &amp; Tên Riêng</strong><p>Viết hoa đầu câu sau dấu chấm và viết hoa tên riêng (Bảo Long, Hà Nội).</p></div>
       </div>
+      <div class="vn-vowel-pair-strip">
+        <div>
+          <strong>📌 Bí kíp Nguyên âm đơn (12) • Nguyên âm đôi (3) • Phụ âm (17) KNTT:</strong>
+          <span>12 nguyên âm (<code>a, ă, â, e, ê, i, o, ô, ơ, u, ư, y</code>) ghép với 17 phụ âm tạo tiếng; 3 nguyên âm đôi: <code>ia / iê / yê</code>, <code>ua / uô</code>, <code>ưa / ươ</code>!</span>
+        </div>
+        <button type="button" class="tool-chip" id="btnHearVowelPairs">🔊 Nghe giải thích</button>
+      </div>
     </div>
   `;
+  document.getElementById('btnHearVowelPairs')?.addEventListener('click', () => {
+    window.soundMgr.playClick();
+    window.soundMgr.playAudioFile('ort_vowel_pair', null, 'Tiếng Việt Lớp 1 có 12 nguyên âm đơn, 17 phụ âm và 3 cặp nguyên âm đôi quan trọng là i a i ê y ê, u a u ô, ưa ươ.');
+  });
   const btn = document.getElementById('btnHearVnPosture');
   if (btn) {
     btn.onclick = () => {
@@ -1235,7 +1289,7 @@ function renderVnStoriesView() {
     <div class="alpha-section-card" style="border-color: #fda4af; border-bottom-color: #e11d48;">
       <div class="lesson-tabs-track" id="vnStoriesTrack" style="margin-bottom: 14px;"></div>
       <div class="story-header-row">
-        <h3 style="margin:0; font-size:20px; font-weight:900; color:#be123c;">${st.icon} ${st.title}</h3>
+        <h3 style="margin:0; font-size:20px; font-weight:900; color:#be123c;">${st.title.startsWith(st.icon) ? st.title : `${st.icon} ${st.title}`}</h3>
         <div class="story-header-actions">
           <button type="button" class="btn-theater-launch" id="btnWatchVnStoryMovie">
             <span>🎬</span> Xem phim kể chuyện
@@ -1337,6 +1391,106 @@ function renderVnStoriesView() {
       window.soundMgr.playChoiceTour(tour);
     }
   };
+}
+
+
+let currentVnSentIdx = 0;
+let vnSentScore = 0;
+
+function renderVnSentencesView() {
+  const container = document.getElementById('vnSentencesContainer');
+  if (!container || typeof VN_SENTENCES_DATA === 'undefined') return;
+  if (currentVnSentIdx >= VN_SENTENCES_DATA.length) {
+    fireConfetti();
+    window.soundMgr.playVictory();
+    window.soundMgr.speakPraise(true);
+    window.markDailyStep?.('play');
+    awardStars(15, 'Hoàn thành 10 bài Luyện Câu & Dấu Câu Lớp 1!');
+    container.innerHTML = `
+      <div class="game-victory-box">
+        <div class="victory-emojis">✏️📖🏆🌟</div>
+        <h2 class="victory-title" style="color: #0284c7;">SIÊU SAO ĐẶT CÂU TIẾNG VIỆT!</h2>
+        <p class="victory-desc">Bảo Long đạt ${vnSentScore} điểm và nhận thêm +15 ⭐ vào Kho Báu!</p>
+        <div class="victory-actions">
+          <button type="button" class="challenge-btn" id="btnReplayVnSent">🔄 Làm lại 10 câu mới</button>
+          <button type="button" class="home-btn" id="btnBackToPhonicsFromSent">🔤 Về 12 Bài Đánh Vần</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('btnReplayVnSent')?.addEventListener('click', () => {
+      currentVnSentIdx = 0;
+      vnSentScore = 0;
+      renderVnSentencesView();
+    });
+    document.getElementById('btnBackToPhonicsFromSent')?.addEventListener('click', () => {
+      phonicsShowSentences = false;
+      renderCurrentView();
+    });
+    return;
+  }
+
+  const q = VN_SENTENCES_DATA[currentVnSentIdx];
+  container.innerHTML = `
+    <div class="alpha-section-card" style="border-color: #7dd3fc; border-bottom-color: #0284c7;">
+      <div class="game-score-row" style="margin-bottom: 10px;">
+        <span class="game-progress-text">Câu ${currentVnSentIdx + 1} / ${VN_SENTENCES_DATA.length}</span>
+        <span class="streak-pill" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">✏️ ${q.kind}</span>
+        <span class="game-stars">⭐ ${vnSentScore} điểm</span>
+      </div>
+      <div class="quiz-question-box" style="margin-bottom: 14px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #7dd3fc;">
+        <div class="quiz-question-title" style="font-size: 20px; color: #0f172a; line-height: 1.5;" id="vnSentBlankText">${q.sentenceBlank}</div>
+        <button type="button" class="btn-hear-hint" id="btnHearVnSentence" style="margin: 10px auto 0 auto;">
+          <span>🔊</span> Nghe đọc câu mẫu
+        </button>
+      </div>
+      <div class="quiz-options-grid" id="vnSentOptionsGrid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));"></div>
+    </div>
+  `;
+
+  document.getElementById('btnHearVnSentence')?.addEventListener('click', () => {
+    window.soundMgr.playClick();
+    window.soundMgr.playAudioFile(q.audioKey, null, q.fullSentence);
+  });
+
+  const optsGrid = document.getElementById('vnSentOptionsGrid');
+  let locked = false;
+  const myNav = window.appNavEpoch || 0;
+  shuffleArray(q.options).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-option-card';
+    btn.style.cursor = 'pointer';
+    btn.innerHTML = `<div style="font-size: 24px; font-weight: 900; color: #0284c7; padding: 10px 4px;">${opt}</div>`;
+    btn.onclick = () => {
+      if (locked || btn.classList.contains('correct') || btn.classList.contains('wrong')) return;
+      window.soundMgr.stopAll();
+      if (opt === q.target) {
+        locked = true;
+        btn.classList.add('correct');
+        vnSentScore += 10;
+        const blankEl = document.getElementById('vnSentBlankText');
+        if (blankEl) blankEl.innerText = q.fullSentence;
+        window.recordAnswer?.(`vn_${q.id}`, true, { label: q.fullSentence, mode: 'phonics', audioKey: q.audioKey });
+        window.soundMgr.playCorrect();
+        fireConfetti();
+        showToast(`✅ Chuẩn luôn! ${q.note}`);
+        window.soundMgr.playPraiseThen(false,
+          () => (window.appNavEpoch || 0) === myNav && currentMode === 'phonics' && phonicsShowSentences,
+          () => {
+            currentVnSentIdx++;
+            renderVnSentencesView();
+          }
+        );
+      } else {
+        btn.classList.add('wrong');
+        window.recordAnswer?.(`vn_${q.id}`, false, { label: q.fullSentence, mode: 'phonics', audioKey: q.audioKey });
+        window.soundMgr.playWrong();
+        window.soundMgr.speakTryAgain();
+        showToast(`💡 Gợi ý: ${q.note}`);
+      }
+    };
+    optsGrid.appendChild(btn);
+  });
 }
 
 function renderDinoView() {
@@ -1458,6 +1612,9 @@ function openModal(wordObj, list = null, index = 0) {
 
   currentWordModal = wordObj;
   writingAwardedThisOpen = false;
+  vnCanvasUpperCase = false;
+  const caseBtn = document.getElementById('btnCanvasToggleCase');
+  if (caseBtn) caseBtn.innerText = '🔠 Viết Chữ Hoa';
 
   const isNewlyLearned = markWordLearned(wordObj.id);
   window.soundMgr.playClick();
@@ -1637,7 +1794,7 @@ function initCanvas() {
     window._pushVnUndo?.();
     window.soundMgr.playClick();
     clearCanvas();
-    if (currentWordModal) drawLetterGuide(currentWordModal.word);
+    if (currentWordModal) drawLetterGuide(getCanvasGuideWord());
   });
 
   document.getElementById('btnCanvasFinish')?.addEventListener('click', () => {
@@ -1668,13 +1825,24 @@ function initCanvas() {
       window.soundMgr?.playClick();
       if (typeof setVnWritingHintLevel === 'function') setVnWritingHintLevel(btn.dataset.level);
       clearCanvas();
-      if (currentWordModal) drawLetterGuide(currentWordModal.word);
+      if (currentWordModal) drawLetterGuide(getCanvasGuideWord());
     });
+  });
+
+  document.getElementById('btnCanvasToggleCase')?.addEventListener('click', () => {
+    vnCanvasUpperCase = !vnCanvasUpperCase;
+    const caseBtn = document.getElementById('btnCanvasToggleCase');
+    if (caseBtn) caseBtn.innerText = vnCanvasUpperCase ? '🔡 Về chữ thường' : '🔠 Viết Chữ Hoa';
+    window.soundMgr?.playClick();
+    clearCanvas();
+    if (currentWordModal) drawLetterGuide(getCanvasGuideWord());
+    showToast(vnCanvasUpperCase ? `🔠 Đang luyện viết Chữ Hoa: "${getCanvasGuideWord()}"` : `🔡 Về chữ thường: "${getCanvasGuideWord()}"`);
   });
 
   document.getElementById('btnCanvasCheck')?.addEventListener('click', () => {
     if (!canvas || !currentWordModal || typeof evaluateCanvasGuideMatch !== 'function') return;
     window.soundMgr?.playClick();
+    const guideText = getCanvasGuideWord();
     const res = evaluateCanvasGuideMatch(canvas, (gCtx, w) => {
       const cssW = lastCanvasCssWidth || 340;
       const cssH = 165;
@@ -1683,14 +1851,14 @@ function initCanvas() {
       gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       let fontSize = 86;
       gCtx.font = `bold ${fontSize}px Nunito, sans-serif`;
-      while (gCtx.measureText(currentWordModal.word).width > cssW - 28 && fontSize > 26) {
+      while (gCtx.measureText(guideText).width > cssW - 28 && fontSize > 26) {
         fontSize -= 4;
         gCtx.font = `bold ${fontSize}px Nunito, sans-serif`;
       }
       gCtx.fillStyle = '#000';
       gCtx.textAlign = 'center';
       gCtx.textBaseline = 'middle';
-      gCtx.fillText(currentWordModal.word, cssW / 2, cssH / 2 + 2);
+      gCtx.fillText(guideText, cssW / 2, cssH / 2 + 2);
       gCtx.restore();
     });
     showToast(res.hintText);
@@ -1802,6 +1970,14 @@ function drawPrimaryGridLines() {
   ctx.lineTo(w, h * 0.75);
   ctx.stroke();
   ctx.restore();
+}
+
+function getCanvasGuideWord() {
+  if (!currentWordModal || !currentWordModal.word) return '';
+  const raw = String(currentWordModal.word);
+  if (!vnCanvasUpperCase) return raw;
+  if (raw.length === 1) return raw.toUpperCase();
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 
 function drawLetterGuide(word) {

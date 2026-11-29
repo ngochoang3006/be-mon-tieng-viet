@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261129v23">
+  <link rel="stylesheet" href="style.css?v=20261129v24">
   <!-- Google Fonts chuẩn trẻ thơ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,13 +207,17 @@
           <span id="bigChallengeBtnText">Thử thách ghép chữ Bài 1 (10 câu)</span>
         </button>
         <button type="button" class="tool-chip" id="btnToggleVnStories" style="display: none; padding: 10px 16px; font-size: 14px; background: #fff1f2; color: #be123c; border-color: #fda4af;">
-          <span>📖</span> 6 Bài Đọc Hiểu HK2
+          <span>📖</span> 12 Bài Đọc Hiểu Lớp 1
+        </button>
+        <button type="button" class="tool-chip" id="btnToggleVnSentences" style="display: none; padding: 10px 16px; font-size: 14px; background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;">
+          <span>✏️</span> Luyện Câu &amp; Dấu Câu (10)
         </button>
       </div>
     </section>
 
-    <!-- Khu vực 6 Bài Đọc Hiểu HK2 (hiện khi chọn trong chế độ Đánh vần / Đọc hiểu) -->
+    <!-- Khu vực 12 Bài Đọc Hiểu Lớp 1 & 10 Bài Luyện Câu (hiện khi chọn trong chế độ Đánh vần / Đọc hiểu) -->
     <section id="vnStoriesContainer" style="display: none;"></section>
+    <section id="vnSentencesContainer" style="display: none;"></section>
 
     <!-- Khu vực hiển thị thẻ từ vựng (Chế độ Học từ mới & Tập đánh vần) -->
     <section class="cards-grid" id="cardsContainer"></section>
@@ -230,6 +234,11 @@
             <p class="section-sub-desc">Chạm vào chữ cái để nghe phát âm chuẩn, hoặc chạm vào hình minh họa bên dưới chữ để nghe đọc từ ví dụ nhé! Đặc biệt chú ý: <strong>Ă, Â, Đ, Ê, Ô, Ơ, Ư, K (ca), S (uốn lưỡi), X (nhẹ)</strong>.</p>
           </div>
           <button type="button" class="tool-chip tool-chip-listen" id="btnAutoPlayAlphabet">🎧 Nghe lần lượt</button>
+        </div>
+        <div class="listen-filter-row" id="alphaFilterRow" style="margin-bottom: 12px;">
+          <button type="button" class="tool-chip alpha-filter-btn active-filter" data-filter="all">🔤 Tất cả (29)</button>
+          <button type="button" class="tool-chip alpha-filter-btn" data-filter="vowel">🔴 12 Nguyên âm</button>
+          <button type="button" class="tool-chip alpha-filter-btn" data-filter="consonant">🔵 17 Phụ âm</button>
         </div>
         <div class="alphabet-grid" id="alphabetGrid"></div>
       </div>
@@ -2031,7 +2040,7 @@
         <div class="about-badge">🦖 CHUẨN CHƯƠNG TRÌNH MỚI NHẤT 2026 • VIỆT NAM KNTT &amp; NHẬT BẢN MEXT 小1</div>
         <h2 class="about-title">Chào mừng đến với Bảo Long Thám Hiểm Việt – Nhật!</h2>
         <p class="about-desc">
-          Đây là <strong>ngôi trường học tập &amp; vui chơi tương tác toàn diện dành cho học sinh Lớp 1 (2026)</strong>, cập nhật sát <strong>CT GDPT 2018 Việt Nam (QĐ 3588/QĐ-BGDĐT bộ SGK thống nhất Kết nối tri thức với cuộc sống 2026–2027 &amp; Thông tư 17/2025/TT-BGDĐT)</strong> song song với <strong>MEXT 小学1年生 Nhật Bản (hiệu lực 令和8年度 / 2026 cùng SGK cải cách 令和6年度 光村図書 &amp; 東京書籍)</strong>. Toàn bộ tranh vẽ, truyện hoạt họa 60fps và <strong>2.508+ cặp âm thanh giọng Nữ &amp; Nam tự nhiên</strong> hoạt động 100% offline!
+          Đây là <strong>ngôi trường học tập &amp; vui chơi tương tác toàn diện dành cho học sinh Lớp 1 (2026)</strong>, cập nhật sát <strong>CT GDPT 2018 Việt Nam (QĐ 3588/QĐ-BGDĐT bộ SGK thống nhất Kết nối tri thức với cuộc sống 2026–2027 &amp; Thông tư 17/2025/TT-BGDĐT)</strong> song song với <strong>MEXT 小学1年生 Nhật Bản (hiệu lực 令和8年度 / 2026 cùng SGK cải cách 令和6年度 光村図書 &amp; 東京書籍)</strong>. Toàn bộ tranh vẽ, truyện hoạt họa 60fps và <strong>2.551+ cặp âm thanh giọng Nữ &amp; Nam tự nhiên</strong> hoạt động 100% offline!
         </p>
         <div class="about-cta-row">
           <button type="button" class="challenge-btn" onclick="switchMode('vocab')">📖 Bắt đầu học Tiếng Việt</button>
@@ -2048,7 +2057,7 @@
           <button type="button" class="about-feature-card" onclick="switchMode('vocab')">
             <div class="about-fc-icon">🇻🇳</div>
             <div class="about-fc-title">Tiếng Việt KNTT 2026 Trọn Năm</div>
-            <p class="about-fc-desc">29 chữ cái, 11 phụ âm ghép, 6 thanh điệu, 8 quy tắc chính tả (gồm i/y &amp; viết hoa), tư thế ngồi viết 3 ngón, 12 bài từ mới–đánh vần, 36 câu giải mã, 6 truyện đọc &amp; tập viết 4 ô ly.</p>
+            <p class="about-fc-desc">29 chữ cái, 11 phụ âm ghép, 6 thanh điệu, 29 chữ cái (12 nguyên âm / 17 phụ âm / 3 nguyên âm đôi), 8 quy tắc chính tả, 12 bài từ mới–đánh vần, 36 câu giải mã, 12 truyện đọc hiểu, 10 bài đặt câu–dấu câu &amp; tập viết chữ Hoa/thường 4 ô ly.</p>
           </button>
           <button type="button" class="about-feature-card" onclick="switchMode('japanese')">
             <div class="about-fc-icon">🇯🇵</div>
@@ -2073,7 +2082,7 @@
           <button type="button" class="about-feature-card" onclick="openVideoHub()">
             <div class="about-fc-icon">🎬</div>
             <div class="about-fc-title">Rạp Phim 60fps &amp; Góc Phụ Huynh</div>
-            <p class="about-fc-desc">Xem offline 26 Phim Truyện hoạt họa theo từng câu; Góc Phụ Huynh (khóa toán bảo vệ) có báo cáo 7 ngày, ôn tập Leitner SRS, thu âm giọng Ba/Mẹ &amp; đa hồ sơ cho nhiều bé.</p>
+            <p class="about-fc-desc">Xem offline 32 Phim Truyện hoạt họa theo từng câu; Góc Phụ Huynh (khóa toán bảo vệ) có báo cáo 7 ngày, ôn tập Leitner SRS, thu âm giọng Ba/Mẹ &amp; đa hồ sơ cho nhiều bé.</p>
           </button>
         </div>
       </div>
@@ -2159,6 +2168,7 @@
             <button type="button" class="tool-chip vn-hint-btn" data-level="blank">Ô trống</button>
           </div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="tool-chip" id="btnCanvasToggleCase" style="background:#eff6ff; color:#1d4ed8; border-color:#93c5fd;">🔠 Viết Chữ Hoa</button>
             <button type="button" class="tool-chip" id="btnCanvasUndo">↩️ Quay lại</button>
             <button type="button" class="tool-chip" id="btnCanvasCheck">✨ Kiểm tra nét</button>
             <button type="button" class="tool-chip" id="btnCanvasClear">🧹 Xóa</button>
@@ -2321,25 +2331,25 @@
   <canvas id="confettiCanvas"></canvas>
 
   <!-- Scripts -->
-  <script defer src="data.js?v=20261129v23"></script>
-  <script defer src="speech.js?v=20261129v23"></script>
-  <script defer src="math.js?v=20261129v23"></script>
-  <script defer src="ethics.js?v=20261129v23"></script>
-  <script defer src="english.js?v=20261129v23"></script>
-  <script defer src="japanese.js?v=20261129v23"></script>
-  <script defer src="science_life.js?v=20261129v23"></script>
-  <script defer src="arts_pe.js?v=20261129v23"></script>
-  <script defer src="arcade.js?v=20261129v23"></script>
-  <script defer src="dragons.js?v=20261129v23"></script>
-  <script defer src="learning_plus.js?v=20261129v23"></script>
-  <script defer src="dino_dragon_games.js?v=20261129v23"></script>
-  <script defer src="story_scenes.js?v=20261129v23"></script>
-  <script defer src="living_media.js?v=20261129v23"></script>
-  <script defer src="app.js?v=20261129v23"></script>
+  <script defer src="data.js?v=20261129v24"></script>
+  <script defer src="speech.js?v=20261129v24"></script>
+  <script defer src="math.js?v=20261129v24"></script>
+  <script defer src="ethics.js?v=20261129v24"></script>
+  <script defer src="english.js?v=20261129v24"></script>
+  <script defer src="japanese.js?v=20261129v24"></script>
+  <script defer src="science_life.js?v=20261129v24"></script>
+  <script defer src="arts_pe.js?v=20261129v24"></script>
+  <script defer src="arcade.js?v=20261129v24"></script>
+  <script defer src="dragons.js?v=20261129v24"></script>
+  <script defer src="learning_plus.js?v=20261129v24"></script>
+  <script defer src="dino_dragon_games.js?v=20261129v24"></script>
+  <script defer src="story_scenes.js?v=20261129v24"></script>
+  <script defer src="living_media.js?v=20261129v24"></script>
+  <script defer src="app.js?v=20261129v24"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261129v23').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=20261129v24').catch(() => {});
       });
     }
   </script>

@@ -1453,6 +1453,10 @@ body {
   font-weight: 900;
   color: #0f172a;
 }
+#vnStoryOptionsGrid .quiz-opt-name {
+  padding: 4px 36px;
+  line-height: 1.4;
+}
 .quiz-opt-ja {
   font-size: 12px;
   font-weight: 700;
@@ -7747,4 +7751,49 @@ body.in-arcade-mode .dino-buddy-dock {
     padding: 0 9px;
   }
   .math-eq-op { font-size: 26px; }
+}
+/* === VIETNAMESE CURRICULUM UPGRADES (VOWELS/CONSONANTS, VOWEL PAIRS) === */
+.alpha-filter-btn {
+  font-weight: 900;
+}
+.alpha-card.is-vowel {
+  border-color: #fda4af;
+}
+.alpha-card.is-consonant {
+  border-color: #bae6fd;
+}
+.alpha-type-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.alpha-type-tag.vowel {
+  background: #ffe4e6;
+  color: #be123c;
+}
+.alpha-type-tag.consonant {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.vn-vowel-pair-strip {
+  margin-top: 12px;
+  background: #fdf4ff;
+  border: 2px solid #e9d5ff;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4c1d95;
+}
+.vn-vowel-pair-strip strong {
+  display: block;
+  margin-bottom: 2px;
 }

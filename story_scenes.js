@@ -396,6 +396,40 @@
     ctx.fill();
 
     // Custom distinct silhouettes per species
+    if (kind === 'dog') {
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 8, 22, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const wag = Math.sin(t * 14) * 8;
+      ctx.beginPath();
+      ctx.moveTo(20, 4);
+      ctx.quadraticCurveTo(32, -8 + wag, 34, -18 + wag);
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      [-12, 12].forEach(lx => {
+        ctx.fillRect(lx - 4, 18, 7, 13);
+      });
+      ctx.beginPath();
+      ctx.arc(-20, -6, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.ellipse(-28, -2, 5, 9, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-24, -10, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-26, 2, 12, 4);
+      ctx.restore();
+      return;
+    }
+
     if (kind === 'turtle') {
       const bobSwim = pose === 'swim' ? Math.sin(t * 5) * 8 : 0;
       ctx.translate(0, bobSwim);
@@ -1568,6 +1602,42 @@
       { env: 'lotus_pond', props: [['lotus', 420, 255], ['emoji_big', 420, 150, '✨']], actors: [] },
       { env: 'lotus_pond', props: [['lotus', 420, 275], ['emoji_big', 290, 170, '🌬️🌸']], actors: [] },
       { env: 'rainbow_meadow', props: [['lotus', 420, 265], ['emoji_big', 420, 145, '🇻🇳❤️']], actors: [] }
+    ],
+    st_vn7: [
+      { env: 'garden_morning', props: [['fruit_tree', 320, 245]], actors: [] },
+      { env: 'garden_bright', props: [['fruit_tree', 320, 245], ['emoji_big', 500, 170, '🥭✨']], actors: [] },
+      { env: 'garden_bright', props: [['fruit_tree', 320, 245], ['emoji_big', 520, 185, '🌬️💛']], actors: [] },
+      { env: 'rainbow_meadow', props: [['fruit_tree', 310, 245]], actors: [['person', 485, 275, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Nhớ ơn ông!', 'jump']] }
+    ],
+    st_vn8: [
+      { env: 'porch_day', props: [['emoji_big', 420, 200, '🎒📘']], actors: [['person', 280, 278, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Sách mới thơm quá!', 'idle']] },
+      { env: 'porch_day', props: [['emoji_big', 420, 200, '📖✨']], actors: [['person', 280, 278, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, null, 'idle']] },
+      { env: 'school_yard', props: [['emoji_big', 440, 210, '📖🌸']], actors: [['person', 290, 278, 1.0, '#fef3c7', '#0f172a', '#16a34a', false, 'Nâng niu từng trang', 'idle']] },
+      { env: 'rainbow_meadow', props: [['flowers_row', 420, 315], ['emoji_big', 420, 165, '📘🌺✨']], actors: [] }
+    ],
+    st_vn9: [
+      { env: 'city_road', props: [['traffic_signal', 640, 210, 'red'], ['car', 380, 305, 'stop']], actors: [] },
+      { env: 'city_road', props: [['traffic_signal', 640, 210, 'green']], actors: [['person', 280, 275, 1.05, '#fef3c7', '#0f172a', '#ec4899', false, 'Đèn xanh rồi!', 'idle'], ['person', 360, 282, 0.9, '#fef3c7', '#0f172a', '#0284c7', false, null, 'idle']] },
+      { env: 'city_road', props: [['traffic_signal', 640, 210, 'green'], ['emoji_big', 420, 145, '🚸✨']], actors: [['person', 310, 275, 1.05, '#fef3c7', '#0f172a', '#ec4899', false, null, 'run'], ['person', 390, 282, 0.9, '#fef3c7', '#0f172a', '#0284c7', false, null, 'run']] },
+      { env: 'rainbow_meadow', props: [['emoji_big', 420, 160, '🏆🚦']], actors: [['person', 350, 278, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Bé đi đúng luật!', 'jump']] }
+    ],
+    st_vn10: [
+      { env: 'porch_day', props: [], actors: [['animal', 'dog', 420, 278, 1.15, 'idle']] },
+      { env: 'porch_evening', props: [['emoji_big', 300, 175, '🏠🛡️']], actors: [['animal', 'dog', 440, 278, 1.15, 'idle']] },
+      { env: 'garden_bright', props: [['emoji_big', 420, 170, '🎒🏡']], actors: [['person', 280, 275, 1.02, '#fef3c7', '#0f172a', '#3b82f6', false, 'Chào Mực nhé!', 'idle'], ['animal', 'dog', 430, 278, 1.15, 'jump']] },
+      { env: 'rainbow_meadow', props: [['emoji_big', 420, 165, '❤️🐶']], actors: [['person', 310, 275, 1.02, '#fef3c7', '#0f172a', '#3b82f6', false, null, 'jump'], ['animal', 'dog', 440, 278, 1.15, 'jump']] }
+    ],
+    st_vn11: [
+      { env: 'city_road', props: [['eco_bin', 420, 285, 'recycle'], ['emoji_big', 250, 185, '🧴']], actors: [] },
+      { env: 'garden_bright', props: [['eco_bin', 420, 285, 'organic'], ['emoji_big', 250, 185, '🍌']], actors: [] },
+      { env: 'porch_day', props: [['emoji_big', 420, 185, '💡💧🔒']], actors: [['person', 290, 278, 1.0, '#fef3c7', '#0f172a', '#16a34a', false, 'Tiết kiệm điện nước!', 'idle']] },
+      { env: 'rainbow_meadow', props: [['flowers_row', 420, 315], ['emoji_big', 420, 145, '🌍💚']], actors: [] }
+    ],
+    st_vn12: [
+      { env: 'spring_meadow', props: [['emoji_big', 420, 175, '🌬️🌿']], actors: [] },
+      { env: 'spring_meadow', props: [['emoji_big', 460, 130, '🪁☁️']], actors: [['person', 290, 278, 1.0, '#fef3c7', '#0f172a', '#f97316', false, 'Diều bay cao quá!', 'jump']] },
+      { env: 'sky_high', props: [['emoji_big', 420, 160, '🪁🎶✨']], actors: [] },
+      { env: 'rainbow_meadow', props: [['emoji_big', 460, 135, '🪁🌟']], actors: [['person', 290, 278, 1.05, '#fef3c7', '#0f172a', '#f97316', false, 'Ước mơ bay cao!', 'jump']] }
     ],
     traffic_hero: [
       { env: 'city_road', props: [['traffic_signal', 680, 210, 'red'], ['car', 420, 305, 'stop']], actors: [] },

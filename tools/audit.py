@@ -241,7 +241,7 @@ def extract_explicit_audio_keys():
     CLOSED_PFX = (
         "oq_", "ort_", "sc_", "ethics_", "art_", "arcade_", "cheer_",
         "story_vn_", "decod_", "mp_tone_", "dquiz", "vquiz_", "drquiz_", "tone_",
-        "ja_st", "ja_story_", "ja_mext_"
+        "ja_st", "ja_story_", "ja_mext_", "vi_sent_"
     )
     no_sw = re.sub(r"\.startsWith\([^)]+\)", "", all_js)
     for s in re.findall(r"""["']([a-zA-Z0-9_À-ỹ-]+)["']""", no_sw):

@@ -79,6 +79,24 @@ const MATH_SHAPES_DATA = [
     traits: 'Có 2 cạnh dài bằng nhau và 2 cạnh ngắn bằng nhau!',
     examples: 'Quyển sách 📖, Cánh cửa 🚪, Chiếc điện thoại 📱',
     svg: `<svg viewBox="0 0 100 100" class="math-shape-svg"><rect x="10" y="26" width="80" height="48" rx="4" fill="#10b981" stroke="#047857" stroke-width="5"/></svg>`
+  },
+  {
+    id: 'line_seg',
+    name: 'Điểm & Đoạn thẳng',
+    audioKey: 'math_shape_line',
+    ja: 'てん・せんぶん (Ten / Senbun)',
+    traits: 'Hai đầu là Điểm A và Điểm B, nối thẳng tạo thành Đoạn thẳng AB!',
+    examples: 'Thước kẻ thẳng 📏, Mé bàn học, Đường ray thẳng',
+    svg: `<svg viewBox="0 0 100 100" class="math-shape-svg"><line x1="18" y1="54" x2="82" y2="54" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="54" r="7" fill="#e11d48"/><circle cx="82" cy="54" r="7" fill="#e11d48"/><text x="18" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">A</text><text x="82" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">B</text></svg>`
+  },
+  {
+    id: 'compare_len',
+    name: 'Dài hơn – Ngắn hơn',
+    audioKey: 'math_shape_compare_len',
+    ja: 'ながい・みじかい (Dài / Ngắn)',
+    traits: 'Đặt hai băng giấy thẳng hàng ở một đầu để xem băng nào dài hơn!',
+    examples: 'Bút chì dài ✏️, Cục tẩy ngắn, Que tính Toán',
+    svg: `<svg viewBox="0 0 100 100" class="math-shape-svg"><rect x="12" y="28" width="76" height="16" rx="5" fill="#8b5cf6" stroke="#5b21b6" stroke-width="3"/><rect x="12" y="56" width="42" height="16" rx="5" fill="#ec4899" stroke="#9d174d" stroke-width="3"/></svg>`
   }
 ];
 

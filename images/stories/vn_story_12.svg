@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sky12" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="65%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef9c3"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="18" fill="url(#sky12)"/>
+  <ellipse cx="140" cy="70" rx="46" ry="18" fill="#ffffff" opacity="0.9"/>
+  <ellipse cx="520" cy="96" rx="52" ry="20" fill="#ffffff" opacity="0.85"/>
+  <path d="M0 265 Q180 232 360 258 Q510 278 640 245 L640 360 L0 360 Z" fill="#22c55e"/>
+  <!-- Kite string & Colorful Diamond Kite -->
+  <path d="M240 242 Q325 180 410 92" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+  <g transform="translate(415,82) rotate(18)">
+    <polygon points="0,-42 32,0 0,48 -32,0" fill="#f43f5e" stroke="#be123c" stroke-width="3"/>
+    <polygon points="0,-42 32,0 0,0" fill="#facc15"/>
+    <polygon points="0,48 -32,0 0,0" fill="#38bdf8"/>
+    <path d="M0 48 Q12 72 -8 96 Q10 115 -6 135" stroke="#eab308" stroke-width="3" fill="none"/>
+  </g>
+  <!-- Happy child flying kite -->
+  <g transform="translate(220,235)">
+    <path d="M-18 6 Q0 -4 18 6 L14 48 L-14 48 Z" fill="#f97316"/>
+    <circle cx="0" cy="-16" r="18" fill="#fde68a"/>
+    <path d="M-18 -18 Q0 -38 18 -18 Z" fill="#0f172a"/>
+    <line x1="16" y1="10" x2="26" y2="-4" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

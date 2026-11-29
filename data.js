@@ -1197,6 +1197,210 @@ const VIET_STORIES_DATA = [
       { text: 'Quả dứa gai nhọn', isGood: false, audioKey: 'story_vn_6_o2' },
       { text: 'Cục pin đồ chơi', isGood: false, audioKey: 'story_vn_6_o3' }
     ]
+  },
+  {
+    id: 'st_vn7',
+    title: '🥭 Bài Đọc 7: Cây Xoài Ông Trồng',
+    icon: '🥭',
+    image: 'images/stories/vn_story_7.svg',
+    audioKey: 'story_vn_7',
+    lines: [
+      'Sân nhà tỏa bóng mát xanh,',
+      'Cây xoài ông trỉu quả lành vàng ươm.',
+      'Hương bay theo gió dịu thơm,',
+      'Cháu chăm tưới nước sớm hôm nhớ ông.'
+    ],
+    question: 'Cây xoài trong sân nhà do ai trồng và quả chín có màu gì?',
+    qAudioKey: 'story_vn_7_q',
+    options: [
+      { text: 'Do ông trồng, quả chín vàng ươm', isGood: true, audioKey: 'story_vn_7_o1' },
+      { text: 'Do chú rô-bốt trồng trên sao Hỏa', isGood: false, audioKey: 'story_vn_7_o2' },
+      { text: 'Quả xoài màu tím có tuyết rơi', isGood: false, audioKey: 'story_vn_7_o3' }
+    ]
+  },
+  {
+    id: 'st_vn8',
+    title: '📖 Bài Đọc 8: Quyển Sách Mới Của Em',
+    icon: '📘',
+    image: 'images/stories/vn_story_8.svg',
+    audioKey: 'story_vn_8',
+    lines: [
+      'Sáng nay mở cặp sách thơm,',
+      'Bìa xanh phẳng phiu chữ cơm chữ cà.',
+      'Em nâng niu giữ từng trang,',
+      'Để trang giấy trắng nở ngàn hoa xinh.'
+    ],
+    question: 'Bạn nhỏ nâng niu giữ gìn quyển sách mới như thế nào?',
+    qAudioKey: 'story_vn_8_q',
+    options: [
+      { text: 'Giữ bìa phẳng phiu, nâng niu từng trang', isGood: true, audioKey: 'story_vn_8_o1' },
+      { text: 'Xé giấy gấp máy bay vứt khắp phòng', isGood: false, audioKey: 'story_vn_8_o2' },
+      { text: 'Vẽ bậy mực đen lên bìa sách', isGood: false, audioKey: 'story_vn_8_o3' }
+    ]
+  },
+  {
+    id: 'st_vn9',
+    title: '🚦 Bài Đọc 9: Đường Phố Văn Minh',
+    icon: '🚦',
+    image: 'images/stories/vn_story_9.svg',
+    audioKey: 'story_vn_9',
+    lines: [
+      'Ngã tư đèn đỏ dừng ngay,',
+      'Đèn xanh bật sáng nắm tay mẹ hiền.',
+      'Bước đều vạch trắng bình yên,',
+      'Bé ngoan đi đúng mọi miền mến thương.'
+    ],
+    question: 'Khi qua đường có vạch kẻ trắng, bé đi lúc đèn nào bật sáng?',
+    qAudioKey: 'story_vn_9_q',
+    options: [
+      { text: 'Đèn xanh bật sáng và nắm tay mẹ', isGood: true, audioKey: 'story_vn_9_o1' },
+      { text: 'Chạy ù qua ngay khi đang đèn đỏ', isGood: false, audioKey: 'story_vn_9_o2' },
+      { text: 'Đá bóng giữa ngã tư đông xe', isGood: false, audioKey: 'story_vn_9_o3' }
+    ]
+  },
+  {
+    id: 'st_vn10',
+    title: '🐕 Bài Đọc 10: Chú Chó Mực Thông Minh',
+    icon: '🐶',
+    image: 'images/stories/vn_story_10.svg',
+    audioKey: 'story_vn_10',
+    lines: [
+      'Chú Mực lông mượt đen tuyền,',
+      'Trông nhà cẩn thận bạn hiền sớm khuya.',
+      'Thấy em đi học bước về,',
+      'Vẫy đuôi mừng rỡ dựa kề bên chân.'
+    ],
+    question: 'Thấy bạn nhỏ đi học về, chú chó Mực làm gì?',
+    qAudioKey: 'story_vn_10_q',
+    options: [
+      { text: 'Vẫy đuôi mừng rỡ dựa kề bên chân', isGood: true, audioKey: 'story_vn_10_o1' },
+      { text: 'Leo lên cây cau hái quả xoài', isGood: false, audioKey: 'story_vn_10_o2' },
+      { text: 'Lái xe cứu hỏa đi chơi xa', isGood: false, audioKey: 'story_vn_10_o3' }
+    ]
+  },
+  {
+    id: 'st_vn11',
+    title: '🌍 Bài Đọc 11: Giữ Mãi Màu Xanh',
+    icon: '♻️',
+    image: 'images/stories/vn_story_11.svg',
+    audioKey: 'story_vn_11',
+    lines: [
+      'Chai nhựa bỏ đúng thùng vàng,',
+      'Rác tươi vào giỏ gọn gàng xanh tươi.',
+      'Tắt đèn khóa nước bạn ơi,',
+      'Cho cây lớn khỏe rạng ngời Trái Đất!'
+    ],
+    question: 'Để bảo vệ Trái Đất xanh sạch, bài thơ khuyên chúng ta làm gì?',
+    qAudioKey: 'story_vn_11_q',
+    options: [
+      { text: 'Phân loại rác, tắt đèn và khóa nước', isGood: true, audioKey: 'story_vn_11_o1' },
+      { text: 'Mở vòi nước chảy tràn suốt cả đêm', isGood: false, audioKey: 'story_vn_11_o2' },
+      { text: 'Vứt chai nhựa xuống dòng sông', isGood: false, audioKey: 'story_vn_11_o3' }
+    ]
+  },
+  {
+    id: 'st_vn12',
+    title: '🪁 Bài Đọc 12: Cánh Diều Tuổi Thơ',
+    icon: '🪁',
+    image: 'images/stories/vn_story_12.svg',
+    audioKey: 'story_vn_12',
+    lines: [
+      'Chiều quê gió thổi rì rào,',
+      'Cánh diều no gió bay cao lưng trời.',
+      'Tiếng sáo vi vu gọi mời,',
+      'Ước mơ bé nhỏ rạng ngời mai sau!'
+    ],
+    question: 'Buổi chiều ở quê, bạn nhỏ thích ngắm gì bay cao trên bầu trời?',
+    qAudioKey: 'story_vn_12_q',
+    options: [
+      { text: 'Cánh diều no gió bay cao lưng trời', isGood: true, audioKey: 'story_vn_12_o1' },
+      { text: 'Chiếc tàu ngầm lặn dưới đáy biển', isGood: false, audioKey: 'story_vn_12_o2' },
+      { text: 'Củ cải trắng dưới lòng đất', isGood: false, audioKey: 'story_vn_12_o3' }
+    ]
+  }
+];
+
+// 10 BÀI LUYỆN CÂU, CHỌN TỪ & DẤU CÂU (. ? !) TIẾNG VIỆT LỚP 1 (KNTT 2026)
+const VN_SENTENCES_DATA = [
+  {
+    id: 'vs1', kind: 'Dấu câu (. Câu kể)',
+    sentenceBlank: 'Hôm nay Bảo Long đi học rất sớm ___',
+    fullSentence: 'Hôm nay Bảo Long đi học rất sớm.',
+    target: '.', options: ['.', '?', '!'],
+    note: 'Câu kể lại một việc bình thường kết thúc bằng dấu chấm (.).',
+    audioKey: 'vi_sent_1'
+  },
+  {
+    id: 'vs2', kind: 'Dấu câu (? Câu hỏi)',
+    sentenceBlank: 'Cậu thích ăn quả táo hay quả cam ___',
+    fullSentence: 'Cậu thích ăn quả táo hay quả cam?',
+    target: '?', options: ['?', '.', '!'],
+    note: 'Câu dùng để hỏi người khác điều gì kết thúc bằng dấu chấm hỏi (?).',
+    audioKey: 'vi_sent_2'
+  },
+  {
+    id: 'vs3', kind: 'Dấu câu (! Câu cảm)',
+    sentenceBlank: 'Ôi, chú khủng long T-Rex to lớn quá ___',
+    fullSentence: 'Ôi, chú khủng long T-Rex to lớn quá!',
+    target: '!', options: ['!', '.', '?'],
+    note: 'Câu bộc lộ cảm xúc ngạc nhiên, khen ngợi kết thúc bằng dấu chấm than (!).',
+    audioKey: 'vi_sent_3'
+  },
+  {
+    id: 'vs4', kind: 'Dấu câu (? Câu hỏi)',
+    sentenceBlank: 'Mẹ ơi, mấy giờ con đi ngủ ạ ___',
+    fullSentence: 'Mẹ ơi, mấy giờ con đi ngủ ạ?',
+    target: '?', options: ['?', '.', '!'],
+    note: 'Câu hỏi lễ phép ba mẹ kết thúc bằng dấu chấm hỏi (?).',
+    audioKey: 'vi_sent_4'
+  },
+  {
+    id: 'vs5', kind: 'Dấu câu (! Câu cảm)',
+    sentenceBlank: 'Chúc mừng sinh nhật bạn Bảo Long ___',
+    fullSentence: 'Chúc mừng sinh nhật bạn Bảo Long!',
+    target: '!', options: ['!', '?', '.'],
+    note: 'Lời chúc mừng vui vẻ dùng dấu chấm than (!).',
+    audioKey: 'vi_sent_5'
+  },
+  {
+    id: 'vs6', kind: 'Chọn từ hoạt động',
+    sentenceBlank: 'Sáng sớm, em thức dậy tự ___ răng sạch sẽ.',
+    fullSentence: 'Sáng sớm, em thức dậy tự đánh răng sạch sẽ.',
+    target: 'đánh', options: ['đánh', 'ngủ', 'bay'],
+    note: 'Từ chỉ hoạt động đúng thói quen vệ sinh buổi sáng là "đánh răng".',
+    audioKey: 'vi_sent_6'
+  },
+  {
+    id: 'vs7', kind: 'Giao tiếp lễ phép',
+    sentenceBlank: 'Khi nhận quà từ ông bà, em lễ phép nói ___',
+    fullSentence: 'Khi nhận quà từ ông bà, em lễ phép nói Con cảm ơn ạ!',
+    target: 'Con cảm ơn ạ!', options: ['Con cảm ơn ạ!', 'Đưa đây cho cháu', 'Cháu không nói gì'],
+    note: 'Học sinh Lớp 1 luôn nói "Con cảm ơn ạ!" khi nhận quà của người lớn.',
+    audioKey: 'vi_sent_7'
+  },
+  {
+    id: 'vs8', kind: 'Từ chỉ đặc điểm',
+    sentenceBlank: 'Sau cơn mưa rào, bầu trời trở nên thật ___',
+    fullSentence: 'Sau cơn mưa rào, bầu trời trở nên thật trong xanh.',
+    target: 'trong xanh.', options: ['trong xanh.', 'nóng bỏng', 'đắng ngắt'],
+    note: 'Từ miêu tả vẻ đẹp bầu trời sau mưa là "trong xanh".',
+    audioKey: 'vi_sent_8'
+  },
+  {
+    id: 'vs9', kind: 'Nếp sống văn minh',
+    sentenceBlank: 'Trên tàu Shinkansen, hành khách giữ ___ để mọi người nghỉ ngơi.',
+    fullSentence: 'Trên tàu Shinkansen, hành khách giữ trật tự để mọi người nghỉ ngơi.',
+    target: 'trật tự', options: ['trật tự', 'ồn ào', 'chạy nhảy'],
+    note: 'Giữ trật tự trên phương tiện công cộng là nếp sống văn minh.',
+    audioKey: 'vi_sent_9'
+  },
+  {
+    id: 'vs10', kind: 'Đặt câu đúng nghĩa',
+    sentenceBlank: 'Cây xanh cần có đủ nắng ấm và ___ để lớn lên.',
+    fullSentence: 'Cây xanh cần có đủ nắng ấm và nước sạch để lớn lên.',
+    target: 'nước sạch', options: ['nước sạch', 'kẹo ngọt', 'tiếng còi'],
+    note: 'Thực vật cần ánh sáng, không khí, đất và nước để phát triển.',
+    audioKey: 'vi_sent_10'
   }
 ];
 

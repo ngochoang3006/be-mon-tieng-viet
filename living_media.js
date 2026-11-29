@@ -1177,7 +1177,7 @@
 
     if (activeVideoTab === 'stories') {
       const vn = (typeof VIET_STORIES_DATA !== 'undefined' ? VIET_STORIES_DATA : []).map(s => ({
-        kind: 'vn', id: s.id, title: `${s.icon} ${s.title}`, img: s.image || 'images/stories/vn_story_1.jpg', badge: '🇻🇳 Đọc Hiểu HK2'
+        kind: 'vn', id: s.id, title: s.title.startsWith(s.icon) ? s.title : `${s.icon} ${s.title}`, img: s.image || 'images/stories/vn_story_1.jpg', badge: '🇻🇳 Đọc Hiểu Lớp 1'
       }));
       const ja = (typeof JA_STORIES_DATA !== 'undefined' ? JA_STORIES_DATA : []).map(s => ({
         kind: 'ja', id: s.id, title: s.title, img: s.image || 'images/stories/ja_story_1.jpg', badge: '🇯🇵 Truyện 小1'
