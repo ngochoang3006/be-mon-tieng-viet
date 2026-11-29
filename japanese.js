@@ -4511,23 +4511,26 @@ function loadJaQuizQuestion() {
   const jaTourSteps = [{ key: q.target.audioKey, fallbackText: q.target.ja, el: qBoxEl, pauseAfterMs: 220 }];
 
   q.choices.forEach(item => {
-    const viKey = `vi_${item.id}`;
+    const isKanaOpt = item.id.startsWith('h_') || item.id.startsWith('k_');
+    const viKey = isKanaOpt ? null : `vi_${item.id}`;
     const card = document.createElement('div');
     card.className = 'quiz-option-card';
     card.innerHTML = `
-      <button type="button" class="quiz-opt-speak-btn" aria-label="Nghe nghĩa tiếng Việt">🔊</button>
+      ${viKey ? '<button type="button" class="quiz-opt-speak-btn" aria-label="Nghe nghĩa tiếng Việt">🔊</button>' : ''}
       <div class="quiz-opt-icon">${item.emoji}</div>
       <div class="quiz-opt-name">${item.vi}</div>
     `;
     const spkBtn = card.querySelector('.quiz-opt-speak-btn');
-    if (spkBtn) {
+    if (spkBtn && viKey) {
       spkBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         window.soundMgr.playClick();
         window.soundMgr.playAudioFile(viKey, null, item.vi);
       });
     }
-    jaTourSteps.push({ key: viKey, fallbackText: item.vi, el: card, pauseAfterMs: 110 });
+    if (viKey) {
+      jaTourSteps.push({ key: viKey, fallbackText: item.vi, el: card, pauseAfterMs: 110 });
+    }
 
     card.addEventListener('click', () => {
       if (jaQuizLocked || card.classList.contains('correct') || card.classList.contains('wrong')) return;
@@ -4559,7 +4562,7 @@ function loadJaQuizQuestion() {
         document.getElementById('jaQuizStreakBadge').innerText = `🔥 Chuỗi x0`;
         window.soundMgr.playWrong();
         window.soundMgr.speakTryAgain();
-        if (typeof showToast === 'function') showToast(`👂 Bấm "Nghe Tiếng Nhật & 4 Đáp Án" hoặc loa 🔊 trên từng thẻ nhé!`);
+        if (typeof showToast === 'function') showToast(isKanaOpt ? '👂 Bấm "Nghe Tiếng Nhật" rồi chọn đúng chữ Romaji nhé!' : '👂 Bấm "Nghe Tiếng Nhật & 4 Đáp Án" hoặc loa 🔊 trên từng thẻ nhé!');
       }
     });
     grid.appendChild(card);

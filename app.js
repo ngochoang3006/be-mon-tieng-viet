@@ -252,28 +252,46 @@ function getCurrentRank(stars) {
   return rank;
 }
 
+function getActiveKidProfileName() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('baolong_profiles_v1') || '{}');
+    const nm = raw?.profiles?.[raw.activeId]?.name;
+    if (typeof nm === 'string' && nm.trim()) return nm.trim();
+  } catch (e) {}
+  return 'Bảo Long';
+}
+
 function updateProfileHUD() {
   const sticker = STICKERS_DATA.find(s => s.id === explorerState.equippedStickerId) || STICKERS_DATA[0];
   const rank = getCurrentRank(explorerState.stars);
+  const kidName = getActiveKidProfileName();
 
   const avEl = document.getElementById('profileAvatarEmoji');
+  const nameEl = document.getElementById('profileNameLabel');
+  const profBtn = document.getElementById('btnOpenProfile');
+  const modalTitle = document.getElementById('stickerModalTitle');
   const navStars = document.getElementById('navTotalStars');
   const rankBadge = document.getElementById('rankBadge');
   const rankTitle = document.getElementById('rankTitle');
   const learnedCount = document.getElementById('learnedWordsCount');
 
   if (avEl) avEl.innerText = sticker.emoji;
+  if (nameEl) nameEl.innerText = kidName;
+  if (profBtn) profBtn.title = `Mở Kho Báu Sao & Sticker của ${kidName}`;
+  if (modalTitle) modalTitle.innerText = `🏆 Kho Báu Sao & Sticker Của ${kidName}`;
   if (navStars) navStars.innerText = `⭐ ${explorerState.stars}`;
   if (rankBadge) rankBadge.innerText = rank.badge;
   if (rankTitle) rankTitle.innerText = rank.title;
   if (learnedCount) learnedCount.innerText = explorerState.learnedIds.length;
 }
 
-function openStickerModal() {
+function openStickerModal(silent = false) {
   if (!document.getElementById('stickerModalOverlay')?.classList.contains('active')) {
     lastFocusedBeforeModal = document.activeElement;
   }
-  window.soundMgr.playClick();
+  if (!silent) window.soundMgr.playClick();
+  const modalTitle = document.getElementById('stickerModalTitle');
+  if (modalTitle) modalTitle.innerText = `🏆 Kho Báu Sao & Sticker Của ${getActiveKidProfileName()}`;
   const rank = getCurrentRank(explorerState.stars);
   const nextRank = EXPLORER_RANKS.find(r => r.minStars > explorerState.stars);
 
@@ -2559,7 +2577,7 @@ function initDinoMemoryGame(pairCount = memoryTargetPairs) {
   updateMemoryStats();
 
   const chosen = shuffleArray(DINO_MEMORY_POOL).slice(0, memoryTargetPairs);
-  const pairDeck = [];
+  let pairDeck = [];
   chosen.forEach(dino => {
     pairDeck.push({ ...dino, instanceId: `${dino.id}_a` });
     pairDeck.push({ ...dino, instanceId: `${dino.id}_b` });
@@ -3507,7 +3525,7 @@ function initParentCornerOnce() {
       gameSessionCoinsEarned = 0;
       try {
         ['baolong_mem_best_4', 'baolong_mem_best_6', 'baolong_mem_best_8',
-         'baolong_dragon_mem_best', 'baolong_science_asagao_v1', 'baolong_audio_prefs_v1',
+         'baolong_dragon_mem_best', 'baolong_science_asagao_v1', 'baolong_audio_prefs_v1', 'baolong_profiles_v1',
          `${PROGRESS_KEY}_corrupt_backup`, `${PROGRESS_KEY}_pre_import_backup`].forEach(k => localStorage.removeItem(k));
       } catch (e) {}
       await window.customVoiceStore?.clearAll?.();

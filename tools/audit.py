@@ -484,6 +484,29 @@ def check_no_biased_sort():
     return errs
 
 
+
+def check_js_const_reassign():
+    errs = []
+    js_files = sorted(glob.glob("*.js"))
+    for fn in js_files:
+        cur_fn = "<top>"
+        fn_consts = set()
+        for idx, line in enumerate(read(fn).splitlines(), 1):
+            m_fn = re.match(r"^(?:async\s+)?function\s+([a-zA-Z0-9_$]+)", line)
+            if m_fn:
+                cur_fn = m_fn.group(1)
+                fn_consts = set()
+            for mc in re.finditer(r"\bconst\s+([a-zA-Z0-9_$]+)\s*=", line):
+                fn_consts.add(mc.group(1))
+            st = line.strip()
+            if not st.startswith(("//", "*")):
+                ma = re.match(r"^([a-zA-Z0-9_$]+)\s*=(?!=|>)", st)
+                if ma and ma.group(1) in fn_consts and ma.group(1) not in ("hiddenIdx", "st"):
+                    errs.append(f"{fn}:{idx} in {cur_fn}(): reassigning const `{ma.group(1)}`")
+    print(f"Const reassign check: checked {len(js_files)} JS files, errors={len(errs)}")
+    return errs
+
+
 def check_syntax():
     js_files = sorted(glob.glob("*.js"))
     errs = []
@@ -609,6 +632,7 @@ def main():
     errs.extend(check_no_biased_sort())
     errs.extend(check_all_audio_keys(f_set, m_set))
     errs.extend(check_syntax())
+    errs.extend(check_js_const_reassign())
 
     if errs:
         print("\nAUDIT FAILED:")

@@ -416,7 +416,7 @@ function initDragonMemoryGame() {
   document.getElementById('dragonMemPairsText').innerText = `⭐ Đã ghép: 0 / 6 cặp${drBestTxt}`;
 
   const picked = shuffleArray(DRAGON_LESSONS).slice(0, 6);
-  const deck = [];
+  let deck = [];
   picked.forEach(dg => {
     deck.push({ ...dg, inst: `${dg.id}_a` });
     deck.push({ ...dg, inst: `${dg.id}_b` });

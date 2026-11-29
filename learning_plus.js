@@ -1487,6 +1487,7 @@ function renderParentPlusSection() {
       explorerState = migrateProgressData(store.profiles[targetId].state || {});
       saveProgress?.();
       updateProfileHUD?.();
+      window.openStickerModal?.(true);
       applyParentFocusMode();
       renderDailyRoadmapHost();
       renderCurrentView?.();
@@ -1515,6 +1516,7 @@ function renderParentPlusSection() {
       explorerState = migrateProgressData(store.profiles[newId].state);
       saveProgress?.();
       updateProfileHUD?.();
+      window.openStickerModal?.(true);
       applyParentFocusMode();
       renderDailyRoadmapHost();
       renderCurrentView?.();
