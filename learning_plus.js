@@ -557,7 +557,7 @@ function getDueReviewItems(limit = 6, forceSampleOnly = false) {
 // ========================================================
 // 3. LỘ TRÌNH HÔM NAY (10-15 PHÚT) + LỊCH 7 NGÀY + ÔN TẬP HÔM NAY
 // ========================================================
-let dailyRoadmapCollapsed = false;
+let dailyRoadmapCollapsed = true;
 let dueReviewQueue = [];
 let dueReviewIndex = 0;
 
@@ -589,7 +589,8 @@ function renderDailyRoadmapHost() {
           <div class="daily-week-strip" title="Ngày đã học trong 7 ngày gần đây (không trừ điểm khi nghỉ)">
             ${days.map(d => `<span class="week-dot ${d.active ? 'active' : ''} ${d.isToday ? 'today' : ''}" title="${d.dk}">${d.active ? '✓' : d.short}</span>`).join('')}
           </div>
-          <button type="button" class="tool-chip" id="btnToggleDailyHub">${dailyRoadmapCollapsed ? 'Mở' : 'Thu gọn'}</button>
+          ${dailyRoadmapCollapsed ? `<button type="button" class="tool-chip" id="btnQuickReviewCompact" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">🎯 Ôn nhanh (${dueItems.length})</button>` : ''}
+          <button type="button" class="tool-chip" id="btnToggleDailyHub">${dailyRoadmapCollapsed ? 'Mở ▾' : 'Thu gọn ▴'}</button>
         </div>
       </div>
 
@@ -608,8 +609,8 @@ function renderDailyRoadmapHost() {
             <span class="ds-txt"><strong>3. Thử thách vui cuối buổi</strong><small>Toán / Ghép chữ / Đua xe</small></span>
           </button>
         </div>
-        <div id="dueReviewInlineStage" class="due-review-stage" style="display: none;"></div>
       </div>
+      <div id="dueReviewInlineStage" class="due-review-stage" style="display: none;"></div>
     </div>
   `;
 
@@ -623,6 +624,10 @@ function renderDailyRoadmapHost() {
     if (typeof switchMode === 'function') switchMode('phonics');
   });
   document.getElementById('btnDailyStepReview')?.addEventListener('click', () => {
+    window.soundMgr?.playClick();
+    openDueReviewDeck();
+  });
+  document.getElementById('btnQuickReviewCompact')?.addEventListener('click', () => {
     window.soundMgr?.playClick();
     openDueReviewDeck();
   });

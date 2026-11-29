@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261129v24">
+  <link rel="stylesheet" href="style.css?v=20261130v26">
   <!-- Google Fonts chuẩn trẻ thơ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,22 +146,31 @@
 
     <!-- Vùng nội dung chính -->
     <main class="main-content">
-    <!-- Tiêu đề lớn & Thanh Danh Hiệu Nhà Thám Hiểm Bảo Long -->
+    <!-- Thanh Chuyển Cụm Môn Nhanh + Danh Hiệu Gọn Đẹp -->
     <section class="expedition-header">
-      <div class="expedition-title-badge">
-        <span class="compass-icon" aria-hidden="true">🧭</span>
-        <h1 class="expedition-h1">Bản Đồ Thám Hiểm Của Bảo Long</h1>
+      <div class="expedition-left-col">
+        <div class="expedition-title-badge">
+          <span class="compass-icon" aria-hidden="true">🧭</span>
+          <h1 class="expedition-h1" id="activeBreadcrumbTitle">Học từ mới (12 Bài)</h1>
+        </div>
+        <div class="quick-hub-bar" id="quickHubBar" role="navigation" aria-label="Chuyển nhanh nhóm môn">
+          <button type="button" class="quick-hub-chip active" data-target="vocab" data-modes="vocab,alphabet,phonics">🇻🇳 Tiếng Việt</button>
+          <button type="button" class="quick-hub-chip" data-target="math" data-modes="math,science_life,ethics,arts_pe">🧮 Toán &amp; Khoa</button>
+          <button type="button" class="quick-hub-chip" data-target="japanese" data-modes="japanese">🇯🇵 Tiếng Nhật 小1</button>
+          <button type="button" class="quick-hub-chip" data-target="english" data-modes="english">🇬🇧 Tiếng Anh</button>
+          <button type="button" class="quick-hub-chip" data-target="game" data-modes="game,dino,dragons,vehicles,arcade">🎮 Game &amp; Thú</button>
+        </div>
       </div>
       <div class="explorer-status-strip">
         <div class="explorer-rank-pill" id="btnOpenStickersBanner" title="Nhấn để mở Kho Sticker">
           <span id="rankBadge">🌱</span>
           <span id="rankTitle">Khám Phá Nhí</span>
           <span class="rank-sep">•</span>
-          <span>📚 Đã thuộc: <strong id="learnedWordsCount">0</strong> từ</span>
-          <span class="rank-cta">🏆 Xem Sticker</span>
+          <span>📚 <strong id="learnedWordsCount">0</strong> từ</span>
+          <span class="rank-cta">🏆 Sticker</span>
         </div>
         <button type="button" class="btn-theater-pill" id="btnOpenVideoHub" title="Mở Rạp Phim Hoạt Hình Offline & Video của Ba Mẹ">
-          <span>🎬</span> Rạp Phim &amp; Video
+          <span>🎬</span> Rạp Phim
         </button>
         <button type="button" class="btn-about-pill" id="btnOpenAboutTab" title="Giới thiệu tổng quan về trang web cho người mới">
           <span>ℹ️</span> Giới thiệu
@@ -169,50 +178,42 @@
       </div>
     </section>
 
-    <!-- Lộ Trình Hôm Nay (10-15 phút) & Từ Cần Ôn -->
+    <!-- Lộ Trình Hôm Nay (Thu gọn thông minh mặc định để mở rộng vùng học) -->
     <div id="dailyHubHost"></div>
 
-    <!-- Khung Lộ Trình Học Tập (Roadmap Header) -->
+    <!-- Khung Lộ Trình Học Tập 2 Tầng Sạch Gọn (Không cắt cụt nút bài) -->
     <section class="roadmap-box" id="roadmapBox">
       <div class="roadmap-top-row">
         <div class="roadmap-tag-group">
           <span class="roadmap-label" id="roadmapTag">LỘ TRÌNH HỌC TẬP</span>
           <span class="roadmap-current-title" id="roadmapTitle">Bài 1: Từ 1 tiếng, 2 chữ cái – Rất dễ</span>
+          <div class="roadmap-inline-prog">
+            <div class="lesson-progress-bar-bg">
+              <div class="lesson-progress-bar-fill" id="lessonProgressBar" style="width: 0%;"></div>
+            </div>
+            <span class="lesson-progress-label" id="lessonProgressText">0 / 10 từ</span>
+          </div>
         </div>
         <div class="roadmap-tools">
-          <button type="button" class="tool-chip tool-chip-listen" id="btnAutoPlayLesson" title="Tự động đọc lần lượt từng từ trong bài">
-            🎧 Nghe cả bài
+          <button type="button" class="tool-chip" id="btnPrevLesson" title="Bài trước">◀</button>
+          <button type="button" class="tool-chip" id="btnNextLesson" title="Bài tiếp theo">▶</button>
+          <button type="button" class="tool-chip tool-chip-listen" id="btnAutoPlayLesson" title="Tự động đọc lần lượt từng từ trong bài">🎧 Nghe bài</button>
+          <button type="button" class="tool-chip" id="btnResetLesson" title="Quay về Bài 1">🔄 Về Bài 1</button>
+          <button type="button" class="challenge-btn roadmap-challenge-compact" id="bigChallengeBtn">
+            <span>🎯</span>
+            <span id="bigChallengeBtnText">Thử thách ghép chữ Bài 1 (10 câu)</span>
           </button>
-          <button type="button" class="tool-chip" id="btnResetLesson" title="Quay về Bài 1">
-            🔄 Về Bài 1
+          <button type="button" class="tool-chip" id="btnToggleVnStories" style="display: none; background: #fff1f2; color: #be123c; border-color: #fda4af;">
+            <span>📖</span> 12 Bài Đọc Hiểu Lớp 1
+          </button>
+          <button type="button" class="tool-chip" id="btnToggleVnSentences" style="display: none; background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;">
+            <span>✏️</span> Luyện Câu &amp; Dấu Câu (10)
           </button>
         </div>
       </div>
 
-      <!-- Danh sách trạm bài học (Tabs) -->
+      <!-- Danh sách tất cả Bài 1..12 hiển thị đầy đủ không bị cắt ngang -->
       <div class="lesson-tabs-track" id="lessonTabsTrack"></div>
-
-      <!-- Thanh tiến độ học từng bài -->
-      <div class="lesson-progress-row">
-        <div class="lesson-progress-bar-bg">
-          <div class="lesson-progress-bar-fill" id="lessonProgressBar" style="width: 0%;"></div>
-        </div>
-        <span class="lesson-progress-label" id="lessonProgressText">0 / 10 từ đã khám phá</span>
-      </div>
-
-      <!-- Nút Thử thách ghép hình nổi bật ở giữa (Chơi ngay chính bài đang học!) -->
-      <div class="challenge-btn-wrapper" style="gap: 10px; flex-wrap: wrap;">
-        <button type="button" class="challenge-btn" id="bigChallengeBtn">
-          <span>🎯</span>
-          <span id="bigChallengeBtnText">Thử thách ghép chữ Bài 1 (10 câu)</span>
-        </button>
-        <button type="button" class="tool-chip" id="btnToggleVnStories" style="display: none; padding: 10px 16px; font-size: 14px; background: #fff1f2; color: #be123c; border-color: #fda4af;">
-          <span>📖</span> 12 Bài Đọc Hiểu Lớp 1
-        </button>
-        <button type="button" class="tool-chip" id="btnToggleVnSentences" style="display: none; padding: 10px 16px; font-size: 14px; background: #e0f2fe; color: #0369a1; border-color: #7dd3fc;">
-          <span>✏️</span> Luyện Câu &amp; Dấu Câu (10)
-        </button>
-      </div>
     </section>
 
     <!-- Khu vực 12 Bài Đọc Hiểu Lớp 1 & 10 Bài Luyện Câu (hiện khi chọn trong chế độ Đánh vần / Đọc hiểu) -->
@@ -2322,6 +2323,8 @@
     </div>
   </div>
 
+  <button type="button" class="scroll-top-fab" id="btnScrollTop" title="Cuộn lên đầu trang" aria-label="Cuộn lên đầu trang">⬆️</button>
+
   <!-- Thông báo Toast dưới đáy màn hình -->
   <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
     Chào mừng Bảo Long đến với Tiếng Việt kỳ thú! 🦖
@@ -2331,25 +2334,25 @@
   <canvas id="confettiCanvas"></canvas>
 
   <!-- Scripts -->
-  <script defer src="data.js?v=20261129v24"></script>
-  <script defer src="speech.js?v=20261129v24"></script>
-  <script defer src="math.js?v=20261129v24"></script>
-  <script defer src="ethics.js?v=20261129v24"></script>
-  <script defer src="english.js?v=20261129v24"></script>
-  <script defer src="japanese.js?v=20261129v24"></script>
-  <script defer src="science_life.js?v=20261129v24"></script>
-  <script defer src="arts_pe.js?v=20261129v24"></script>
-  <script defer src="arcade.js?v=20261129v24"></script>
-  <script defer src="dragons.js?v=20261129v24"></script>
-  <script defer src="learning_plus.js?v=20261129v24"></script>
-  <script defer src="dino_dragon_games.js?v=20261129v24"></script>
-  <script defer src="story_scenes.js?v=20261129v24"></script>
-  <script defer src="living_media.js?v=20261129v24"></script>
-  <script defer src="app.js?v=20261129v24"></script>
+  <script defer src="data.js?v=20261130v26"></script>
+  <script defer src="speech.js?v=20261130v26"></script>
+  <script defer src="math.js?v=20261130v26"></script>
+  <script defer src="ethics.js?v=20261130v26"></script>
+  <script defer src="english.js?v=20261130v26"></script>
+  <script defer src="japanese.js?v=20261130v26"></script>
+  <script defer src="science_life.js?v=20261130v26"></script>
+  <script defer src="arts_pe.js?v=20261130v26"></script>
+  <script defer src="arcade.js?v=20261130v26"></script>
+  <script defer src="dragons.js?v=20261130v26"></script>
+  <script defer src="learning_plus.js?v=20261130v26"></script>
+  <script defer src="dino_dragon_games.js?v=20261130v26"></script>
+  <script defer src="story_scenes.js?v=20261130v26"></script>
+  <script defer src="living_media.js?v=20261130v26"></script>
+  <script defer src="app.js?v=20261130v26"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261129v24').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=20261130v26').catch(() => {});
       });
     }
   </script>

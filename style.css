@@ -7797,3 +7797,301 @@ body.in-arcade-mode .dino-buddy-dock {
   display: block;
   margin-bottom: 2px;
 }
+/* === COMPREHENSIVE LAYOUT & ERGONOMICS OVERHAUL (v20261130v25) === */
+.app-shell {
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px 14px 86px 14px;
+}
+.app-shell .main-content {
+  padding-bottom: 84px;
+}
+
+/* Fit all 15 sidebar items comfortably above y=720px & disable color transition flash */
+.side-nav {
+  padding: 8px 7px;
+  border-radius: 20px;
+}
+.side-nav-header {
+  padding: 0 4px 4px 4px;
+  margin-bottom: 4px;
+}
+.side-nav-groups {
+  gap: 4px;
+}
+.side-nav-group {
+  gap: 2.5px;
+}
+.side-group-label {
+  font-size: 9.5px;
+  padding: 1px 6px;
+}
+.side-nav .mode-pill {
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  border-radius: 10px;
+  gap: 6px;
+  border-width: 1.5px !important;
+  border-bottom-width: 2.5px !important;
+  transition: transform 0.12s ease !important;
+}
+.side-nav .mode-ico {
+  font-size: 15.5px;
+}
+
+/* Compact header + Quick Category Switcher Bar */
+.expedition-header {
+  margin-bottom: 10px;
+  padding: 7px 12px !important;
+  border-radius: 18px !important;
+}
+.expedition-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.expedition-title-badge {
+  padding: 4px 12px;
+  font-size: 15px;
+  border-radius: 14px;
+  border-bottom-width: 3px;
+}
+.expedition-title-badge .compass-icon {
+  font-size: 19px;
+}
+.expedition-h1 {
+  font-size: 14.5px;
+  margin: 0;
+}
+.quick-hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.quick-hub-chip {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #cbd5e1;
+  border-bottom: 2.5px solid #94a3b8;
+  border-radius: 999px;
+  padding: 3.5px 9px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #334155;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+.quick-hub-chip:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+.quick-hub-chip.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0369a1;
+  border-bottom-color: #075985;
+}
+.explorer-status-strip {
+  gap: 6px;
+}
+.explorer-rank-pill,
+.btn-theater-pill,
+.btn-about-pill {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* Compact daily roadmap bar */
+.daily-hub-card {
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+}
+.daily-hub-badge {
+  font-size: 12px;
+}
+
+/* Compact 2-tier Roadmap + Fully Visible Lesson Tabs (zero cut-off pills) */
+.roadmap-box {
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 22px;
+}
+.roadmap-top-row {
+  margin-bottom: 10px;
+  gap: 8px;
+  align-items: center;
+}
+.roadmap-tag-group {
+  gap: 8px;
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.roadmap-label {
+  font-size: 11px;
+  padding: 3px 9px;
+}
+.roadmap-current-title {
+  font-size: 14.5px;
+}
+.roadmap-inline-prog {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.roadmap-inline-prog .lesson-progress-bar-bg {
+  width: 78px;
+  height: 8px;
+}
+.roadmap-inline-prog .lesson-progress-label {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.roadmap-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.roadmap-challenge-compact {
+  padding: 6px 13px !important;
+  font-size: 12.5px !important;
+  border-radius: 16px !important;
+  border-bottom-width: 3px !important;
+}
+
+.lesson-tabs-track {
+  display: flex;
+  flex-wrap: wrap !important;
+  overflow-x: visible !important;
+  gap: 6px;
+  padding: 2px 0 0 0;
+}
+.lesson-tabs-track .lesson-tab,
+.lesson-tabs-track .lesson-pill {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border-radius: 12px;
+  border-bottom-width: 3px;
+}
+
+/* Compact Subject Banners so content sits higher */
+.math-banner-box,
+.science-banner-box,
+.ethics-banner-box,
+.arts-banner-box,
+.ja-banner-box,
+.en-banner-box {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 22px;
+}
+.dino-banner-title {
+  font-size: 21px;
+  margin: 4px 0;
+}
+.dino-banner-desc {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+/* Card grid readability & above-the-fold density */
+.cards-grid {
+  gap: 14px;
+}
+.word-card {
+  padding: 14px 10px 12px 10px;
+  border-radius: 20px;
+}
+
+/* Anti-occlusion Dino Buddy (collapsed box when silent) + Left Scroll-to-Top button */
+.dino-buddy-dock {
+  right: 8px;
+  bottom: 8px;
+  gap: 4px;
+}
+.dino-buddy-bubble:not(.show) {
+  display: none !important;
+}
+.dino-buddy-btn {
+  width: 38px;
+  height: 38px;
+  border-width: 2px;
+  border-bottom-width: 3px;
+}
+.dino-buddy-svg {
+  width: 26px;
+  height: 26px;
+}
+.dino-buddy-dock.is-collapsed .dino-buddy-toggle {
+  padding: 4px 9px;
+  font-size: 11px;
+  opacity: 0.88;
+}
+.scroll-top-fab {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 270;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #0284c7;
+  border-bottom: 4px solid #0369a1;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+.scroll-top-fab.visible {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 819px) {
+  .expedition-left-col {
+    align-items: center;
+    width: 100%;
+  }
+  .quick-hub-bar {
+    justify-content: center;
+  }
+}
+@media (max-width: 640px) {
+  #lessonTabsTrack {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #lessonTabsTrack .lesson-tab {
+    justify-content: center;
+    padding: 6px 4px;
+    font-size: 11.5px;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .roadmap-tools {
+    width: 100%;
+    justify-content: center;
+  }
+  .scroll-top-fab {
+    left: 10px;
+    bottom: 10px;
+    width: 38px;
+    height: 38px;
+  }
+}

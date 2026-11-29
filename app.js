@@ -411,6 +411,26 @@ function initEventListeners() {
   document.getElementById('sideNavBackdrop')?.addEventListener('click', closeMobileSidebar);
   initSidebarPrefs();
 
+  document.querySelectorAll('#quickHubBar .quick-hub-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetMode = btn.dataset.target;
+      if (targetMode) switchMode(targetMode);
+    });
+  });
+
+  const scrollTopBtn = document.getElementById('btnScrollTop');
+  if (scrollTopBtn) {
+    const syncScrollTopBtn = () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 260);
+    };
+    window.addEventListener('scroll', syncScrollTopBtn, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.soundMgr?.playClick?.();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    syncScrollTopBtn();
+  }
+
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       closeMobileSidebar();
@@ -708,6 +728,18 @@ function switchMode(mode) {
   renderCurrentView();
 }
 
+function syncQuickLayoutState(mode) {
+  const activeNavBtn = document.querySelector(`.side-nav .mode-pill[data-mode="${mode}"] .mode-label`);
+  const crumbEl = document.getElementById('activeBreadcrumbTitle');
+  if (crumbEl) {
+    crumbEl.innerText = activeNavBtn ? activeNavBtn.innerText.trim() : 'Bảo Long Thám Hiểm';
+  }
+  document.querySelectorAll('#quickHubBar .quick-hub-chip').forEach(btn => {
+    const list = (btn.dataset.modes || '').split(',').map(s => s.trim());
+    btn.classList.toggle('active', list.includes(mode));
+  });
+}
+
 function renderCurrentView() {
   stopAutoPlay();
   const roadmapBox = document.getElementById('roadmapBox');
@@ -750,6 +782,7 @@ function renderCurrentView() {
   if (japaneseContainer) japaneseContainer.style.display = 'none';
   if (aboutContainer) aboutContainer.style.display = 'none';
   if (dailyHubHost) dailyHubHost.style.display = currentMode === 'about' ? 'none' : '';
+  syncQuickLayoutState(currentMode);
   if (arcadeContainer) arcadeContainer.style.display = 'none';
   gameViewContainer.style.display = 'none';
   roadmapBox.style.display = 'none';
@@ -874,6 +907,32 @@ function renderRoadmapHeader(lessonsList, tagLabel, challengeLabel) {
   document.getElementById('lessonProgressBar').style.width = `${pct}%`;
   document.getElementById('lessonProgressText').innerText =
     `${learnedInLesson} / ${totalInLesson} từ đã khám phá${pct === 100 ? ' 🎉' : ''}`;
+
+  // Chuyển nhanh Bài trước / Bài sau
+  const btnPrevLes = document.getElementById('btnPrevLesson');
+  const btnNextLes = document.getElementById('btnNextLesson');
+  if (btnPrevLes) {
+    btnPrevLes.disabled = currentLessonIdx <= 0;
+    btnPrevLes.onclick = () => {
+      if (currentLessonIdx <= 0) return;
+      currentLessonIdx--;
+      phonicsShowStories = false;
+      phonicsShowSentences = false;
+      window.soundMgr.playClick();
+      renderCurrentView();
+    };
+  }
+  if (btnNextLes) {
+    btnNextLes.disabled = currentLessonIdx >= lessonsList.length - 1;
+    btnNextLes.onclick = () => {
+      if (currentLessonIdx >= lessonsList.length - 1) return;
+      currentLessonIdx++;
+      phonicsShowStories = false;
+      phonicsShowSentences = false;
+      window.soundMgr.playClick();
+      renderCurrentView();
+    };
+  }
 
   // Nút nghe cả bài
   const btnAuto = document.getElementById('btnAutoPlayLesson');
