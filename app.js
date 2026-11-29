@@ -386,6 +386,7 @@ function syncTopControlsUI() {
 
 function initEventListeners() {
   document.getElementById('btnHome')?.addEventListener('click', () => switchMode('vocab'));
+  document.getElementById('btnOpenAboutTab')?.addEventListener('click', () => switchMode('about'));
   document.getElementById('btnOpenProfile')?.addEventListener('click', openStickerModal);
   document.getElementById('btnOpenStickersBanner')?.addEventListener('click', openStickerModal);
   document.getElementById('stickerModalCloseBtn')?.addEventListener('click', () => {
@@ -677,8 +678,10 @@ function switchMode(mode) {
   document.querySelectorAll('.mode-pill').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
+  document.getElementById('btnOpenAboutTab')?.classList.toggle('active', mode === 'about');
 
   const msgs = {
+    about: 'ℹ️ Giới thiệu: Tổng quan hệ thống học tập song ngữ Việt – Nhật Bảo Long!',
     vocab: '📖 Chế độ: Học từ mới (12 bài học cả năm Lớp 1)',
     phonics: '🔤 Chế độ: Đánh vần (12 bài vần) & 6 Bài Đọc Hiểu HK2',
     alphabet: '🔠 Bảng chữ cái, 11 Phụ âm ghép, 6 Thanh điệu & Chính tả',
@@ -716,6 +719,8 @@ function renderCurrentView() {
   const artsContainer = document.getElementById('artsContainer');
   const englishContainer = document.getElementById('englishContainer');
   const japaneseContainer = document.getElementById('japaneseContainer');
+  const aboutContainer = document.getElementById('aboutContainer');
+  const dailyHubHost = document.getElementById('dailyHubHost');
   const arcadeContainer = document.getElementById('arcadeContainer');
   const gameViewContainer = document.getElementById('gameViewContainer');
 
@@ -734,11 +739,15 @@ function renderCurrentView() {
   if (artsContainer) artsContainer.style.display = 'none';
   if (englishContainer) englishContainer.style.display = 'none';
   if (japaneseContainer) japaneseContainer.style.display = 'none';
+  if (aboutContainer) aboutContainer.style.display = 'none';
+  if (dailyHubHost) dailyHubHost.style.display = currentMode === 'about' ? 'none' : '';
   if (arcadeContainer) arcadeContainer.style.display = 'none';
   gameViewContainer.style.display = 'none';
   roadmapBox.style.display = 'none';
 
-  if (currentMode === 'vocab') {
+  if (currentMode === 'about') {
+    if (aboutContainer) aboutContainer.style.display = 'block';
+  } else if (currentMode === 'vocab') {
     roadmapBox.style.display = 'block';
     cardsContainer.style.display = 'grid';
     renderRoadmapHeader(VOCAB_LESSONS, 'LỘ TRÌNH TỪ MỚI (12 BÀI)', 'Thử thách ghép chữ');

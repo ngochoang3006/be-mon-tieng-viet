@@ -2,7 +2,7 @@
 
 > **Tên ứng dụng:** Bảo Long Thám Hiểm Tiếng Việt – Hệ Thống Học Tập & Vui Chơi Lớp 1 Song Ngữ Việt – Nhật  
 > **Repository Git:** https://github.com/ngochoang3006/be-mon-tieng-viet.git  
-> **Nhánh hiện tại:** `main` (nền `4f3b9cd` + bản nâng cấp toàn diện theo `FEEDBACK_BAN_CAP_NHAT.md` & mở rộng `20` Truyện Đọc 小1 `v20261129v20`)  
+> **Nhánh hiện tại:** `main` (nền `4f3b9cd` + bản nâng cấp toàn diện theo `FEEDBACK_BAN_CAP_NHAT.md` & mở rộng `20` Truyện Đọc 小1 `v20261129v22`)  
 > **Ngày cập nhật hồ sơ & chạy kiểm thử:** 29/11/2026
 
 Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản vá kiểm toán `FEEDBACK_BAN_CAP_NHAT.md`, hệ thống 20 Truyện Đọc Tiếng Nhật 小1 chuẩn 80 Kanji MEXT, kho 2.452 cặp MP3 song giọng Edge Neural & kết quả kiểm thử tĩnh/trình duyệt thực tế.
@@ -21,7 +21,7 @@ Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản v
 | [`story_scenes.js`](story_scenes.js) | 1.703 dòng<br>(80.908 B) | **Bộ dựng cảnh hoạt họa 60fps (`STORYBOARDS` cho toàn bộ 20 truyện Nhật `ja_story_1..20`, 6 truyện Việt, `traffic_hero`; `34` `BACKDROPS`, nhân vật/prop mới: Gấu, Rùa, Thủy cung, 6 tượng Jizo, Mặt trăng-Mây, Sinh vật biển, Sâu-Kén-Bướm, Bento, Sàn Sumo, Bồ công anh)** | **IIFE Module `window.storySceneRenderer` (`drawSceneAnimated`, `getSceneExtras`)** |
 | [`living_media.js`](living_media.js) | 1.367 dòng<br>(58.819 B) | **Rạp Phim Hoạt Hình 60fps Offline (`storyTheater` cho 26 truyện Việt–Nhật + Asagao + Giao thông), Kho Video Ba Mẹ (`customVideoStore` giới hạn 150MB/tệp & 600MB tổng + kiểm tra `storage.estimate()` + `referrerpolicy="no-referrer"` trên `youtube-nocookie.com`), `livingFX` & `dinoBuddy`** | **IIFE Module (`initLivingMedia`, `openStoryTheater`, `openVideoHub`, `livingFX`, `dinoBuddy`, `customVideoStore`)** |
 | [`dino_dragon_games.js`](dino_dragon_games.js) | 609 dòng<br>(25.646 B) | **4 Trò chơi Rồng & Khủng Long: Ấp Trứng Rồng (`8` màu trứng), Rồng Bắt Chữ, Cho Khủng Long Ăn Chữ (`EDIBLE_DINO_WORDS`) & Ấp Trứng Khủng Long Bí Ẩn (`10` trứng)** | **IIFE Module `window.dinoDragonGames`** |
-| [`app.js`](app.js) | 3.553 dòng<br>(140.977 B) | Điều phối toàn app, HiDPI Canvas 4 ô ly kèm nút Undo (`vnUndoStack` / `#btnCanvasUndo`), giới hạn sao thưởng thành thạo ngày, sao lưu tự động & xác nhận inline trước khi nhập JSON (`#parentImportConfirmRow`), 9 Mini-game & drawer `#sideNav` | **83 top-level functions** |
+| [`app.js`](app.js) | 3.562 dòng<br>(141.669 B) | Điều phối toàn app, HiDPI Canvas 4 ô ly kèm nút Undo (`vnUndoStack` / `#btnCanvasUndo`), giới hạn sao thưởng thành thạo ngày, sao lưu tự động & xác nhận inline trước khi nhập JSON (`#parentImportConfirmRow`), 9 Mini-game & drawer `#sideNav` | **83 top-level functions** |
 | [`math.js`](math.js) | 1.932 dòng<br>(82.655 B) | Toán Lớp 1 VN & JP, Đồng hồ, Thước cm (`? cm` khi đố), Hình 2D/3D, Thứ; tích hợp `window.recordAnswer?.(...)` vào cả đúng và sai trên toàn bộ 4 dạng quiz (Giờ, Thước, Thứ, Hình) | **28 top-level functions** |
 | [`science_life.js`](science_life.js) | 645 dòng<br>(36.400 B) | Tự nhiên & Đời sống, cây Bìm Bìm `あさがお`, 5 Giác quan & **Phòng Thí Nghiệm Vật Nổi – Vật Chìm** tương tác | **9 top-level functions** |
 | [`ethics.js`](ethics.js) | 899 dòng<br>(45.236 B) | Đạo Đức Lớp 1: 12 bài học + 12 tình huống minh họa riêng (`sit_*.svg` & `sc_topic_1.jpg`), Đèn giao thông & Phân loại rác | **12 top-level functions** |
@@ -30,11 +30,11 @@ Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản v
 | [`english.js`](english.js) | 696 dòng<br>(34.731 B) | Tiếng Anh Lớp 1 (`Jenny & Andrew`, 26 ABC, 8 chủ đề `64` từ, Đố vui & Ghép từ) | **10 top-level functions** |
 | [`dragons.js`](dragons.js) | 502 dòng<br>(23.507 B) | Vương Quốc Rồng (`8` loài), gầm rung & hạt theo nguyên tố, Đố vui, Lật thẻ, Ấp Trứng & Rồng Bắt Chữ | **7 top-level functions** |
 | [`arcade.js`](arcade.js) | 1.521 dòng<br>(59.653 B) | Giải Đua 3 Chặng: AI bám đuổi thực sự có sprint (`effectiveBase * 1.035`), Cổng Chữ thưởng `+12 🪙` sống + Nitro `145`, stun sai cổng + đọc lại đáp án, trần Xu Arcade `120 🪙/ngày` | **32 top-level functions** |
-| [`sw.js`](sw.js) | 144 dòng<br>(4.597 B) | Service Worker PWA (`baolong-shell-v20261129v20` + `baolong-media-v1`): tách cache Shell và Media bền vững, hỗ trợ `HTTP 206 Partial Content` tua/phát âm thanh offline (`handleMediaRangeRequest`), precache đủ 20 bìa SVG truyện Nhật | **1 top-level helper (`handleMediaRangeRequest`)** |
+| [`sw.js`](sw.js) | 144 dòng<br>(4.597 B) | Service Worker PWA (`baolong-shell-v20261129v22` + `baolong-media-v1`): tách cache Shell và Media bền vững, hỗ trợ `HTTP 206 Partial Content` tua/phát âm thanh offline (`handleMediaRangeRequest`), precache đủ 20 bìa SVG truyện Nhật | **1 top-level helper (`handleMediaRangeRequest`)** |
 
 ---
 
-## 2. Nâng Cấp Trọng Tâm Theo `FEEDBACK_BAN_CAP_NHAT.md` & Mở Rộng 20 Truyện Đọc 小1 (`v20261129v20`)
+## 2. Nâng Cấp Trọng Tâm Theo `FEEDBACK_BAN_CAP_NHAT.md` & Mở Rộng 20 Truyện Đọc 小1 (`v20261129v22`)
 
 1. **Mở rộng & chuẩn hóa toàn bộ 20 Truyện Đọc Tiếng Nhật 小1 ([`japanese.js`](japanese.js), [`story_scenes.js`](story_scenes.js), [`tools/gen_ja_stories_audio.py`](tools/gen_ja_stories_audio.py)):**
    - **Sửa nội dung, chính tả & Kanji ở `ja_story_1..10`:** Sửa *Củ cải khổng lồ* (`あまくて おおきな`, bổ sung đủ dây chuyền kéo bà/ông/củ cải ở L6 & L8), *Đám mây cá voi* (đồng bộ lớp `1-2`, hạ `校庭`/`住` về Hiragana), *Guồng quay tơ* (chỉnh cốt truyện mùa đông tránh rét ở làng dưới chân núi – mùa xuân trở về thấy tơ quay dưới trăng đồng bộ với Cảnh 6 `winter_snow`), *Bức thư của Ếch và Cóc* (đổi huy hiệu `小1–小2`, đồng bộ câu kết L8), *Momotaro* (`bên bờ sông`, sửa động tác Chó cắn – Khỉ cào – Chim trĩ mổ ở L7), *So sánh các loại xe* (sửa lỗi chính tả `にもつ` thay cho `にもの`), *Động vật sơ sinh* (sửa kích thước Kangaroo sơ sinh `おやゆびの さきほど`), và **giản lược 100% Kanji vượt cấp ở cả 20 truyện về đúng danh sách 80 Kanji MEXT 小1** (`一..糸`).
@@ -57,9 +57,9 @@ Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản v
 
 ### A. Kiểm tra tĩnh tự động ([`tools/audit.py`](tools/audit.py))
 ```text
-DOM IDs: html=631, dyn_js=95, getElementById=585, missing=0
+DOM IDs: html=633, dyn_js=95, getElementById=587, missing=0
 Local Images: 81 referenced, missing=0
-CSS Classes: used=759, defined=801, missing=0
+CSS Classes: used=778, defined=820, missing=0
 A11y & Button types: checked 17 files, issues=0
 Audio MP3s: female=2452, male=2452, size_mb=89.63, small=0, identical_FM=0, gtts_fff384c4=0
 Puzzle checks: 229 lesson words + 12 hard cases verified
@@ -82,7 +82,9 @@ AUDIT PASSED: All DOM, CSS, A11y, Image, Audio, Puzzle & JS checks clean!
   - Sửa lỗi `404` trong `Đố Vui Nhật` ([`japanese.js`](japanese.js)) khi thẻ Hiragana/Katakana gọi nhầm `vi_h_*` / `vi_k_*` không tồn tại.
   - Sửa lỗi chữ trắng trên nền trắng ở các nút `.mode-pill` / `.game-tab-btn` / `.lesson-tab` vừa mất `.active` ([`style.css`](style.css)) do `transition: all 0.15s` tách nhịp giữa `background: linear-gradient` và `color`.
   - Đồng bộ live tên bé & số sao ở `#profileNameLabel` và `#stickerModalTitle` khi thêm/đổi hồ sơ nhiều bé; bổ sung `check_js_const_reassign()` vào [`tools/audit.py`](tools/audit.py).
-  - Xác nhận trực tiếp trên `http://127.0.0.1:8080/?v=20261129v20`: **9/9 mini-game Game Hub**, **5/5 chế độ Rồng**, **Giải đua 3D/2D**, **Việt/Toán/Đạo Đức/Khoa Học/Nghệ Thuật/Anh/Nhật/Video/Phụ Huynh** chạy sạch `0` lỗi console, `0` pageerror, `0` HTTP `>= 400`.
+  - Xác nhận trực tiếp trên `http://127.0.0.1:8080/?v=20261129v22`: **9/9 mini-game Game Hub**, **5/5 chế độ Rồng**, **Giải đua 3D/2D**, **Việt/Toán/Đạo Đức/Khoa Học/Nghệ Thuật/Anh/Nhật/Video/Phụ Huynh** chạy sạch `0` lỗi console, `0` pageerror, `0` HTTP `>= 400`.
+
+- **Bổ sung Tab Giới Thiệu Web (`v21` → `v22`):** Thêm mục `[data-mode="about"]` (`ℹ️ Giới thiệu Web`) ở đầu Sidebar, nút `#btnOpenAboutTab` (`ℹ️ Giới thiệu`) trên thanh tiêu đề (đã sửa `flex-wrap: wrap` trên `.explorer-status-strip` để hiển thị gọn trên mobile `390×844`) và màn hình tổng quan `#aboutContainer` (6 thẻ tóm tắt tính năng bấm chuyển môn nhanh, hướng dẫn 3 bước cho người mới, cam kết an toàn/offline PWA), xác nhận `0` console/pageerror & `0` HTTP `>= 400` trên desktop & mobile.
 
 ---
 

@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261129v20">
+  <link rel="stylesheet" href="style.css?v=20261129v22">
   <!-- Google Fonts chuẩn trẻ thơ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,6 +67,13 @@
       </div>
 
       <div class="side-nav-groups">
+        <div class="side-nav-group">
+          <div class="side-group-label">👋 Tổng Quan</div>
+          <button type="button" class="mode-pill mode-pill-about" data-mode="about" title="Giới thiệu về trang web">
+            <span class="mode-ico">ℹ️</span>
+            <span class="mode-label">Giới thiệu Web</span>
+          </button>
+        </div>
         <div class="side-nav-group">
           <div class="side-group-label">🇻🇳 Lớp 1 Việt Nam</div>
           <button type="button" class="mode-pill" data-mode="alphabet" title="Chữ cái &amp; Chính tả">
@@ -155,6 +162,9 @@
         </div>
         <button type="button" class="btn-theater-pill" id="btnOpenVideoHub" title="Mở Rạp Phim Hoạt Hình Offline & Video của Ba Mẹ">
           <span>🎬</span> Rạp Phim &amp; Video
+        </button>
+        <button type="button" class="btn-about-pill" id="btnOpenAboutTab" title="Giới thiệu tổng quan về trang web cho người mới">
+          <span>ℹ️</span> Giới thiệu
         </button>
       </div>
     </section>
@@ -1955,6 +1965,92 @@
         </div>
       </div>
     </section>
+
+    <!-- KHU VỰC GIỚI THIỆU WEBSITE CHO NGƯỜI LẦN ĐẦU TRUY CẬP -->
+    <section id="aboutContainer" style="display: none;">
+      <div class="about-hero-card">
+        <div class="about-badge">🦖 HỆ THỐNG HỌC TẬP SONG NGỮ LỚP 1 • MIỄN PHÍ &amp; OFFLINE 100%</div>
+        <h2 class="about-title">Chào mừng đến với Bảo Long Thám Hiểm Việt – Nhật!</h2>
+        <p class="about-desc">
+          Đây là <strong>ngôi trường học tập &amp; vui chơi tương tác toàn diện dành cho trẻ 6 tuổi (Lớp 1)</strong>, kết hợp song song chương trình Tiểu học Việt Nam (CT GDPT 2018) và Tiểu học Nhật Bản (MEXT 小学1年生). Toàn bộ hình ảnh minh họa, truyện hoạt họa 60fps và hơn <strong>2.452 cặp âm thanh giọng Nữ &amp; Nam tự nhiên</strong> chạy trực tiếp trên trình duyệt — không quảng cáo, không cần tài khoản và hoạt động ngay cả khi mất mạng!
+        </p>
+        <div class="about-cta-row">
+          <button type="button" class="challenge-btn" onclick="switchMode('vocab')">📖 Bắt đầu học Tiếng Việt</button>
+          <button type="button" class="tool-chip" style="background:#fff1f2; color:#be123c; border-color:#fda4af;" onclick="switchMode('japanese')">🇯🇵 Học Tiếng Nhật 小1</button>
+          <button type="button" class="tool-chip" style="background:#fdf2f8; color:#be185d; border-color:#f9a8d4;" onclick="switchMode('math')">🧮 Làm Toán Lớp 1</button>
+          <button type="button" class="tool-chip" style="background:#f5f3ff; color:#6d28d9; border-color:#c4b5fd;" onclick="switchMode('game')">🎮 Chơi 9 Mini-Game</button>
+        </div>
+      </div>
+
+      <div class="about-section-card">
+        <h3 class="section-blue-title" style="color:#0f766e;"><span>🗺️</span> Trang Web Này Có Gì? (Nhấn vào từng thẻ để mở thử ngay)</h3>
+        <p class="section-sub-desc">Tất cả môn học, truyện kể và trò chơi được sắp xếp gọn trong thanh <strong>Môn học</strong> bên trái màn hình:</p>
+        <div class="about-features-grid">
+          <button type="button" class="about-feature-card" onclick="switchMode('vocab')">
+            <div class="about-fc-icon">🇻🇳</div>
+            <div class="about-fc-title">Tiếng Việt Lớp 1 Trọn Năm</div>
+            <p class="about-fc-desc">29 chữ cái, 11 phụ âm ghép, 6 thanh điệu, 6 quy tắc chính tả, 12 bài từ mới, 12 bài đánh vần kèm 36 câu giải mã, 6 truyện đọc hiểu &amp; bảng tập viết 4 ô ly.</p>
+          </button>
+          <button type="button" class="about-feature-card" onclick="switchMode('japanese')">
+            <div class="about-fc-icon">🇯🇵</div>
+            <div class="about-fc-title">Tiếng Nhật 小1 (MEXT)</div>
+            <p class="about-fc-desc">71 Hiragana, 46 Katakana (+ 25 đục &amp; 10 âm ghép), 80 Kanji có hoạt họa thứ tự nét chuẩn MEXT trên ô Masume, 8 chủ đề từ vựng, 20 Truyện Đọc 小1 &amp; Đố vui Nhật.</p>
+          </button>
+          <button type="button" class="about-feature-card" onclick="switchMode('math')">
+            <div class="about-fc-icon">🧮</div>
+            <div class="about-fc-title">Toán, Khoa Học &amp; Đạo Đức</div>
+            <p class="about-fc-desc">Toán 0–100 song ngữ Việt–Nhật, Sakura tách gộp, đồng hồ, thước cm, hình 2D/3D; Tự nhiên trồng Asagao &amp; Thí nghiệm Nổi/Chìm; Đạo Đức 12 bài học, đèn GT &amp; Sống Xanh.</p>
+          </button>
+          <button type="button" class="about-feature-card" onclick="switchMode('arts_pe')">
+            <div class="about-fc-icon">🎨</div>
+            <div class="about-fc-title">Nhạc Họa, Thể Dục &amp; Tiếng Anh</div>
+            <p class="about-fc-desc">Đàn Pianica tập đánh theo đèn, pha màu &amp; tô 4 tranh mẫu cầu vồng, HLV thể dục 15 giây; Tiếng Anh 26 ABC &amp; 8 chủ đề (64 từ vựng) cùng Jenny &amp; Andrew.</p>
+          </button>
+          <button type="button" class="about-feature-card" onclick="switchMode('game')">
+            <div class="about-fc-icon">🦖</div>
+            <div class="about-fc-title">Khủng Long, Rồng &amp; 9 Mini-Game</div>
+            <p class="about-fc-desc">10 Khủng Long &amp; 12 Xe cộ ảnh thực tế, 8 Rồng Thần ấp trứng &amp; bắt chữ, 9 mini-game (Ghép chữ, Tàu Shinkansen, Lật thẻ 3D, Hóa thạch…) &amp; Giải Đua 4 nút.</p>
+          </button>
+          <button type="button" class="about-feature-card" onclick="openVideoHub()">
+            <div class="about-fc-icon">🎬</div>
+            <div class="about-fc-title">Rạp Phim 60fps &amp; Góc Phụ Huynh</div>
+            <p class="about-fc-desc">Xem offline 26 Phim Truyện hoạt họa theo từng câu; Góc Phụ Huynh (khóa toán bảo vệ) có báo cáo 7 ngày, ôn tập Leitner SRS, thu âm giọng Ba/Mẹ &amp; đa hồ sơ cho nhiều bé.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="about-section-card" style="border-color:#bae6fd;">
+        <h3 class="section-blue-title" style="color:#0369a1;"><span>💡</span> Hướng Dẫn 3 Bước Cho Người Mới Vào Web</h3>
+        <div class="about-steps-grid">
+          <div class="about-step-card">
+            <div class="about-step-num">1</div>
+            <div class="about-step-title">Chọn môn từ Menu Trái</div>
+            <p class="about-step-desc">Trên máy tính chọn trực tiếp ở cột trái; trên điện thoại/iPad bấm nút <strong>☰ Môn học</strong> góc trên bên trái để mở danh sách toàn bộ môn.</p>
+          </div>
+          <div class="about-step-card">
+            <div class="about-step-num">2</div>
+            <div class="about-step-title">Nghe Giọng Cô / Giọng Ba</div>
+            <p class="about-step-desc">Chạm từng thẻ bài học để nghe phát âm tự nhiên. Dùng nút <strong>👩 Nữ / 👨 Nam</strong> và <strong>⚡ Chuẩn / 🐢 Chậm</strong> ở góc trên bên phải cho bé dễ nghe vần.</p>
+          </div>
+          <div class="about-step-card">
+            <div class="about-step-num">3</div>
+            <div class="about-step-title">Mở Kho Sticker &amp; Góc Ba Mẹ</div>
+            <p class="about-step-desc">Bé học mỗi ngày để tích ⭐ mở khóa Sticker Khủng long. Ba mẹ bấm vào tên bé trên góc trái để vào <strong>Góc Phụ Huynh</strong>, tải gói Offline cho iPad hoặc thêm hồ sơ riêng cho từng bé.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-safety-box">
+        <div style="font-size:15px; font-weight:900; color:#15803d; margin-bottom:6px;">🔒 Riêng Tư, An Toàn Trẻ Em &amp; Công Nghệ Offline PWA</div>
+        <p style="margin:0; font-size:13.5px; line-height:1.6; color:#334155;">
+          Ứng dụng chạy <strong>100% ở phía trình duyệt (Client-side)</strong>: không đăng nhập tài khoản, không theo dõi người dùng và không gửi dữ liệu ra máy chủ ngoài. Tiến độ học, bản thu âm giọng Ba/Mẹ và video tự thêm được lưu cục bộ hoàn toàn trong thiết bị của gia đình (<code>localStorage</code>, <code>IndexedDB</code> &amp; <code>Cache API</code>).
+        </p>
+        <div class="about-cta-row" style="margin-top:12px;">
+          <button type="button" class="tool-chip" style="background:#dcfce7; border-color:#22c55e; color:#15803d;" onclick="openStickerModal()">🏆 Mở Kho Sticker &amp; Góc Ba Mẹ</button>
+          <button type="button" class="tool-chip" onclick="openVideoHub()">🎬 Mở Rạp Phim &amp; Video</button>
+        </div>
+      </div>
+    </section>
   </main>
   </div><!-- /.app-shell -->
 
@@ -2165,25 +2261,25 @@
   <canvas id="confettiCanvas"></canvas>
 
   <!-- Scripts -->
-  <script defer src="data.js?v=20261129v20"></script>
-  <script defer src="speech.js?v=20261129v20"></script>
-  <script defer src="math.js?v=20261129v20"></script>
-  <script defer src="ethics.js?v=20261129v20"></script>
-  <script defer src="english.js?v=20261129v20"></script>
-  <script defer src="japanese.js?v=20261129v20"></script>
-  <script defer src="science_life.js?v=20261129v20"></script>
-  <script defer src="arts_pe.js?v=20261129v20"></script>
-  <script defer src="arcade.js?v=20261129v20"></script>
-  <script defer src="dragons.js?v=20261129v20"></script>
-  <script defer src="learning_plus.js?v=20261129v20"></script>
-  <script defer src="dino_dragon_games.js?v=20261129v20"></script>
-  <script defer src="story_scenes.js?v=20261129v20"></script>
-  <script defer src="living_media.js?v=20261129v20"></script>
-  <script defer src="app.js?v=20261129v20"></script>
+  <script defer src="data.js?v=20261129v22"></script>
+  <script defer src="speech.js?v=20261129v22"></script>
+  <script defer src="math.js?v=20261129v22"></script>
+  <script defer src="ethics.js?v=20261129v22"></script>
+  <script defer src="english.js?v=20261129v22"></script>
+  <script defer src="japanese.js?v=20261129v22"></script>
+  <script defer src="science_life.js?v=20261129v22"></script>
+  <script defer src="arts_pe.js?v=20261129v22"></script>
+  <script defer src="arcade.js?v=20261129v22"></script>
+  <script defer src="dragons.js?v=20261129v22"></script>
+  <script defer src="learning_plus.js?v=20261129v22"></script>
+  <script defer src="dino_dragon_games.js?v=20261129v22"></script>
+  <script defer src="story_scenes.js?v=20261129v22"></script>
+  <script defer src="living_media.js?v=20261129v22"></script>
+  <script defer src="app.js?v=20261129v22"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261129v20').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=20261129v22').catch(() => {});
       });
     }
   </script>
