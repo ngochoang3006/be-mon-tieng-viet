@@ -354,11 +354,10 @@ function buildStageGates(mode, finishDist) {
 
   // Ưu tiên cổng chữ mà bé từng sai trong wordStats
   const stats = (typeof explorerState !== 'undefined' && explorerState.wordStats) || {};
-  const sortedPool = [...ARCADE_GATE_POOL].sort((a, b) => {
-    const wa = stats[`gate_${a.target}`]?.wrong || 0;
-    const wb = stats[`gate_${b.target}`]?.wrong || 0;
-    if (wa !== wb) return wb - wa;
-    return Math.random() - 0.5;
+  const sortedPool = shuffleArray(ARCADE_GATE_POOL).sort((a, b) => {
+    const wa = stats[`gate_${a.target}`]?.wrongRecent ?? (stats[`gate_${a.target}`]?.wrong || 0);
+    const wb = stats[`gate_${b.target}`]?.wrongRecent ?? (stats[`gate_${b.target}`]?.wrong || 0);
+    return wb - wa;
   });
 
   const fractions = [0.16, 0.30, 0.46, 0.60, 0.75, 0.88];
@@ -370,7 +369,7 @@ function buildStageGates(mode, finishDist) {
       const extra = allChars.find(c => !baseChoices.includes(c)) || 'a';
       baseChoices.push(extra);
     }
-    const shuffled = baseChoices.sort(() => Math.random() - 0.5);
+    const shuffled = shuffleArray(baseChoices);
     return {
       id: `g_${idx}`,
       dist: Math.round(finishDist * frac),
@@ -444,10 +443,10 @@ function resetArcadeRace(autoStart = false, preserveKeys = false) {
     activeGate: null,
     rivals: rivalsPool.map((r, idx) => ({
       hero: r,
-      dist: isVerticalCar ? 35 + idx * 14 : 25 + idx * 12,
+      dist: isVerticalCar ? 48 + idx * 16 : 38 + idx * 14,
       x: isVerticalCar ? carLanes[idx === 1 ? 3 : idx] : 160,
       y: isVerticalCar ? 250 : sideLanes[idx % 3],
-      speedBias: 0.94 + idx * 0.045,
+      speedBias: 0.99 + idx * 0.045,
       wobbleSeed: idx * 2.1
     })),
     items: buildInitialTrackItems(currentArcadeMode, cfg.finishDist, gates),
@@ -733,17 +732,17 @@ function arcadeTick(ts) {
     window.showToast?.(`${stObj.icon} ${stObj.name.toUpperCase()}!`);
   }
 
-  // Rubber-banding AI đối thủ bám sát kịch tính
+  // Rubber-banding AI đối thủ cạnh tranh thực tế (cần lái qua Cổng Chữ & nhấn tăng tốc để về nhất!)
+  const sprintMult = pct > 0.72 ? 1.06 : 1.0;
   arcadeState.rivals.forEach((rv) => {
     const gap = rv.dist - arcadeState.playerDist;
     let rubberMult = 1.0;
-    if (gap > 240) rubberMult = 0.78;
-    else if (gap > 110) rubberMult = 0.89;
-    else if (gap < -220) rubberMult = 1.24;
-    else if (gap < -90) rubberMult = 1.12;
-    // Đoạn nước rút cuối (<90%): giữ kịch tính sát nút
-    const wave = Math.sin(arcadeState.tick * 0.03 + rv.wobbleSeed) * 0.28;
-    const spd = Math.max(2.0, rv.hero.baseSpd * rv.speedBias * rubberMult + wave);
+    if (gap > 220) rubberMult = 0.88;
+    else if (gap > 90) rubberMult = 0.96;
+    else if (gap < -140) rubberMult = 1.24;
+    else if (gap < -45) rubberMult = 1.14;
+    const wave = Math.sin(arcadeState.tick * 0.03 + rv.wobbleSeed) * 0.22;
+    const spd = Math.max(2.2, effectiveBase * 1.035 * rv.speedBias * rubberMult * sprintMult + wave);
     rv.dist += spd * dt;
     if (currentArcadeMode === 'car') {
       rv.x = Math.max(175, Math.min(585, rv.x + Math.sin(arcadeState.tick * 0.02 + rv.wobbleSeed) * 0.5 * dt));
@@ -839,20 +838,26 @@ function arcadeTick(ts) {
         const isCorrect = closestLane.raw === g.target;
         if (isCorrect) {
           arcadeState.gatesCorrect++;
-          arcadeState.boostTimer = Math.round(115 * boostDurBonus);
+          arcadeState.boostTimer = Math.round(145 * boostDurBonus);
           arcadeState.shakeTimer = 14;
           spawnArcadeParticles(arcadeState.playerX, arcadeState.playerY, '#22c55e', 14, 4.5);
           window.soundMgr?.playCorrect();
-          window.awardCoins?.(10);
+          const gainedLive = awardArcadeCoinsCapped(12);
           window.recordAnswer?.(`gate_${g.target}`, true, { label: `Chữ ${g.target.toUpperCase()}`, mode: 'arcade', audioKey: g.audioKey });
-          window.showToast?.(`🎉 Đúng cổng "${g.target.toUpperCase()}"! Nitro siêu tốc +10 🪙 Xu!`);
+          window.showToast?.(`🎉 Đúng cổng "${g.target.toUpperCase()}"! Nitro siêu tốc${gainedLive > 0 ? ` +${gainedLive} 🪙 Xu` : ''}!`);
         } else {
-          arcadeState.stunTimer = 38;
-          arcadeState.shakeTimer = 14;
+          arcadeState.stunTimer = 68;
+          arcadeState.playerSpeed = Math.max(1.2, arcadeState.playerSpeed * 0.45);
+          arcadeState.shakeTimer = 16;
           spawnArcadeParticles(arcadeState.playerX, arcadeState.playerY, '#f97316', 10, 3.5);
           window.soundMgr?.playWrong();
+          setTimeout(() => {
+            if (typeof currentMode !== 'undefined' && currentMode === 'arcade') {
+              window.soundMgr?.playAudioFile(g.audioKey, null, g.target);
+            }
+          }, 280);
           window.recordAnswer?.(`gate_${g.target}`, false, { label: `Chữ ${g.target.toUpperCase()}`, mode: 'arcade', audioKey: g.audioKey });
-          window.showToast?.(`💡 Chữ cần tìm là "${g.target.toUpperCase()}" (đã lưu vào Ôn tập hôm nay)!`);
+          window.showToast?.(`💡 Chữ đúng là "${g.target.toUpperCase()}" — nghe lại & lưu vào Ôn tập!`);
         }
       }
     });
@@ -904,20 +909,32 @@ function updateArcadeHud() {
   updateArcadeCoinsUI();
 }
 
+const DAILY_ARCADE_COIN_CAP = 120;
+function awardArcadeCoinsCapped(rawAmount) {
+  const n = Math.max(0, Math.floor(Number(rawAmount) || 0));
+  if (!n || typeof awardCoins !== 'function') return 0;
+  const log = typeof ensureTodayLog === 'function' ? ensureTodayLog() : null;
+  const actual = log ? Math.min(n, Math.max(0, DAILY_ARCADE_COIN_CAP - (log.arcadeCoins || 0))) : n;
+  if (log) log.arcadeCoins = (log.arcadeCoins || 0) + actual;
+  if (actual > 0) awardCoins(actual);
+  return actual;
+}
+
 function finishArcadeRace() {
   arcadeState.phase = 'finished';
   stopArcadeGameLoop();
   updateGatePromptBar(null);
   drawArcadeFrame();
 
-  // Đua chỉ cho 1-3 ⭐ (theo trần ngày), phần lớn là 🪙 Xu để nâng cấp!
+  // Đua chỉ cho 1-3 ⭐ (theo trần ngày); Xu chủ yếu đến từ qua đúng Cổng Chữ (cũng có trần ngày)!
   const rank = arcadeState.rank;
   const starReward = rank === 1 ? 3 : (rank === 2 ? 2 : 1);
   const log = typeof ensureTodayLog === 'function' ? ensureTodayLog() : null;
   const cap = (typeof explorerState !== 'undefined' && explorerState.parentSettings?.dailyArcadeCap) || 25;
   const actualStars = log ? Math.min(starReward, Math.max(0, cap - (log.arcadeStars || 0))) : starReward;
-  const rankCoins = rank === 1 ? 25 : (rank === 2 ? 18 : 12);
-  const totalCoins = rankCoins + arcadeState.starsPicked + arcadeState.gatesCorrect * 8;
+  const rankCoins = rank === 1 ? 14 : (rank === 2 ? 9 : (rank === 3 ? 5 : 2));
+  const rawTotalCoins = rankCoins + arcadeState.starsPicked + arcadeState.gatesCorrect * 6;
+  const actualEndCoins = awardArcadeCoinsCapped(rawTotalCoins);
 
   const pauseBtn = document.getElementById('btnArcadePause');
   if (pauseBtn) pauseBtn.style.display = 'none';
@@ -935,7 +952,8 @@ function finishArcadeRace() {
   if (resTitle) resTitle.innerText = medals[rank] || medals[4];
   if (resDesc) {
     const starTxt = actualStars > 0 ? `+${actualStars} ⭐` : '0 ⭐ (đạt trần đua hôm nay)';
-    resDesc.innerText = `Hạng ${rank}/4 • Qua đúng ${arcadeState.gatesCorrect}/${arcadeState.gatesTotal} Cổng Chữ • Nhận ${starTxt} & +${totalCoins} 🪙 Xu!`;
+    const coinTxt = actualEndCoins > 0 ? `+${actualEndCoins} 🪙 Xu` : '0 🪙 (đạt trần Xu đua hôm nay)';
+    resDesc.innerText = `Hạng ${rank}/4 • Qua đúng ${arcadeState.gatesCorrect}/${arcadeState.gatesTotal} Cổng Chữ • Nhận ${starTxt} & ${coinTxt}!`;
   }
   if (resBanner) resBanner.style.display = 'flex';
 
@@ -943,9 +961,8 @@ function finishArcadeRace() {
   const winKey = rank === 1 ? 'arcade_rank_1' : (rank === 2 ? 'arcade_rank_2' : 'arcade_rank_3');
   window.soundMgr?.playAudioFile(winKey, null, '');
   window.markDailyStep?.('play');
-  if (typeof awardCoins === 'function') awardCoins(totalCoins);
   if (typeof awardStars === 'function') {
-    awardStars(starReward, `${ARCADE_MODES[currentArcadeMode].title} Hạng ${rank} (+${totalCoins} 🪙 Xu)!`, true, 'arcade');
+    awardStars(starReward, `${ARCADE_MODES[currentArcadeMode].title} Hạng ${rank} (+${actualEndCoins} 🪙 Xu)!`, true, 'arcade');
   }
   renderArcadeGarage();
 }

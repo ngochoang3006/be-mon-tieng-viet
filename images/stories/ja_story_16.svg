@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#dcfce7"/>
+  <circle cx="95" cy="70" r="35" fill="#fde047"/>
+  <path d="M80 265 Q240 205 420 265 Q250 315 80 265 Z" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+  <!-- Cute green caterpillar & colorful butterfly -->
+  <g transform="translate(185,220)">
+    <circle cx="0" cy="0" r="18" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+    <circle cx="28" cy="-4" r="18" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+    <circle cx="56" cy="-6" r="19" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+    <circle cx="84" cy="-12" r="21" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+    <circle cx="91" cy="-18" r="4" fill="#fff"/><circle cx="92" cy="-18" r="2" fill="#0f172a"/>
+  </g>
+  <text x="480" y="150" font-size="88" text-anchor="middle">🦋</text>
+  <text x="380" y="210" font-size="36" text-anchor="middle">✨</text>
+</svg>

@@ -135,6 +135,91 @@ const JA_KANJI_STROKES = {
   '学': 8, '校': 10, '先': 6, '生': 5, '字': 6, '文': 4, '本': 5, '名': 6, '年': 6, '休': 6,
   '入': 2, '出': 5, '立': 5, '見': 7, '正': 5, '赤': 7, '青': 8, '白': 5, '王': 4, '糸': 6
 };
+const JA_KATA_DAKUON_DATA = [
+  { label: 'ガ', hiraKey: 'ja_hira_が', romaji: 'ga', ex: 'ガラス (Kính)' },
+  { label: 'ギ', hiraKey: 'ja_hira_ぎ', romaji: 'gi', ex: 'ギター (Đàn)' },
+  { label: 'グ', hiraKey: 'ja_hira_ぐ', romaji: 'gu', ex: 'グレープ (Nho)' },
+  { label: 'ゲ', hiraKey: 'ja_hira_げ', romaji: 'ge', ex: 'ゲーム (Game)' },
+  { label: 'ゴ', hiraKey: 'ja_hira_ご', romaji: 'go', ex: 'ゴリラ (Khỉ đột)' },
+  { label: 'ザ', hiraKey: 'ja_hira_ざ', romaji: 'za', ex: 'ピザ (Pizza)' },
+  { label: 'ジ', hiraKey: 'ja_hira_じ', romaji: 'ji', ex: 'ジュース (Nước ép)' },
+  { label: 'ズ', hiraKey: 'ja_hira_ず', romaji: 'zu', ex: 'ズボン (Quần dài)' },
+  { label: 'ゼ', hiraKey: 'ja_hira_ぜ', romaji: 'ze', ex: 'ゼロ (Số 0)' },
+  { label: 'ゾ', hiraKey: 'ja_hira_ぞ', romaji: 'zo', ex: 'ゾウ (Con voi)' },
+  { label: 'ダ', hiraKey: 'ja_hira_だ', romaji: 'da', ex: 'パンダ (Gấu trúc)' },
+  { label: 'ヂ', hiraKey: 'ja_hira_ぢ', romaji: 'ji', ex: 'ヂ (Âm ji)' },
+  { label: 'ヅ', hiraKey: 'ja_hira_づ', romaji: 'zu', ex: 'ヅ (Âm zu)' },
+  { label: 'デ', hiraKey: 'ja_hira_で', romaji: 'de', ex: 'デパート (Cửa hàng)' },
+  { label: 'ド', hiraKey: 'ja_hira_ど', romaji: 'do', ex: 'ドラゴン (Rồng)' },
+  { label: 'バ', hiraKey: 'ja_hira_ば', romaji: 'ba', ex: 'バス (Xe buýt)' },
+  { label: 'ビ', hiraKey: 'ja_hira_び', romaji: 'bi', ex: 'テレビ (Tivi)' },
+  { label: 'ブ', hiraKey: 'ja_hira_ぶ', romaji: 'bu', ex: 'テーブル (Cái bàn)' },
+  { label: 'ベ', hiraKey: 'ja_hira_べ', romaji: 'be', ex: 'ベッド (Giường)' },
+  { label: 'ボ', hiraKey: 'ja_hira_ぼ', romaji: 'bo', ex: 'ロボット (Robot)' },
+  { label: 'パ', hiraKey: 'ja_hira_ぱ', romaji: 'pa', ex: 'パン (Bánh mì)' },
+  { label: 'ピ', hiraKey: 'ja_hira_ぴ', romaji: 'pi', ex: 'ピアノ (Piano)' },
+  { label: 'プ', hiraKey: 'ja_hira_ぷ', romaji: 'pu', ex: 'プール (Hồ bơi)' },
+  { label: 'ペ', hiraKey: 'ja_hira_ぺ', romaji: 'pe', ex: 'ペン (Bút mực)' },
+  { label: 'ポ', hiraKey: 'ja_hira_ぽ', romaji: 'po', ex: 'ポケット (Túi áo)' }
+];
+
+const JA_KATA_YOON_DATA = [
+  { key: 'ja_hira_きゃ', label: 'キャ', romaji: 'kya', ex: 'キャンプ (Cắm trại)' },
+  { key: 'ja_hira_きゅ', label: 'キュ', romaji: 'kyu', ex: 'キューブ (Khối lập phương)' },
+  { key: 'ja_hira_きょ', label: 'キョ', romaji: 'kyo', ex: 'キョロキョロ (Ngó nghiêng)' },
+  { key: 'ja_hira_しゃ', label: 'シャ', romaji: 'sha', ex: 'シャツ (Áo sơ mi)' },
+  { key: 'ja_hira_しゅ', label: 'シュ', romaji: 'shu', ex: 'シュークリーム (Bánh su)' },
+  { key: 'ja_hira_しょ', label: 'ショ', romaji: 'sho', ex: 'ショベルカー (Máy xúc)' },
+  { key: 'ja_hira_ちゃ', label: 'チャ', romaji: 'cha', ex: 'チャンス (Cơ hội)' },
+  { key: 'ja_hira_ちゅ', label: 'チュ', romaji: 'chu', ex: 'チューリップ (Hoa tulip)' },
+  { key: 'ja_hira_ちょ', label: 'チョ', romaji: 'cho', ex: 'チョコレート (Sô-cô-la)' },
+  { key: 'ja_hira_sokuon', label: 'ッ (Âm ngắt)', romaji: 'nhân đôi', ex: 'トラック (Xe tải)' }
+];
+
+// Thứ tự nét chuẩn MEXT (hệ tọa độ 0..100 trong ô Masume)
+const JA_STROKE_PATHS = {
+  '一': [[[14, 50], [86, 50]]],
+  '二': [[[24, 34], [76, 34]], [[14, 72], [86, 72]]],
+  '三': [[[22, 26], [78, 26]], [[28, 50], [72, 50]], [[14, 76], [86, 76]]],
+  '四': [[[18, 26], [18, 76]], [[18, 26], [82, 26], [82, 76]], [[42, 26], [38, 56], [28, 66]], [[58, 26], [58, 54], [74, 54]], [[18, 76], [82, 76]]],
+  '五': [[[22, 22], [78, 22]], [[48, 22], [42, 78]], [[26, 48], [68, 48], [64, 78]], [[16, 78], [86, 78]]],
+  '六': [[[50, 14], [50, 30]], [[14, 34], [86, 34]], [[38, 50], [20, 82]], [[62, 50], [80, 82]]],
+  '七': [[[16, 48], [84, 34]], [[44, 16], [44, 72], [52, 82], [82, 82], [84, 68]]],
+  '八': [[[38, 28], [28, 56], [14, 80]], [[56, 20], [66, 54], [86, 80]]],
+  '九': [[[46, 16], [42, 52], [20, 84]], [[20, 38], [66, 34], [62, 74], [70, 82], [86, 82], [88, 66]]],
+  '十': [[[14, 48], [86, 48]], [[50, 14], [50, 86]]],
+  '百': [[[16, 20], [84, 20]], [[48, 20], [42, 36]], [[28, 36], [28, 84]], [[28, 36], [72, 36], [72, 84]], [[28, 58], [72, 58]], [[28, 82], [72, 82]]],
+  '千': [[[74, 18], [26, 28]], [[14, 52], [86, 52]], [[50, 26], [50, 86]]],
+  '円': [[[20, 22], [20, 84]], [[20, 22], [80, 22], [80, 82], [68, 74]], [[50, 22], [50, 52]], [[20, 52], [80, 52]]],
+  '日': [[[24, 20], [24, 82]], [[24, 20], [76, 20], [76, 82]], [[24, 50], [76, 50]], [[24, 80], [76, 80]]],
+  '月': [[[28, 20], [28, 56], [18, 84]], [[28, 20], [72, 20], [72, 82], [60, 74]], [[28, 42], [72, 42]], [[28, 62], [72, 62]]],
+  '火': [[[24, 34], [30, 52]], [[76, 32], [64, 50]], [[50, 16], [48, 54], [20, 84]], [[50, 52], [84, 84]]],
+  '水': [[[50, 16], [50, 84], [40, 76]], [[18, 44], [38, 44], [20, 74]], [[76, 30], [58, 48]], [[54, 48], [84, 78]]],
+  '木': [[[16, 36], [84, 36]], [[50, 14], [50, 86]], [[50, 38], [18, 78]], [[50, 38], [82, 78]]],
+  '土': [[[22, 44], [78, 44]], [[50, 16], [50, 80]], [[14, 80], [86, 80]]],
+  '山': [[[50, 18], [50, 78]], [[20, 42], [20, 78], [80, 78]], [[80, 38], [80, 82]]],
+  '川': [[[24, 22], [24, 60], [16, 82]], [[50, 22], [50, 74]], [[76, 18], [76, 84]]],
+  '田': [[[20, 24], [20, 80]], [[20, 24], [80, 24], [80, 80]], [[50, 24], [50, 78]], [[20, 52], [80, 52]], [[20, 78], [80, 78]]],
+  '林': [[[12, 38], [44, 38]], [[30, 16], [30, 84]], [[30, 40], [14, 74]], [[30, 42], [44, 62]], [[54, 34], [88, 34]], [[70, 14], [70, 84]], [[70, 36], [54, 74]], [[70, 36], [88, 76]]],
+  '人': [[[50, 18], [42, 54], [18, 84]], [[46, 46], [82, 84]]],
+  '口': [[[22, 26], [26, 76]], [[22, 26], [78, 26], [74, 74]], [[26, 74], [74, 74]]],
+  '目': [[[26, 18], [26, 82]], [[26, 18], [74, 18], [74, 82]], [[26, 39], [74, 39]], [[26, 60], [74, 60]], [[26, 80], [74, 80]]],
+  '耳': [[[18, 22], [82, 22]], [[32, 22], [32, 72]], [[68, 22], [68, 86]], [[32, 40], [68, 40]], [[32, 56], [68, 56]], [[14, 74], [80, 66]]],
+  '手': [[[70, 18], [24, 28]], [[20, 44], [80, 44]], [[14, 62], [86, 62]], [[48, 26], [52, 56], [50, 84], [38, 76]]],
+  '大': [[[16, 42], [84, 42]], [[50, 16], [46, 56], [18, 84]], [[48, 44], [82, 84]]],
+  '小': [[[50, 16], [50, 82], [38, 74]], [[28, 38], [16, 68]], [[72, 38], [84, 68]]],
+  'あ': [[[24, 32], [74, 28]], [[48, 16], [46, 80]], [[66, 42], [54, 72], [28, 76], [24, 58], [52, 46], [78, 58], [70, 80]]],
+  'い': [[[28, 26], [30, 68], [40, 56]], [[68, 30], [74, 62]]],
+  'う': [[[40, 18], [58, 26]], [[28, 44], [64, 40], [66, 66], [38, 84]]],
+  'え': [[[38, 18], [58, 26]], [[24, 42], [64, 38], [24, 78]], [[48, 58], [62, 78], [82, 76]]],
+  'お': [[[22, 34], [58, 30]], [[42, 16], [42, 78], [22, 74], [24, 54], [62, 48], [78, 66], [62, 82]], [[72, 24], [82, 36]]],
+  'ア': [[[18, 24], [82, 24], [62, 46]], [[48, 40], [44, 68], [22, 84]]],
+  'イ': [[[72, 18], [22, 54]], [[52, 42], [52, 84]]],
+  'ウ': [[[50, 16], [50, 32]], [[24, 34], [24, 54]], [[24, 34], [76, 34], [64, 68], [32, 84]]],
+  'エ': [[[24, 26], [76, 26]], [[50, 26], [50, 76]], [[16, 76], [84, 76]]],
+  'オ': [[[16, 34], [84, 34]], [[56, 16], [56, 84], [42, 74]], [[54, 36], [18, 74]]]
+};
+
 const JA_YOON_SOKUON_DATA = [
   { key: 'ja_hira_きゃ', label: 'きゃ', romaji: 'kya', ex: 'きゃく (khách)' },
   { key: 'ja_hira_きゅ', label: 'きゅ', romaji: 'kyu', ex: 'きゅう (số 9)' },
@@ -236,7 +321,7 @@ const JA_KANJI_80_DATA = [
   { id: 'ja_kanji_80', unit: 4, char: '糸', kun: 'いと', on: 'シ', vi: 'Sợi chỉ / Sợi tơ', word: '糸 (いと)', emoji: '🧵' }
 ];
 
-// 10 Truyện Đọc Kinh Điển Sách Quốc Ngữ Lớp 1 & Cổ Tích Nhật Bản (小1 国語・昔話)
+// 20 Truyện Đọc Kinh Điển Sách Quốc Ngữ Lớp 1 & Cổ Tích Nhật Bản (小1 国語・昔話)
 const JA_STORIES_DATA = [
   {
     "id": "ja_story_1",
@@ -260,9 +345,9 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_1_l3",
-        "ja": "あまい げんきの よい、とてつもなく おおきな かぶが できました。",
-        "romaji": "Amai genki no yoi, totetsumonaku ookina kabu ga dekimashita.",
-        "vi": "Một củ cải vừa ngọt, vừa tươi tốt và khổng lồ chưa từng thấy đã lớn lên."
+        "ja": "あまくて おおきな、とてつもなく おおきな かぶが できました。",
+        "romaji": "Amakute ookina, totetsumonaku ookina kabu ga dekimashita.",
+        "vi": "Một củ cải vừa ngọt lành, vừa to khổng lồ chưa từng thấy đã lớn lên."
       },
       {
         "key": "ja_story_1_l4",
@@ -278,8 +363,8 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_1_l6",
-        "ja": "おばあさんは まごを よびました。まごが おばあさんを ひっぱって、みんなで ひっぱっても ぬけません。",
-        "romaji": "Obaasan wa mago o yobimashita. Mago ga obaasan o hippatte, minna de hippatte mo nukemasen.",
+        "ja": "おばあさんは まごを よびました。まごが おばあさんを、おばあさんが おじいさんを ひっぱっても、まだ ぬけません。",
+        "romaji": "Obaasan wa mago o yobimashita. Mago ga obaasan o, obaasan ga ojiisan o hippatte mo, mada nukemasen.",
         "vi": "Bà lão gọi cô cháu gái ra phụ. Cháu kéo bà, bà kéo ông, kéo mãi mà củ cải vẫn đứng yên."
       },
       {
@@ -290,8 +375,8 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_1_l8",
-        "ja": "ねずみが ねこを、ねこが いぬを、いぬが まごを、まごが おばあさんを、おばあさんが おじいさんを ひっぱって、「うんとこしょ、どっこいしょ。」",
-        "romaji": "Nezumi ga neko o, neko ga inu o, inu ga mago o, mago ga obaasan o, obaasan ga ojiisan o hippatte, \"untokosho, dokkoisho.\"",
+        "ja": "ねずみが ねこを、ねこが いぬを、いぬが まごを、まごが おばあさんを、おばあさんが おじいさんを、おじいさんが かぶを ひっぱって、「うんとこしょ、どっこいしょ。」",
+        "romaji": "Nezumi ga neko o, neko ga inu o, inu ga mago o, mago ga obaasan o, obaasan ga ojiisan o, ojiisan ga kabu o hippatte, \"untokosho, dokkoisho.\"",
         "vi": "Chuột kéo mèo, mèo kéo chó, chó kéo cháu, cháu kéo bà, bà kéo ông, ông kéo củ cải: \"Hò dô ta, kéo nào!\""
       },
       {
@@ -383,7 +468,7 @@ const JA_STORIES_DATA = [
         ]
       }
     ],
-    "viMeaning": "Ông lão gieo một hạt củ cải xuống mảnh vườn nhỏ. \"Hãy mọc thành củ cải thật ngọt, thành củ cải thật to nhé!\" Một củ cải vừa ngọt, vừa tươi tốt và khổng lồ chưa từng thấy đã lớn lên. Ông lão ra sức nhổ củ cải: \"Hò dô ta, kéo lên nào!\" Nhưng củ cải vẫn không nhúc nhích. Ông lão gọi bà lão ra giúp. Hai ông bà cùng hợp sức kéo mà vẫn chưa nhổ được. Bà lão gọi cô cháu gái ra phụ. Cháu kéo bà, bà kéo ông, kéo mãi mà củ cải vẫn đứng yên. Cháu gái gọi chú chó, chó gọi mèo con, và mèo con gọi thêm chú chuột nhắt bé xíu tới giúp. Chuột kéo mèo, mèo kéo chó, chó kéo cháu, cháu kéo bà, bà kéo ông, ông kéo củ cải: \"Hò dô ta, kéo nào!\" Cuối cùng, củ cải khổng lồ đã bật lên khỏi mặt đất! Cả nhà reo hò cười vang hạnh phúc."
+    "viMeaning": "Ông lão gieo một hạt củ cải xuống vườn và thì thầm mong củ cải mọc thật ngọt, thật to. Quả nhiên củ cải lớn thành khổng lồ! Ông lão cố gắng nhổ: \"Hò dô ta, kéo lên nào!\" nhưng chẳng nhúc nhích. Ông gọi bà lão; bà gọi cháu gái — cháu kéo bà, bà kéo ông — nhưng vẫn chưa được. Cháu gọi chú chó, chó gọi mèo con, mèo gọi chuột nhắt bé xíu. Chuột kéo mèo, mèo kéo chó, chó kéo cháu, cháu kéo bà, bà kéo ông, ông kéo củ cải: \"Hò dô ta, kéo nào!\" — cuối cùng củ cải khổng lồ bật tung lên, cả nhà reo hò hạnh phúc!"
   },
   {
     "id": "ja_story_2",
@@ -395,9 +480,9 @@ const JA_STORIES_DATA = [
     "jaLines": [
       {
         "key": "ja_story_2_l1",
-        "ja": "いちねん 二くみの 子どもたちが、校庭で たいそうを して いました。",
+        "ja": "いちねん 二くみの 子どもたちが、こうていで たいそうを して いました。",
         "romaji": "Ichinen nikumi no kodomotachi ga, koutei de taisou o shite imashita.",
-        "vi": "Các bạn học sinh lớp 1B đang tập thể dục ngoài sân trường ngập nắng."
+        "vi": "Các bạn học sinh lớp 1-2 đang tập thể dục ngoài sân trường ngập nắng."
       },
       {
         "key": "ja_story_2_l2",
@@ -425,7 +510,7 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_2_l6",
-        "ja": "空の うえからは、みんなが 住む まちや 青い うみが 小さく 見えました。",
+        "ja": "空の うえからは、みんなが すむ まちや 青い うみが 小さく 見えました。",
         "romaji": "Sora no ue kara wa, minna ga sumu machi ya aoi umi ga chiisaku miemashita.",
         "vi": "Từ trên trời cao nhìn xuống, phố xá thân thương và biển xanh bao la hiện ra thật nhỏ bé."
       },
@@ -437,7 +522,7 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_2_l8",
-        "ja": "子どもたちは くじらぐもに 「さようなら」と 手を ふって、もといた 校庭へ おりて きました。",
+        "ja": "子どもたちは くじらぐもに 「さようなら」と 手を ふって、もといた こうていへ おりて きました。",
         "romaji": "Kodomotachi wa kujiragumo ni \"sayounara\" to te o futte, moto ita koutei e orite kimashita.",
         "vi": "Các bạn nhỏ vẫy tay chào tạm biệt đám mây cá voi rồi nhẹ nhàng đáp xuống sân trường."
       }
@@ -524,7 +609,7 @@ const JA_STORIES_DATA = [
         ]
       }
     ],
-    "viMeaning": "Các bạn học sinh lớp 1B đang tập thể dục ngoài sân trường ngập nắng. Bỗng nhiên ngước nhìn bầu trời, cả lớp thấy một đám mây trắng muốt hình chú cá voi khổng lồ. \"Này ơi, bay lại đây đi!\" Cả các bạn nhỏ lẫn đám mây cá voi cùng vui vẻ gọi nhau. Cô giáo và các bạn nắm chặt tay nhau hô vang: \"Bay chạm tới trời cao nào, một, hai, ba!\" rồi bật nhảy. Đến lần nhảy thứ ba, cả lớp đã trèo lên được lưng mây! Đám mây cá voi bay vút lên bầu trời xanh. Từ trên trời cao nhìn xuống, phố xá thân thương và biển xanh bao la hiện ra thật nhỏ bé. Đã sắp đến giờ ăn trưa rồi. Từ ngôi trường phía dưới, tiếng chuông báo giờ vang lên trong trẻo. Các bạn nhỏ vẫy tay chào tạm biệt đám mây cá voi rồi nhẹ nhàng đáp xuống sân trường."
+    "viMeaning": "Các bạn học sinh lớp 1-2 đang tập thể dục ngoài sân trường ngập nắng. Bỗng nhiên ngước nhìn bầu trời, cả lớp thấy một đám mây trắng muốt hình chú cá voi khổng lồ. \"Này ơi, bay lại đây đi!\" Cả các bạn nhỏ lẫn đám mây cá voi cùng vui vẻ gọi nhau. Cô giáo và các bạn nắm chặt tay nhau hô vang: \"Bay chạm tới trời cao nào, một, hai, ba!\" rồi bật nhảy. Đến lần nhảy thứ ba, cả lớp đã trèo lên được lưng mây! Đám mây cá voi bay vút lên bầu trời xanh. Từ trên trời cao nhìn xuống, phố xá thân thương và biển xanh bao la hiện ra thật nhỏ bé. Đã sắp đến giờ ăn trưa rồi. Từ ngôi trường phía dưới, tiếng chuông báo giờ vang lên trong trẻo. Các bạn nhỏ vẫy tay chào tạm biệt đám mây cá voi rồi nhẹ nhàng đáp xuống sân trường."
   },
   {
     "id": "ja_story_3",
@@ -560,27 +645,27 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_3_l5",
-        "ja": "おかみさんは たぬきが かわいそうに なって、なわを ほどいて やりました。たぬきは よろこんで 森へ 帰りました。",
+        "ja": "おかみさんは たぬきが かわいそうに なって、なわを ほどいて やりました。たぬきは よろこんで 森へ かえりました。",
         "romaji": "Okamisan wa tanuki ga kawaisou ni natte, nawa o hodoite yarimashita. Tanuki wa yorokonde mori e kaerimashita.",
         "vi": "Thấy chú lửng đáng thương, người vợ lén cởi dây trói cho chú. Chú lửng mừng rỡ chạy về khu rừng."
       },
       {
         "key": "ja_story_3_l6",
-        "ja": "さむい 冬が やって きました。おかみさんは びょうきに なり、きこりも 山へ 行けません。",
-        "romaji": "Samui fuyu ga yatte kimashita. Okamisan wa byouki ni nari, kikori mo yama e ikemasen.",
-        "vi": "Mùa đông giá rét ập tới. Người vợ bị ốm nặng, còn bác tiều phu cũng không thể lên núi đốn củi."
+        "ja": "ふゆが きて、きこりの ふうふは ふもとの むらへ おりました。",
+        "romaji": "Fuyu ga kite, kikori no fuufu wa fumoto no mura e orimashita.",
+        "vi": "Mùa đông tuyết phủ dày, hai vợ chồng bác tiều phu tạm xuống làng dưới chân núi ở."
       },
       {
         "key": "ja_story_3_l7",
-        "ja": "ある ばん、月の 光の 中で 「キーカラカラ、キークルクル」と いとぐるまが まわって いました。",
-        "romaji": "Aru ban, tsuki no hikari no naka de \"Kii-kara-kara, kii-kuru-kuru\" to itoguruma ga mawatte imashita.",
-        "vi": "Một đêm nọ, dưới ánh trăng sáng, tiếng guồng quay tơ \"Kii-kara-kara, kii-kuru-kuru\" bỗng vang lên đều đặn."
+        "ja": "はるに なって 山の いえへ もどると、月の ひかりの 中で 「キーカラカラ、キークルクル」と いとぐるまが まわって いました。",
+        "romaji": "Haru ni natte yama no ie e modoru to, tsuki no hikari no naka de \"Kii-kara-kara, kii-kuru-kuru\" to itoguruma ga mawatte imashita.",
+        "vi": "Đến mùa xuân trở về ngôi nhà trên núi, dưới ánh trăng sáng bỗng thấy guồng quay tơ tự quay đều \"Kii-kara-kara, kii-kuru-kuru\"."
       },
       {
         "key": "ja_story_3_l8",
-        "ja": "たぬきが 糸の たばを 山ほど つむいで、お礼を して くれたのでした。ふうふは なみだを 流して よろこびました。",
-        "romaji": "Tanuki ga ito no taba o yama hodo tsumuide, orei o shite kureta no deshita. Fuufu wa namida o nagashite yorokobimashita.",
-        "vi": "Hóa ra chú lửng đã quay giúp cả núi cuộn tơ óng mượt để trả ơn cứu mạng! Hai vợ chồng xúc động rơi nước mắt."
+        "ja": "たぬきが 糸の たばを 山ほど つむいで、おれいを して くれて いたのです。",
+        "romaji": "Tanuki ga ito no taba o yama hodo tsumuide, orei o shite kurete ita no desu.",
+        "vi": "Hóa ra chú lửng đã quay giúp cả núi cuộn tơ óng mượt để trả ơn cứu mạng! Hai vợ chồng vô cùng cảm động."
       }
     ],
     "vocab": [
@@ -665,7 +750,7 @@ const JA_STORIES_DATA = [
         ]
       }
     ],
-    "viMeaning": "Ngày xưa, trong ngôi nhà lẻ loi sâu trong núi, có hai vợ chồng bác tiều phu sinh sống. Tối nào cũng vậy, một chú lửng tinh nghịch lại núp sau bụi cây lén nhìn vào trong nhà. Chú lửng rất mê âm thanh \"Kii-kara-kara, kii-kuru-kuru\" khi vợ bác tiều phu quay guồng kéo tơ. Một hôm, chú lửng chẳng may sập bẫy của bác tiều phu. Bác giận lắm, liền treo chú lên xà nhà. Thấy chú lửng đáng thương, người vợ lén cởi dây trói cho chú. Chú lửng mừng rỡ chạy về khu rừng. Mùa đông giá rét ập tới. Người vợ bị ốm nặng, còn bác tiều phu cũng không thể lên núi đốn củi. Một đêm nọ, dưới ánh trăng sáng, tiếng guồng quay tơ \"Kii-kara-kara, kii-kuru-kuru\" bỗng vang lên đều đặn. Hóa ra chú lửng đã quay giúp cả núi cuộn tơ óng mượt để trả ơn cứu mạng! Hai vợ chồng xúc động rơi nước mắt."
+    "viMeaning": "Ngày xưa, vợ chồng bác tiều phu sống trong căn nhà gỗ sâu trong núi. Tối nào chú lửng tinh nghịch cũng lén nhìn và mê tít tiếng guồng quay tơ \"Kii-kara-kara, kii-kuru-kuru\" của người vợ. Một hôm lửng sập bẫy của bác tiều phu bị treo lên xà nhà, nhưng người vợ thương tình cởi trói cho chú chạy về rừng. Mùa đông tuyết rơi dày, hai vợ chồng xuống làng dưới chân núi tránh rét. Đến mùa xuân trở lại nhà trên núi, dưới ánh trăng sáng hai vợ chồng kinh ngạc thấy chú lửng đã quay giúp cả núi tơ óng mượt để trả ơn cứu mạng!"
   },
   {
     "id": "ja_story_4",
@@ -689,13 +774,13 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_4_l3",
-        "ja": "ある ころから、エルフは 階段を のぼるのも つらく なりました。ぼくは エルフを だきかかえて 部屋へ はこびました。",
+        "ja": "ある ころから、エルフは かいだんを のぼるのも つらく なりました。ぼくは エルフを だきかかえて へやへ はこびました。",
         "romaji": "Aru koro kara, Erufu wa kaidan o noboru no mo tsuraku narimashita. Boku wa Erufu o dakikakaete heya e hakobimashita.",
         "vi": "Rồi đến một ngày, Elf không còn đủ sức tự leo cầu thang nữa. Tớ nhẹ nhàng ôm bế Elf lên phòng ngủ."
       },
       {
         "key": "ja_story_4_l4",
-        "ja": "おふとんの 横に ねむる エルフの おなかを やさしく なでながら、ぼくは まいばん ささやきました。",
+        "ja": "おふとんの よこに ねむる エルフの おなかを やさしく なでながら、ぼくは まいばん ささやきました。",
         "romaji": "Ofuton no yoko ni nemuru Erufu no onaka o yasashiku nadenagara, boku wa maiban sasayakimashita.",
         "vi": "Ngồi bên chiếc nệm ấm, tớ khẽ vuốt ve Elf rồi thì thầm câu nói quen thuộc mỗi tối trước khi ngủ."
       },
@@ -707,19 +792,19 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_4_l6",
-        "ja": "ある あさ、目を さますと、エルフは しずかに 眠るように 旅立って いました。家族みんなが 泣きました。",
+        "ja": "ある あさ、目を さますと、エルフは しずかに ねむるように たびだって いました。かぞくみんなが なきました。",
         "romaji": "Aru asa, me o samasu to, Erufu wa shizuka ni nemuru you ni tabidatte imashita. Kazoku minna ga nakimashita.",
         "vi": "Một buổi sáng kia, khi tớ thức dậy thì Elf đã nhẹ nhàng đi vào giấc ngủ dài. Cả gia đình đều thương nhớ bật khóc."
       },
       {
         "key": "ja_story_4_l7",
-        "ja": "となりの 家の 子が 新しい 子犬を くれようと しましたが、ぼくは 「いまは いいよ」と ことわりました。",
+        "ja": "となりの うちの 子が あたらしい 子犬を くれようと しましたが、ぼくは 「いまは いいよ」と ことわりました。",
         "romaji": "Tonari no ie no ko ga atarashii koinu o kureyou to shimashita ga, boku wa \"ima wa ii yo\" to kotowarimashita.",
         "vi": "Cô bạn hàng xóm ngỏ ý tặng tớ một chú cún con mới, nhưng tớ nhẹ nhàng lắc đầu từ chối."
       },
       {
         "key": "ja_story_4_l8",
-        "ja": "だって ぼくは、まいばん エルフに 「ずうっと 大すきだよ」と 伝えつづけて きたから、心は あったかかったのです。",
+        "ja": "だって ぼくは、まいばん エルフに 「ずうっと 大すきだよ」と つたえつづけて きたから、こころは あったかかったのです。",
         "romaji": "Datte boku wa, maiban Erufu ni \"zuutto daisuki da yo\" to tsutaetsuzukete kita kara, kokoro wa attakakatta no desu.",
         "vi": "Bởi vì mỗi tối, tớ đã luôn nói hết lòng mình \"Mãi mãi yêu Elf!\", nên trong tim tớ thật ấm áp và không hề hối tiếc."
       }
@@ -811,58 +896,58 @@ const JA_STORIES_DATA = [
   {
     "id": "ja_story_5",
     "image": "images/stories/ja_story_5.svg",
-    "badge": "📘 Sách 小1 Quốc Ngữ",
+    "badge": "📘 Truyện Đọc Thiếu Nhi (小1–小2)",
     "title": "🐸 おてがみ (Bức Thư Của Ếch Và Cóc)",
     "audioKey": "ja_story_5",
     "moral": "💡 Sự quan tâm tinh tế dành cho bạn bè khiến những ngày chờ đợi cũng trở nên hạnh phúc.",
     "jaLines": [
       {
         "key": "ja_story_5_l1",
-        "ja": "がまくんは げんかんの 前で、かなしそうに すわって いました。",
+        "ja": "がまくんは げんかんの まえで、かなしそうに すわって いました。",
         "romaji": "Gamakun wa genkan no mae de, kanashisou ni suwatte imashita.",
         "vi": "Cóc con ngồi buồn thiu ngay trước bậc thềm cửa nhà mình."
       },
       {
         "key": "ja_story_5_l2",
-        "ja": "どうしたのかと かえるくんが きくと、「ぼくは いちども おてがみを もらったことが ないんだ」と 言いました。",
+        "ja": "どうしたのかと かえるくんが きくと、「ぼくは いちども おてがみを もらったことが ないんだ」と いいました。",
         "romaji": "Doushita no ka to Kaerukun ga kiku to, \"boku wa ichido mo otegami o moratta koto ga nain da\" to iimashita.",
         "vi": "Bạn Ếch hỏi thăm, Cóc đáp: \"Tớ chưa bao giờ nhận được một bức thư nào cả.\""
       },
       {
         "key": "ja_story_5_l3",
-        "ja": "かえるくんは いそいで 家へ 帰り、がまくんあてに おてがみを 書きました。",
+        "ja": "かえるくんは いそいで いえへ かえり、がまくんあてに おてがみを かきました。",
         "romaji": "Kaerukun wa isoide ie e kaeri, Gamakun ate ni otegami o kakimashita.",
         "vi": "Bạn Ếch vội vàng chạy về nhà, nắn nót viết ngay một bức thư gửi cho Cóc."
       },
       {
         "key": "ja_story_5_l4",
-        "ja": "そして、かたつむりくんに 「この 手紙を がまくんに とどけてね」と たのみました。",
+        "ja": "そして、かたつむりくんに 「この てがみを がまくんに とどけてね」と たのみました。",
         "romaji": "Soshite, Katatsumurikun ni \"kono tegami o Gamakun ni todokete ne\" to tanomimashita.",
         "vi": "Sau đó, Ếch nhờ chú Ốc Sên: \"Nhờ cậu mang lá thư này đưa tận tay Cóc nhé!\""
       },
       {
         "key": "ja_story_5_l5",
-        "ja": "かえるくんは がまくんの家へ もどり、「きっと きょう 手紙が くるよ」と いっしょに まちました。",
+        "ja": "かえるくんは がまくんの いえへ もどり、「きっと きょう てがみが くるよ」と いっしょに まちました。",
         "romaji": "Kaerukun wa Gamakun no ie e modori, \"kitto kyou tegami ga kuru yo\" to issho ni machimashita.",
         "vi": "Ếch quay lại nhà Cóc ngồi cạnh an ủi: \"Chắc chắn hôm nay sẽ có thư gửi tới cho cậu đấy!\""
       },
       {
         "key": "ja_story_5_l6",
-        "ja": "ふたりは よっかも まちましたが、なかなか きません。そこで かえるくんは 内容を そっと 教えて あげました。",
+        "ja": "ふたりは よっかも まちましたが、なかなか きません。そこで かえるくんは 中みを そっと おしえて あげました。",
         "romaji": "Futari wa yokka mo machimashita ga, nakanaka kimasen. Soko de Kaerukun wa naiyou o sotto oshiete agemashita.",
         "vi": "Hai bạn đợi bốn ngày liền mà thư vẫn chưa tới. Thế là Ếch nhẹ nhàng kể trước những lời trong thư cho Cóc nghe."
       },
       {
         "key": "ja_story_5_l7",
-        "ja": "「しん愛なる がまがえるくん。ぼくは きみが ぼくの しんゆうで あることを うれしく おもっています。」",
+        "ja": "「しんあいなる がまがえるくん。ぼくは きみが ぼくの しんゆうで あることを うれしく おもっています。」",
         "romaji": "\"Shin'ai naru Gamagaerukun. Boku wa kimi ga boku no shin'yuu de aru koto o ureshiku omotte imasu.\"",
         "vi": "\"Cóc thân mến! Tớ rất hạnh phúc vì có cậu là người bạn thân thiết nhất của tớ.\""
       },
       {
         "key": "ja_story_5_l8",
-        "ja": "よっかめの 夜、ようやく かたつむりくんが とどけた 手紙を よんで、ふたりは とても しあわせに なりました。",
+        "ja": "よっかめの よる、ようやく かたつむりくんが とどけた てがみを よんで、ふたりは とても しあわせに なりました。",
         "romaji": "Yokkame no yoru, youyaku Katatsumurikun ga todoketa tegami o yonde, futari wa totemo shiawase ni narimashita.",
-        "vi": "Tối ngày thứ tư, Ốc Sên cuối cùng cũng đưa thư tới nơi, khiến hai bạn vỡ òa trong niềm vui ấm áp."
+        "vi": "Tối ngày thứ tư, Ốc Sên cuối cùng cũng đưa thư tới nơi, hai bạn cùng đọc bức thư và cảm thấy vô cùng hạnh phúc."
       }
     ],
     "vocab": [
@@ -959,49 +1044,49 @@ const JA_STORIES_DATA = [
     "jaLines": [
       {
         "key": "ja_story_6_l1",
-        "ja": "むかし、川で せんたくを していた おばあさんの ところに、大きな ももが どんぶらこと 流れて きました。",
+        "ja": "むかし、川で せんたくを していた おばあさんの ところに、大きな ももが どんぶらこと ながれて きました。",
         "romaji": "Mukashi, kawa de sentaku o shite ita obaasan no tokoro ni, ookina momo ga donburako to nagarete kimashita.",
-        "vi": "Ngày xưa, khi bà lão đang giặt áo bên bờ suối, bỗng có quả đào khổng lồ trôi lềnh bềnh theo dòng nước."
+        "vi": "Ngày xưa, khi bà lão đang giặt áo bên bờ sông, bỗng có quả đào khổng lồ trôi lềnh bềnh theo dòng nước."
       },
       {
         "key": "ja_story_6_l2",
-        "ja": "ももを わると、中から 元気な 男の子が 生まれ、ふうふは 「ももたろう」と 名づけました。",
+        "ja": "ももを わると、中から げんきな 男の子が 生まれ、ふうふは 「ももたろう」と 名づけました。",
         "romaji": "Momo o waru to, naka kara genki na otokonoko ga umare, fuufu wa \"Momotarou\" to nazukemashita.",
         "vi": "Bổ quả đào ra, một bé trai khỏe mạnh bước ra, hai ông bà mừng rỡ đặt tên cậu là Momotaro."
       },
       {
         "key": "ja_story_6_l3",
-        "ja": "おおきく そだった ももたろうは、村人を こまらせる 鬼を たいじしに 出かける ことにしました。",
+        "ja": "おおきく そだった ももたろうは、村人を こまらせる おにを たいじしに 出かける ことにしました。",
         "romaji": "Ookiku sodatta Momotarou wa, murabito o komaraseru oni o taiji shi ni dekakeru koto ni shimashita.",
         "vi": "Khi lớn lên cường tráng, Momotaro quyết tâm lên đường đánh đuổi bọn quỷ chuyên quấy phá dân làng."
       },
       {
         "key": "ja_story_6_l4",
-        "ja": "おばあさんが つくった 日本一の きびだんごを 腰に つけて、ももたろうは 旅に 出ました。",
+        "ja": "おばあさんが つくった 日本一の きびだんごを こしに つけて、ももたろうは たびに 出ました。",
         "romaji": "Obaasan ga tsukutta nippon'ichi no kibidango o koshi ni tsukete, Momotarou wa tabi ni demashita.",
         "vi": "Mang theo túi bánh kê ngon nhất nước Nhật do bà làm, Momotaro hăng hái lên đường."
       },
       {
         "key": "ja_story_6_l5",
-        "ja": "とちゅうで 出会った いぬ、さる、きじは、きびだんごを もらって ももたろうの 仲間に なりました。",
+        "ja": "とちゅうで であった いぬ、さる、きじは、きびだんごを もらって ももたろうの なかまに なりました。",
         "romaji": "Tochuu de deatta inu, saru, kiji wa, kibidango o moratte Momotarou no nakama ni narimashita.",
         "vi": "Trên đường đi, chú Chó, Khỉ và Chim Trĩ được chia bánh thơm ngon nên đều tình nguyện đồng hành cùng cậu."
       },
       {
         "key": "ja_story_6_l6",
-        "ja": "みんなは 小さな 船に のって、荒い 波を こえて おにがしまへと むかいました。",
+        "ja": "みんなは 小さな ふねに のって、あらい なみを こえて おにがしまへと むかいました。",
         "romaji": "Minna wa chiisana fune ni notte, arai nami o koete Onigashima e to mukaimashita.",
         "vi": "Cả nhóm cùng lên chiếc thuyền nhỏ, dũng cảm vượt qua sóng lớn tiến thẳng tới Đảo Quỷ."
       },
       {
         "key": "ja_story_6_l7",
-        "ja": "いぬは かみつき、さるは ひっかき、きじは 空から つっつき、力を 合わせて 鬼たちに 勝ちました。",
+        "ja": "いぬは かみつき、さるは ひっかき、きじは 空から つっつき、力を あわせて おにたちに かちました。",
         "romaji": "Inu wa kamitsuki, saru wa hikkaki, kiji wa sora kara tsuttsuki, chikara o awasete onitachi ni kachimashita.",
-        "vi": "Chó xông vào giữ chân, Khỉ nhanh nhẹn nhảy tới, Chim Trĩ bay từ trên cao xuống, cả đội đồng lòng chiến thắng."
+        "vi": "Chó lao vào cắn, Khỉ nhanh nhẹn cào, Chim Trĩ sà từ trên cao xuống mổ, cả đội đồng lòng chiến thắng bọn quỷ."
       },
       {
         "key": "ja_story_6_l8",
-        "ja": "うばわれた 宝物を とりもどした ももたろうと 仲間たちは、おじいさんと おばあさんの もとへ 帰りました。",
+        "ja": "うばわれた たからものを とりもどした ももたろうと なかまたちは、おじいさんと おばあさんの もとへ かえりました。",
         "romaji": "Ubawareta takaramono o torimodoshita Momotarou to nakamatachi wa, ojiisan to obaasan no moto e kaerimashita.",
         "vi": "Giành lại được toàn bộ kho báu cho dân làng, Momotaro và những người bạn hân hoan trở về bên ông bà."
       }
@@ -1088,7 +1173,7 @@ const JA_STORIES_DATA = [
         ]
       }
     ],
-    "viMeaning": "Ngày xưa, khi bà lão đang giặt áo bên bờ suối, bỗng có quả đào khổng lồ trôi lềnh bềnh theo dòng nước. Bổ quả đào ra, một bé trai khỏe mạnh bước ra, hai ông bà mừng rỡ đặt tên cậu là Momotaro. Khi lớn lên cường tráng, Momotaro quyết tâm lên đường đánh đuổi bọn quỷ chuyên quấy phá dân làng. Mang theo túi bánh kê ngon nhất nước Nhật do bà làm, Momotaro hăng hái lên đường. Trên đường đi, chú Chó, Khỉ và Chim Trĩ được chia bánh thơm ngon nên đều tình nguyện đồng hành cùng cậu. Cả nhóm cùng lên chiếc thuyền nhỏ, dũng cảm vượt qua sóng lớn tiến thẳng tới Đảo Quỷ. Chó xông vào giữ chân, Khỉ nhanh nhẹn nhảy tới, Chim Trĩ bay từ trên cao xuống, cả đội đồng lòng chiến thắng. Giành lại được toàn bộ kho báu cho dân làng, Momotaro và những người bạn hân hoan trở về bên ông bà."
+    "viMeaning": "Ngày xưa, khi bà lão đang giặt áo bên bờ sông, bỗng có quả đào khổng lồ trôi lềnh bềnh theo dòng nước. Bổ quả đào ra, một bé trai khỏe mạnh bước ra, hai ông bà mừng rỡ đặt tên cậu là Momotaro. Khi lớn lên cường tráng, Momotaro quyết tâm lên đường đánh đuổi bọn quỷ chuyên quấy phá dân làng. Mang theo túi bánh kê ngon nhất nước Nhật do bà làm, Momotaro hăng hái lên đường. Trên đường đi, chú Chó, Khỉ và Chim Trĩ được chia bánh thơm ngon nên đều tình nguyện đồng hành cùng cậu. Cả nhóm cùng lên chiếc thuyền nhỏ, dũng cảm vượt qua sóng lớn tiến thẳng tới Đảo Quỷ. Chó xông vào giữ chân, Khỉ nhanh nhẹn nhảy tới, Chim Trĩ bay từ trên cao xuống, cả đội đồng lòng chiến thắng. Giành lại được toàn bộ kho báu cho dân làng, Momotaro và những người bạn hân hoan trở về bên ông bà."
   },
   {
     "id": "ja_story_7",
@@ -1100,25 +1185,25 @@ const JA_STORIES_DATA = [
     "jaLines": [
       {
         "key": "ja_story_7_l1",
-        "ja": "道路には、いろいろな しごとの 自動車が はしって います。どんな しごとを するのでしょう。",
+        "ja": "どうろには、いろいろな しごとの じどうしゃが はしって います。どんな しごとを するのでしょう。",
         "romaji": "Douro ni wa, iroiro na shigoto no jidousha ga hashitte imasu. Donna shigoto o suru no deshou.",
         "vi": "Trên đường phố có rất nhiều loại xe ô tô làm những công việc khác nhau. Hãy cùng khám phá nhé!"
       },
       {
         "key": "ja_story_7_l2",
-        "ja": "これは バスや 乗用車です。人を のせる ために、まどが おおきく つくられて います。",
+        "ja": "これは バスや じょうよう車です。人を のせる ために、まどが おおきく つくられて います。",
         "romaji": "Kore wa basu ya jouyousha desu. Hito o noseru tame ni, mado ga ookiku tsukurarete imasu.",
         "vi": "Đây là xe buýt và xe chở khách. Để chở mọi người đi lại thoải mái, xe có cửa sổ thật lớn và rộng rãi."
       },
       {
         "key": "ja_story_7_l3",
-        "ja": "つぎは トラックです。おおきな にものを はこぶ ために、うしろに ひろい にだいが あります。",
+        "ja": "つぎは トラックです。おおきな にもつを はこぶ ために、うしろに ひろい にだいが あります。",
         "romaji": "Tsugi wa torakku desu. Ookina nimotsu o hakobu tame ni, ushiro ni hiroi nidai ga arimasu.",
         "vi": "Tiếp theo là xe tải. Để chở được nhiều hàng hóa cồng kềnh, phía sau xe có thùng hàng rất rộng."
       },
       {
         "key": "ja_story_7_l4",
-        "ja": "トラックの タイヤは、おもい 荷物を ささえる ために、ふとくて たくさん ついて います。",
+        "ja": "トラックの タイヤは、おもい にもつを ささえる ために、ふとくて たくさん ついて います。",
         "romaji": "Torakku no taiya wa, omoi nimotsu o sasaeru tame ni, futokute takusan tsuite imasu.",
         "vi": "Bánh xe tải cũng vừa to bản vừa nhiều bánh hơn để nâng đỡ sức nặng của hàng hóa."
       },
@@ -1142,7 +1227,7 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_7_l8",
-        "ja": "どの 自動車も、それぞれの しごとに 合わせた 大切な つくりに なっているのですね。",
+        "ja": "どの じどうしゃも、それぞれの しごとに あわせた たいせつな つくりに なっているのですね。",
         "romaji": "Dono jidousha mo, sorezore no shigoto ni awaseta taisetsu na tsukuri ni natte iru no desu ne.",
         "vi": "Thì ra mỗi chiếc xe đều được thiết kế đặc biệt sao cho phù hợp nhất với công việc của mình đấy!"
       }
@@ -1235,55 +1320,55 @@ const JA_STORIES_DATA = [
     "id": "ja_story_8",
     "image": "images/stories/ja_story_8.jpg",
     "badge": "📘 Sách 小1 Quốc Ngữ",
-    "title": "🦁 どうぶつの 赤ちゃん (Các Bé Động Vật Sơ Sinh)",
+    "title": "🦁 どうぶつの あかちゃん (Các Bé Động Vật Sơ Sinh)",
     "audioKey": "ja_story_8",
     "moral": "💡 Thế giới tự nhiên thật kỳ diệu: mỗi loài đều có cách bảo vệ và nuôi lớn con non riêng biệt.",
     "jaLines": [
       {
         "key": "ja_story_8_l1",
-        "ja": "どうぶつの 赤ちゃんは、生まれた ばかりの ころ、どんな ようすを しているのでしょうか。",
+        "ja": "どうぶつの あかちゃんは、生まれた ばかりの ころ、どんな ようすを しているのでしょうか。",
         "romaji": "Doubutsu no akachan wa, umareta bakari no koro, donna yousu o shite iru no deshou ka.",
         "vi": "Các em bé động vật lúc mới chào đời có dáng vẻ như thế nào nhỉ?"
       },
       {
         "key": "ja_story_8_l2",
-        "ja": "ライオンの 赤ちゃんは、とても 小さく 生まれます。まだ 目も 見えず、耳も よく きこえません。",
+        "ja": "ライオンの あかちゃんは、とても 小さく 生まれます。まだ 目も 見えず、耳も よく きこえません。",
         "romaji": "Raion no akachan wa, totemo chiisaku umaremasu. Mada me mo miezu, mimi mo yoku kikoemasen.",
         "vi": "Em bé Sư Tử khi mới sinh rất bé xíu. Lúc này mắt bé chưa nhìn rõ và tai cũng chưa nghe rõ."
       },
       {
         "key": "ja_story_8_l3",
-        "ja": "お乳を のんで すくすく そだち、いっかげつくらいで ようやく 歩けるように なります。",
+        "ja": "おちちを のんで すくすく そだち、いっかげつくらいで ようやく あるけるように なります。",
         "romaji": "Ochichi o nonde sukusuku sodachi, ikkagetsu kurai de youyaku arukeru you ni narimasu.",
         "vi": "Nhờ bú sữa mẹ mà bé lớn nhanh, khoảng một tháng tuổi mới chập chững biết đi."
       },
       {
         "key": "ja_story_8_l4",
-        "ja": "しまうまの 赤ちゃんは、生まれた ばかりでも、とても 大きく 立派な しまもようが あります。",
+        "ja": "しまうまの あかちゃんは、生まれた ばかりでも、とても 大きく りっぱな しまもようが あります。",
         "romaji": "Shimauma no akachan wa, umareta bakari de mo, totemo ookiku rippa na shimamoyou ga arimasu.",
         "vi": "Còn em bé Ngựa Vằn ngay từ khi mới sinh đã khá cao lớn và có bộ lông sọc vằn tuyệt đẹp."
       },
       {
         "key": "ja_story_8_l5",
-        "ja": "てきに おそわれても すぐ にげられるように、生まれて いちじかんも たたずに 立ちあがって 歩きます。",
+        "ja": "てきに おそわれても すぐ にげられるように、生まれて いちじかんも たたずに 立ちあがって あるきます。",
         "romaji": "Teki ni osowarete mo sugu nigerareru you ni, umarete ichijikan mo tatazu ni tachiagatte arukimasu.",
         "vi": "Để có thể chạy trốn kẻ thù kịp lúc, chưa đầy một giờ sau khi chào đời, bé Ngựa Vằn đã đứng dậy đi được ngay!"
       },
       {
         "key": "ja_story_8_l6",
-        "ja": "カンガルーの 赤ちゃんは、なんと 親指ほどしか ない ほど 小さく 生まれます。",
-        "romaji": "Kangaruu no akachan wa, nanto oyayubi hodo shika nai hodo chiisaku umaremasu.",
-        "vi": "Điều bất ngờ nhất là em bé Chuột Túi Kangaroo khi mới sinh chỉ nhỏ xíu bằng ngón tay cái thôi!"
+        "ja": "カンガルーの あかちゃんは、なんと おやゆびの さきほどの 小ささで 生まれます。",
+        "romaji": "Kangaruu no akachan wa, nanto oyayubi no saki hodo no chiisasa de umaremasu.",
+        "vi": "Điều bất ngờ nhất là em bé Chuột Túi Kangaroo khi mới sinh chỉ nhỏ xíu bằng đầu ngón tay cái thôi!"
       },
       {
         "key": "ja_story_8_l7",
-        "ja": "赤ちゃんは じぶんで おかあさんの ふくろの 中へ はいり、その中で お乳を のんで 育ちます。",
+        "ja": "あかちゃんは じぶんで おかあさんの ふくろの 中へ はいり、その中で おちちを のんで そだちます。",
         "romaji": "Akachan wa jibun de okaasan no fukuro no naka e hairi, sono naka de ochichi o nonde sodachimasu.",
         "vi": "Bé tự trèo vào trong chiếc túi ấm ở bụng mẹ, nằm gọn bên trong uống sữa và lớn khôn."
       },
       {
         "key": "ja_story_8_l8",
-        "ja": "おなじ 赤ちゃんでも、生きる ばしょに 合わせて 生まれたときの すがたが ちがうのですね。",
+        "ja": "おなじ あかちゃんでも、生きる ばしょに あわせて 生まれたときの すがたが ちがうのですね。",
         "romaji": "Onaji akachan de mo, ikiru basho ni awasete umareta toki no sugata ga chigau no desu ne.",
         "vi": "Tuy cùng là các em bé mới sinh, mỗi loài lại có cách lớn lên kỳ diệu phù hợp với môi trường sống của mình!"
       }
@@ -1346,7 +1431,7 @@ const JA_STORIES_DATA = [
           {
             "key": "ja_st8_q2_o1",
             "emoji": "🦘",
-            "text": "Nhỏ bằng ngón tay cái và lớn trong túi bụng mẹ",
+            "text": "Nhỏ bằng đầu ngón tay cái và lớn trong túi bụng mẹ",
             "isGood": true
           },
           {
@@ -1382,19 +1467,19 @@ const JA_STORIES_DATA = [
     "jaLines": [
       {
         "key": "ja_story_9_l1",
-        "ja": "むかし、心の やさしい おじいさんが 山へ しばかりに 出かけました。",
+        "ja": "むかし、こころの やさしい おじいさんが 山へ しばかりに 出かけました。",
         "romaji": "Mukashi, kokoro no yasashii ojiisan ga yama e shibakari ni dekakemashita.",
         "vi": "Ngày xưa, có một ông lão tốt bụng lên núi đốn củi."
       },
       {
         "key": "ja_story_9_l2",
-        "ja": "おひるに なって おむすびを 食べようとしたら、ひとつ コロコロと あなの 中へ おちて しまいました。",
+        "ja": "おひるに なって おむすびを たべようとしたら、ひとつ コロコロと あなの 中へ おちて しまいました。",
         "romaji": "Ohiru ni natte omusubi o tabeyou to shitara, hitotsu korokoro to ana no naka e ochite shimaimashita.",
         "vi": "Đến bữa trưa, khi ông vừa mở gói cơm nắm ra ăn thì một nắm cơm bỗng lăn tròn rơi tọt xuống cái hang."
       },
       {
         "key": "ja_story_9_l3",
-        "ja": "すると あなの 底から 「おむすび ころりん すっとんとん！」と かわいい 歌声が きこえました。",
+        "ja": "すると あなの そこから 「おむすび ころりん すっとんとん！」と かわいい うたごえが きこえました。",
         "romaji": "Suru to ana no soko kara \"omusubi kororin suttonton!\" to kawaii utagoe ga kikoemashita.",
         "vi": "Ngay lập tức, từ sâu dưới hang vang lên tiếng hát đáng yêu: \"Cơm nắm lăn tròn, lăn tọt xuống đây!\""
       },
@@ -1406,19 +1491,19 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_9_l5",
-        "ja": "あなの 中では ねずみたちが おむすびの お礼に おもちを ついて、ごちそうして くれました。",
+        "ja": "あなの 中では ねずみたちが おむすびの おれいに おもちを ついて、ごちそうして くれました。",
         "romaji": "Ana no naka de wa nezumitachi ga omusubi no orei ni omochi o tsuite, gochisou shite kuremashita.",
         "vi": "Ở dưới hang, đàn chuột nhắt mở tiệc giã bánh mochi thơm lừng để cảm ơn ông lão về nắm cơm ngon."
       },
       {
         "key": "ja_story_9_l6",
-        "ja": "帰りぎわ、ねずみたちは おじいさんに こばんの つまった おみやげの つづらを わたしました。",
+        "ja": "かえりぎわ、ねずみたちは おじいさんに こばんの つまった おみやげの つづらを わたしました。",
         "romaji": "Kaerigiwa, nezumitachi wa ojiisan ni koban no tsumatta omiyage no tsuzura o watashimashita.",
-        "vi": "Lúc tiễn ông về, đàn chuột tặng ông một chiếc rương chứa đầy vàng lấp lánh."
+        "vi": "Lúc tiễn ông về, đàn chuột tặng ông một chiếc rương chứa đầy đồng tiền vàng koban lấp lánh."
       },
       {
         "key": "ja_story_9_l7",
-        "ja": "それを 聞いた よくばりな となりのおじいさんは、わざと おむすびを おとして 穴へ とびこみました。",
+        "ja": "それを きいた よくばりな となりのおじいさんは、わざと おむすびを おとして あなへ とびこみました。",
         "romaji": "Sore o kiita yokubari na tonari no ojiisan wa, wazato omusubi o otoshite ana e tobikomimashita.",
         "vi": "Nghe chuyện, ông hàng xóm tham lam cũng cố tình thả cơm nắm xuống hang rồi nhảy ùm theo."
       },
@@ -1529,43 +1614,43 @@ const JA_STORIES_DATA = [
       },
       {
         "key": "ja_story_10_l2",
-        "ja": "かには たねを うえて、「はやく めを だせ かきの たね」と まいにち 大切に 世話を しました。",
+        "ja": "かには たねを うえて、「はやく めを だせ かきの たね」と まいにち たいせつに せわを しました。",
         "romaji": "Kani wa tane o uete, \"hayaku me o dase kaki no tane\" to mainichi taisetsu ni sewa o shimashita.",
         "vi": "Cua mang hạt đi trồng, ngày ngày tưới nước chăm sóc: \"Hạt hồng ơi hãy mau nảy mầm nhé!\""
       },
       {
         "key": "ja_story_10_l3",
-        "ja": "やがて りっぱな かきの 木に あまい 実が たくさん なりましたが、かには 木に のぼれません。",
+        "ja": "やがて りっぱな かきの 木に あまい みが たくさん なりましたが、かには 木に のぼれません。",
         "romaji": "Yagate rippa na kaki no ki ni amai mi ga takusan narimashita ga, kani wa ki ni noboremasen.",
         "vi": "Chẳng bao lâu cây hồng lớn cao vút, sai trĩu quả chín ngọt, nhưng chú Cua nhỏ không biết trèo cây."
       },
       {
         "key": "ja_story_10_l4",
-        "ja": "さるが 木に のぼって、自分だけ あまい 実を 食べ、かたくて 青い 実を かにに ぶつけました。",
+        "ja": "さるが 木に のぼって、じぶんだけ あまい みを たべ、かたくて 青い みを かにに ぶつけました。",
         "romaji": "Saru ga ki ni nobotte, jibun dake amai mi o tabe, katakute aoi mi o kani ni butsukemashita.",
         "vi": "Khỉ trèo lên cây chỉ ăn hết quả ngọt một mình rồi ném thẳng quả xanh cứng vào người chú Cua!"
       },
       {
         "key": "ja_story_10_l5",
-        "ja": "けがをした かにの ために、うす、くり、はちが 仲間に なって たちあがりました。",
+        "ja": "けがをした かにの ために、うす、くり、はちが なかまに なって たちあがりました。",
         "romaji": "Kega o shita kani no tame ni, usu, kuri, hachi ga nakama ni natte tachiagarimashita.",
         "vi": "Thương Cua bị đau, các người bạn tốt gồm Cối Đá, Hạt Dẻ và Ong Vàng cùng hợp sức đòi công bằng."
       },
       {
         "key": "ja_story_10_l6",
-        "ja": "みんなは さるの 家へ 入り、それぞれの ばしょに かくれて さるが 帰るのを まちました。",
+        "ja": "みんなは さるの いえへ 入り、それぞれの ばしょに かくれて さるが かえるのを まちました。",
         "romaji": "Minna wa saru no ie e hairi, sorezore no basho ni kakurete saru ga kaeru no o machimashita.",
         "vi": "Cả nhóm vào nhà Khỉ, mỗi bạn nấp sẵn ở một góc phòng chờ Khỉ trở về."
       },
       {
         "key": "ja_story_10_l7",
-        "ja": "帰ってきた さるは、くりに おどろき、はちに 追われ、やねから おりた うすに おさえられました。",
+        "ja": "かえってきた さるは、くりに おどろき、はちに おわれ、やねから おりた うすに おさえられました。",
         "romaji": "Kaette kita saru wa, kuri ni odoroki, hachi ni oware, yane kara orita usu ni osaeraremashita.",
         "vi": "Khỉ vừa về liền bị Hạt Dẻ nổ tách làm giật mình, Ong Vàng bay ra đuổi, rồi Cối Đá nặng giữ chặt lại."
       },
       {
         "key": "ja_story_10_l8",
-        "ja": "さるは 心から ごめんなさいと あやまり、みんなは 仲良く かきの 実を 分け合って 食べました。",
+        "ja": "さるは こころから ごめんなさいと あやまり、みんなは なかよく かきの みを わけあって たべました。",
         "romaji": "Saru wa kokoro kara gomennasai to ayamari, minna wa nakayoku kaki no mi o wakeatte tabemashita.",
         "vi": "Chú Khỉ hối hận cúi đầu xin lỗi thật lòng, thế là mọi người tha thứ và cùng chia sẻ những quả hồng chín ngọt."
       }
@@ -1653,6 +1738,1296 @@ const JA_STORIES_DATA = [
       }
     ],
     "viMeaning": "Một hôm, chú Cua nhặt được nắm cơm ngon, nhưng Khỉ láu cá lại dụ đổi nắm cơm lấy mỗi một hạt hồng khô. Cua mang hạt đi trồng, ngày ngày tưới nước chăm sóc: \"Hạt hồng ơi hãy mau nảy mầm nhé!\" Chẳng bao lâu cây hồng lớn cao vút, sai trĩu quả chín ngọt, nhưng chú Cua nhỏ không biết trèo cây. Khỉ trèo lên cây chỉ ăn hết quả ngọt một mình rồi ném thẳng quả xanh cứng vào người chú Cua! Thương Cua bị đau, các người bạn tốt gồm Cối Đá, Hạt Dẻ và Ong Vàng cùng hợp sức đòi công bằng. Cả nhóm vào nhà Khỉ, mỗi bạn nấp sẵn ở một góc phòng chờ Khỉ trở về. Khỉ vừa về liền bị Hạt Dẻ nổ tách làm giật mình, Ong Vàng bay ra đuổi, rồi Cối Đá nặng giữ chặt lại. Chú Khỉ hối hận cúi đầu xin lỗi thật lòng, thế là mọi người tha thứ và cùng chia sẻ những quả hồng chín ngọt."
+  },
+  {
+    "id": "ja_story_11",
+    "image": "images/stories/ja_story_11.svg",
+    "badge": "📘 Sách 小1 Quốc Ngữ",
+    "title": "🌸 はなの みち (Con Đường Nở Hoa)",
+    "audioKey": "ja_story_11",
+    "moral": "Những hạt giống tử tế ta vô tình gieo hôm nay sẽ nở thành con đường hoa rực rỡ cho tất cả mọi người!",
+    "jaLines": [
+      {
+        "key": "ja_story_11_l1",
+        "ja": "くまさんが 山の ほそみちで、大きな ふくろを みつけました。",
+        "romaji": "Kumasan ga yama no hosomichi de, ookina fukuro o mitsukemashita.",
+        "vi": "Trên con đường nhỏ trong núi, chú Gấu nhặt được một chiếc bao tải lớn."
+      },
+      {
+        "key": "ja_story_11_l2",
+        "ja": "ふくろの 中には、ちいさな 花の たねが ぎっしり はいって いました。",
+        "romaji": "Fukuro no naka ni wa, chiisana hana no tane ga gisshiri haitte imashita.",
+        "vi": "Bên trong bao có rất nhiều hạt hoa bé xíu đầy ắp."
+      },
+      {
+        "key": "ja_story_11_l3",
+        "ja": "ふくろに ちいさな あなが あいて おり、たねが ひとつ ひとつ おちました。",
+        "romaji": "Fukuro ni chiisana ana ga aite ori, tane ga hitotsu hitotsu ochimashita.",
+        "vi": "Vì bao bị thủng một lỗ nhỏ, từng hạt giống lặng lẽ rơi xuống dọc đường mà Gấu chẳng hay."
+      },
+      {
+        "key": "ja_story_11_l4",
+        "ja": "やがて ふゆが きて、やまの みちにも しろい ゆきが ふりました。",
+        "romaji": "Yagate fuyu ga kite, yama no michi ni mo shiroi yuki ga furimashita.",
+        "vi": "Rồi mùa đông giá rét tới, tuyết trắng phủ kín con đường núi và chú Gấu ngủ say."
+      },
+      {
+        "key": "ja_story_11_l5",
+        "ja": "あたたかい はるが きて、みちに きれいな 花が いっぱい さきました。",
+        "romaji": "Atatakai haru ga kite, michi ni kirei na hana ga ippai sakimashita.",
+        "vi": "Khi mùa xuân ấm áp trở về, hoa tươi bỗng nở rực rỡ khắp cả lối đi!"
+      },
+      {
+        "key": "ja_story_11_l6",
+        "ja": "くまさんも りすさんも、ながい 花の みちを みて よろこびました。",
+        "romaji": "Kumasan mo risusan mo, nagai hana no michi o mite yorokobimashita.",
+        "vi": "Cả chú Gấu lẫn bạn Sóc cùng ngắm nhìn con đường hoa trải dài mà reo vui hạnh phúc."
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_11_v1",
+        "ja": "くまさん",
+        "romaji": "kumasan",
+        "vi": "chú gấu"
+      },
+      {
+        "audioKey": "ja_story_11_v2",
+        "ja": "はなの たね",
+        "romaji": "hana no tane",
+        "vi": "hạt giống hoa"
+      },
+      {
+        "audioKey": "ja_story_11_v3",
+        "ja": "はる",
+        "romaji": "haru",
+        "vi": "mùa xuân"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_11_q1",
+        "question": "Trong chiếc bao lớn mà chú Gấu nhặt được trên đường núi có chứa thứ gì?",
+        "options": [
+          {
+            "key": "ja_st11_q1_o1",
+            "emoji": "🌱",
+            "text": "Những hạt giống hoa bé xíu",
+            "isGood": true
+          },
+          {
+            "key": "ja_st11_q1_o2",
+            "emoji": "🪨",
+            "text": "Những viên sỏi nặng trịch",
+            "isGood": false
+          },
+          {
+            "key": "ja_st11_q1_o3",
+            "emoji": "❄️",
+            "text": "Toàn là tuyết trắng lạnh giá",
+            "isGood": false
+          },
+          {
+            "key": "ja_st11_q1_o4",
+            "emoji": "🧸",
+            "text": "Những món đồ chơi bằng gỗ",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_11_q2",
+        "question": "Vì sao đến mùa xuân cả con đường núi lại nở đầy hoa rực rỡ?",
+        "options": [
+          {
+            "key": "ja_st11_q2_o1",
+            "emoji": "🌸",
+            "text": "Vì hạt hoa rơi qua lỗ thủng của bao đã nảy mầm nở hoa",
+            "isGood": true
+          },
+          {
+            "key": "ja_st11_q2_o2",
+            "emoji": "🖌️",
+            "text": "Vì chú Sóc tự vẽ hoa lên mặt đất",
+            "isGood": false
+          },
+          {
+            "key": "ja_st11_q2_o3",
+            "emoji": "🎈",
+            "text": "Vì gió thổi hoa giả từ thành phố bay về",
+            "isGood": false
+          },
+          {
+            "key": "ja_st11_q2_o4",
+            "emoji": "⛈️",
+            "text": "Vì cơn bão thổi hoa rơi rụng khắp nơi",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Chú Gấu nhặt được chiếc bao đầy hạt hoa trên đường núi. Vì bao bị thủng một lỗ nhỏ, từng hạt rơi xuống đất mà Gấu không biết. Qua mùa đông tuyết phủ, đến mùa xuân ấm áp, cả lối đi bỗng biến thành con đường hoa rực rỡ khiến chú Gấu và bạn Sóc vô cùng thích thú."
+  },
+  {
+    "id": "ja_story_12",
+    "image": "images/stories/ja_story_12.svg",
+    "badge": "🏯 Cổ Tích Nhật Bản",
+    "title": "🐢 うらしまたろう (Cậu Bé Rùa Biển Urashima Taro)",
+    "audioKey": "ja_story_12",
+    "moral": "Lòng tốt bảo vệ muôn loài luôn mang lại điều kỳ diệu, nhưng hãy luôn biết trân trọng quê hương và lời hứa của mình.",
+    "jaLines": [
+      {
+        "key": "ja_story_12_l1",
+        "ja": "やさしい うらしまたろうが、はまべで ちいさな かめを たすけました。",
+        "romaji": "Yasashii Urashima Tarou ga, hamabe de chiisana kame o tasukemashita.",
+        "vi": "Chàng trai tốt bụng Urashima Taro đã cứu một chú rùa nhỏ bên bờ biển."
+      },
+      {
+        "key": "ja_story_12_l2",
+        "ja": "おれいに 大きな かめが きて、たろうを うみの 中へ つれて いきました。",
+        "romaji": "Orei ni ookina kame ga kite, Tarou o umi no naka e tsurete ikimashita.",
+        "vi": "Để cảm ơn, rùa biển to lớn đến đón Taro cưỡi trên lưng lặn xuống lòng đại dương."
+      },
+      {
+        "key": "ja_story_12_l3",
+        "ja": "うみの そこには、きらきら ひかる りゅうぐうじょうが ありました。",
+        "romaji": "Umi no soko ni wa, kirakira hikaru Ryuuguujou ga arimashita.",
+        "vi": "Dưới đáy biển hiện ra Thủy Cung Ryugujou lung linh rực rỡ sắc màu."
+      },
+      {
+        "key": "ja_story_12_l4",
+        "ja": "おとひめさまや さかなたちが、たのしい うたと おどりで むかえて くれました。",
+        "romaji": "Otohimesama ya sakanatachi ga, tanoshii uta to odori de mukaete kuremashita.",
+        "vi": "Công chúa Otohime cùng đàn cá múa hát vui vẻ đón chào Taro nồng nhiệt."
+      },
+      {
+        "key": "ja_story_12_l5",
+        "ja": "「そろそろ いえへ かえります。」たろうは おみやげに たまてばこを もらいました。",
+        "romaji": "\"Sorosoro ie e kaerimasu.\" Tarou wa omiyage ni tamatebako o moraimashita.",
+        "vi": "Khi Taro xin phép về quê nhà, công chúa tặng cậu chiếc hộp báu Tamatebako làm quà."
+      },
+      {
+        "key": "ja_story_12_l6",
+        "ja": "「この はこは けっして あけないでね」と、おとひめさまは やさしく いいました。",
+        "romaji": "\"Kono hako wa kesshite akenaide ne\" to, Otohimesama wa yasashiku iimashita.",
+        "vi": "Công chúa ân cần dặn dò: \"Chàng nhớ đừng bao giờ mở chiếc hộp này ra nhé!\""
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_12_v1",
+        "ja": "かめ",
+        "romaji": "kame",
+        "vi": "con rùa"
+      },
+      {
+        "audioKey": "ja_story_12_v2",
+        "ja": "うみの なか",
+        "romaji": "umi no naka",
+        "vi": "trong lòng biển"
+      },
+      {
+        "audioKey": "ja_story_12_v3",
+        "ja": "たまてばこ",
+        "romaji": "tamatebako",
+        "vi": "hộp báu Tamatebako"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_12_q1",
+        "question": "Urashima Taro đã cứu con vật nào bên bờ biển để rồi được đưa xuống Thủy Cung?",
+        "options": [
+          {
+            "key": "ja_st12_q1_o1",
+            "emoji": "🐢",
+            "text": "Chú rùa biển nhỏ",
+            "isGood": true
+          },
+          {
+            "key": "ja_st12_q1_o2",
+            "emoji": "🦁",
+            "text": "Sư tử bờm vàng",
+            "isGood": false
+          },
+          {
+            "key": "ja_st12_q1_o3",
+            "emoji": "🦊",
+            "text": "Cáo nhỏ trên núi",
+            "isGood": false
+          },
+          {
+            "key": "ja_st12_q1_o4",
+            "emoji": "🐸",
+            "text": "Ếch xanh bên ao bèo",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_12_q2",
+        "question": "Trước khi Taro ra về, công chúa Otohime đã dặn cậu điều gì về hộp quà Tamatebako?",
+        "options": [
+          {
+            "key": "ja_st12_q2_o1",
+            "emoji": "🎁",
+            "text": "Đừng bao giờ mở chiếc hộp đó ra",
+            "isGood": true
+          },
+          {
+            "key": "ja_st12_q2_o2",
+            "emoji": "🌊",
+            "text": "Hãy ném hộp xuống nước ngay",
+            "isGood": false
+          },
+          {
+            "key": "ja_st12_q2_o3",
+            "emoji": "🍰",
+            "text": "Bên trong là bánh kem sô-cô-la",
+            "isGood": false
+          },
+          {
+            "key": "ja_st12_q2_o4",
+            "emoji": "🚀",
+            "text": "Chiếc hộp sẽ biến thành tên lửa",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Chàng trai hiền lành Urashima Taro cứu chú rùa nhỏ trên bãi biển nên được rùa đón xuống Thủy Cung Ryugujou dưới đáy đại dương. Sau những ngày vui vẻ cùng công chúa Otohime và đàn cá, Taro trở về quê với hộp báu Tamatebako và lời dặn tuyệt đối không được mở nắp hộp."
+  },
+  {
+    "id": "ja_story_13",
+    "image": "images/stories/ja_story_13.svg",
+    "badge": "🏯 Cổ Tích Nhật Bản",
+    "title": "👒 かさじぞう (Sáu Tượng Jizo Đội Nón Lá)",
+    "audioKey": "ja_story_13",
+    "moral": "Sự tử tế chân thành và sẵn lòng sẻ chia với người khác luôn mang lại niềm vui ấm áp bất ngờ.",
+    "jaLines": [
+      {
+        "key": "ja_story_13_l1",
+        "ja": "おおみそかの 日、おじいさんは かさを うりに まちへ でかけました。",
+        "romaji": "Oomisoka no hi, ojiisan wa kasa o uri ni machi e dekakemashita.",
+        "vi": "Ngày cuối năm giá lạnh, ông lão nghèo mang nón lá ra phố bán để mua đồ Tết."
+      },
+      {
+        "key": "ja_story_13_l2",
+        "ja": "けれど かさは ひとつも うれず、しろい ゆきが ふりだしました。",
+        "romaji": "Keredo kasa wa hitotsu mo urezu, shiroi yuki ga furidashimashita.",
+        "vi": "Thế nhưng chẳng ai mua chiếc nón nào, trời bỗng đổ tuyết trắng xóa."
+      },
+      {
+        "key": "ja_story_13_l3",
+        "ja": "かえりみちに、ろくたいの おじぞうさまが ゆきを あびて 立って いました。",
+        "romaji": "Kaerimichi ni, rokutai no ojizousama ga yuki o abite tatte imashita.",
+        "vi": "Trên đường về, ông thấy sáu pho tượng đá Jizo đang đứng chịu tuyết rét buốt."
+      },
+      {
+        "key": "ja_story_13_l4",
+        "ja": "おじいさんは いつつの かさと、じぶんの てぬぐいを かぶせて あげました。",
+        "romaji": "Ojiisan wa itsutsu no kasa to, jibun no tenugui o kabusete agemashita.",
+        "vi": "Ông thương lắm liền đội năm chiếc nón lá cho năm tượng, còn tượng thứ sáu ông đội khăn của mình lên."
+      },
+      {
+        "key": "ja_story_13_l5",
+        "ja": "その よる、そとから 「エンヤコラ、エンヤコラ」と うたが きこえました。",
+        "romaji": "Sono yoru, soto kara \"Enyakora, enyakora\" to uta ga kikoemashita.",
+        "vi": "Đêm hôm ấy, ngoài cửa vang lên tiếng hát \"Hò dô ta, hò dô ta\" rộn ràng."
+      },
+      {
+        "key": "ja_story_13_l6",
+        "ja": "とをあけると、おれいの おもちや ごちそうが どっさり おいて ありました。",
+        "romaji": "To o akeru to, orei no omochi ya gochisou ga dossari oite arimashita.",
+        "vi": "Mở cửa ra, hai ông bà ngỡ ngàng thấy chất đầy bánh mochi và thức ăn ngon đón năm mới!"
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_13_v1",
+        "ja": "かさ",
+        "romaji": "kasa",
+        "vi": "nón lá truyền thống"
+      },
+      {
+        "audioKey": "ja_story_13_v2",
+        "ja": "ゆき",
+        "romaji": "yuki",
+        "vi": "tuyết rơi"
+      },
+      {
+        "audioKey": "ja_story_13_v3",
+        "ja": "おもち",
+        "romaji": "omochi",
+        "vi": "bánh giầy mochi"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_13_q1",
+        "question": "Khi thấy 6 tượng Jizo đứng giữa trời tuyết rét mướt, ông lão tốt bụng đã làm gì?",
+        "options": [
+          {
+            "key": "ja_st13_q1_o1",
+            "emoji": "👒",
+            "text": "Đội 5 chiếc nón lá và khăn của mình cho cả 6 tượng",
+            "isGood": true
+          },
+          {
+            "key": "ja_st13_q1_o2",
+            "emoji": "🏃",
+            "text": "Chạy thẳng về nhà đóng chặt cửa lại",
+            "isGood": false
+          },
+          {
+            "key": "ja_st13_q1_o3",
+            "emoji": "⛄",
+            "text": "Nặn thêm một người tuyết ở bên cạnh",
+            "isGood": false
+          },
+          {
+            "key": "ja_st13_q1_o4",
+            "emoji": "🧺",
+            "text": "Đem nón lá ra sông thả trôi theo nước",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_13_q2",
+        "question": "Để trả ơn ông lão, các tượng Jizo đã mang tặng món quà gì trước cửa nhà?",
+        "options": [
+          {
+            "key": "ja_st13_q2_o1",
+            "emoji": "🍡",
+            "text": "Rất nhiều bánh mochi và đồ ăn ngon đón Tết",
+            "isGood": true
+          },
+          {
+            "key": "ja_st13_q2_o2",
+            "emoji": "🚲",
+            "text": "Một chiếc xe đạp thể thao màu đỏ",
+            "isGood": false
+          },
+          {
+            "key": "ja_st13_q2_o3",
+            "emoji": "🎸",
+            "text": "Một cây đàn ghita điện lấp lánh",
+            "isGood": false
+          },
+          {
+            "key": "ja_st13_q2_o4",
+            "emoji": "🕶️",
+            "text": "Sáu cặp kính râm đi biển mùa hè",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Chiều cuối năm tuyết rơi dày, ông lão nghèo mang năm chiếc nón lá đi bán nhưng không ai mua. Trên đường về, thấy sáu tượng đá Jizo lạnh cóng giữa tuyết, ông tốt bụng đội năm chiếc nón và lấy khăn mình che cho tượng thứ sáu. Đêm giao thừa, các tượng Jizo đã mang bánh mochi và thức ăn thơm ngon tới trả ơn cho hai ông bà."
+  },
+  {
+    "id": "ja_story_14",
+    "image": "images/stories/ja_story_14.svg",
+    "badge": "📘 Truyện Tranh 小1 Nhật Bản",
+    "title": "🌕 おつきさま こんばんは (Chào Ông Trăng Tròn)",
+    "audioKey": "ja_story_14",
+    "moral": "Sau những đám mây che khuất tạm thời, vầng trăng sáng hiền hòa sẽ lại mỉm cười chiếu sáng bầu trời đêm.",
+    "jaLines": [
+      {
+        "key": "ja_story_14_l1",
+        "ja": "よるに なりました。おうちも 木も、しずかに ねむって います。",
+        "romaji": "Yoru ni narimashita. Ouchi mo ki mo, shizuka ni nemutte imasu.",
+        "vi": "Màn đêm buông xuống thật êm đềm. Ngôi nhà và hàng cây đều lặng lẽ đi ngủ."
+      },
+      {
+        "key": "ja_story_14_l2",
+        "ja": "おや、やねの うえが なんだか あかるく なって きましたよ。",
+        "romaji": "Oya, yane no ue ga nandaka akaruku natte kimashita yo.",
+        "vi": "Ồ kìa, phía trên mái nhà bỗng nhiên sáng rực rỡ lên rồi đấy!"
+      },
+      {
+        "key": "ja_story_14_l3",
+        "ja": "おつきさまが でました。「こんばんは！」にこにこ わらって います。",
+        "romaji": "Otsukisama ga demashita. \"Konbanwa!\" Nikoniko waratte imasu.",
+        "vi": "Ông Trăng tròn đã nhô lên! Ông Trăng mỉm cười thật tươi chào: \"Chúc buổi tối vui vẻ!\""
+      },
+      {
+        "key": "ja_story_14_l4",
+        "ja": "たいへん！ くろい くもさんが きて、おつきさまを かくして しまいました。",
+        "romaji": "Taihen! Kuroi kumosan ga kite, otsukisama o kakushite shimaimashita.",
+        "vi": "Ôi không! Một đám mây đen bay tới che mất khuôn mặt của Ông Trăng rồi."
+      },
+      {
+        "key": "ja_story_14_l5",
+        "ja": "くもさんは 「ごめんね、バイバイ」と とおくの 空へ いって しまいました。",
+        "romaji": "Kumosan wa \"gomen ne, baibai\" to tooku no sora e itte shimaimashita.",
+        "vi": "Rồi bạn Mây xin lỗi: \"Xin lỗi nhé, tạm biệt!\" rồi nhẹ nhàng bay đi sang bầu trời xa."
+      },
+      {
+        "key": "ja_story_14_l6",
+        "ja": "にこにこ おつきさまが また でました。「みなさん、こんばんは！」",
+        "romaji": "Nikoniko otsukisama ga mata demashita. \"Minasan, konbanwa!\"",
+        "vi": "Ông Trăng rạng rỡ xuất hiện trở lại: \"Chúc tất cả mọi người ngủ thật ngon nhé!\""
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_14_v1",
+        "ja": "おつきさま",
+        "romaji": "otsukisama",
+        "vi": "ông trăng"
+      },
+      {
+        "audioKey": "ja_story_14_v2",
+        "ja": "こんばんは",
+        "romaji": "konbanwa",
+        "vi": "chào buổi tối"
+      },
+      {
+        "audioKey": "ja_story_14_v3",
+        "ja": "くも",
+        "romaji": "kumo",
+        "vi": "đám mây"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_14_q1",
+        "question": "Ai đã bay ngang qua làm khuất mặt Ông Trăng tròn một lúc rồi xin lỗi bay đi?",
+        "options": [
+          {
+            "key": "ja_st14_q1_o1",
+            "emoji": "☁️",
+            "text": "Bạn đám mây đen",
+            "isGood": true
+          },
+          {
+            "key": "ja_st14_q1_o2",
+            "emoji": "✈️",
+            "text": "Chiếc máy bay phản lực",
+            "isGood": false
+          },
+          {
+            "key": "ja_st14_q1_o3",
+            "emoji": "🐉",
+            "text": "Chú rồng lửa khổng lồ",
+            "isGood": false
+          },
+          {
+            "key": "ja_st14_q1_o4",
+            "emoji": "🪁",
+            "text": "Cánh diều giấy màu xanh",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_14_q2",
+        "question": "Câu chào thân thiện mà Ông Trăng nói khi mọc lên trên mái nhà là gì?",
+        "options": [
+          {
+            "key": "ja_st14_q2_o1",
+            "emoji": "🌙",
+            "text": "Konbanwa! (Chào buổi tối!)",
+            "isGood": true
+          },
+          {
+            "key": "ja_st14_q2_o2",
+            "emoji": "☀️",
+            "text": "Ohayou! (Chào buổi sáng!)",
+            "isGood": false
+          },
+          {
+            "key": "ja_st14_q2_o3",
+            "emoji": "🥢",
+            "text": "Itadakimasu! (Chúc ngon miệng!)",
+            "isGood": false
+          },
+          {
+            "key": "ja_st14_q2_o4",
+            "emoji": "🎒",
+            "text": "Ittekimasu! (Con đi học đây!)",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Đêm xuống yên tĩnh, Ông Trăng tròn vàng rực nhô lên trên mái nhà mỉm cười chào \"Konbanwa!\". Bất chợt đám mây đen bay ngang che khuất mặt trăng một lát rồi lễ phép xin lỗi bay đi, để Ông Trăng tỏa sáng dịu dàng chúc mọi người ngủ ngon."
+  },
+  {
+    "id": "ja_story_15",
+    "image": "images/stories/ja_story_15.svg",
+    "badge": "📘 Sách 小1 Quốc Ngữ",
+    "title": "🦐 うみの かくれんぼ (Trò Trốn Tìm Dưới Biển)",
+    "audioKey": "ja_story_15",
+    "moral": "Các loài sinh vật biển đều có khả năng ngụy trang tuyệt vời để bảo vệ mình giữa đại dương rộng lớn.",
+    "jaLines": [
+      {
+        "key": "ja_story_15_l1",
+        "ja": "青い うみの 中では、いきものが 上手に かくれんぼを して います。",
+        "romaji": "Aoi umi no naka de wa, ikimono ga jouzu ni kakurenbo o shite imasu.",
+        "vi": "Trong lòng biển xanh thẳm, các loài sinh vật nhỏ bé đang chơi trốn tìm vô cùng tài tình."
+      },
+      {
+        "key": "ja_story_15_l2",
+        "ja": "えびの なかまは、からだの いろが 水のように すきとおって います。",
+        "romaji": "Ebi no nakama wa, karada no iro ga mizu no you ni sukitootte imasu.",
+        "vi": "Chú Tôm biển có thân hình trong suốt như làn nước nên kẻ thù khó lòng nhìn thấy."
+      },
+      {
+        "key": "ja_story_15_l3",
+        "ja": "だから みずの 中を およいでも、すぐには みつかりません。",
+        "romaji": "Dakara mizu no naka o oyoide mo, sugu ni wa mitsukarimasen.",
+        "vi": "Chính nhờ vậy, dù bơi giữa dòng nước trong vắt mà bạn Tôm vẫn ẩn mình cực khéo."
+      },
+      {
+        "key": "ja_story_15_l4",
+        "ja": "かれいという さかなは、すなの うえに すなを かけて かくれます。",
+        "romaji": "Karei to iu sakana wa, suna no ue ni suna o kakete kakuremasu.",
+        "vi": "Cá Bơn thì nằm ép sát đáy biển rồi phủ một lớp cát mỏng lên lưng để trốn."
+      },
+      {
+        "key": "ja_story_15_l5",
+        "ja": "たこは いわや かいそうと おなじ いろに からだを かえます。",
+        "romaji": "Tako wa iwa ya kaisou to onaji iro ni karada o kaemasu.",
+        "vi": "Còn Bạch Tuộc có thể đổi màu da giống hệt tảng đá hay rong biển xung quanh!"
+      },
+      {
+        "key": "ja_story_15_l6",
+        "ja": "みんな てきから みを まもる ために、うみで かくれているのですね。",
+        "romaji": "Minna teki kara mi o mamoru tame ni, umi de kakurete iru no desu ne.",
+        "vi": "Tất cả đều ngụy trang khéo léo dưới biển để bảo vệ bản thân khỏi kẻ săn mồi đấy!"
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_15_v1",
+        "ja": "かくれんぼ",
+        "romaji": "kakurenbo",
+        "vi": "trò chơi trốn tìm"
+      },
+      {
+        "audioKey": "ja_story_15_v2",
+        "ja": "えび",
+        "romaji": "ebi",
+        "vi": "con tôm"
+      },
+      {
+        "audioKey": "ja_story_15_v3",
+        "ja": "たこ",
+        "romaji": "tako",
+        "vi": "con bạch tuộc"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_15_q1",
+        "question": "Bạch tuộc (たこ) trốn tìm dưới đáy biển bằng cách tài tình nào?",
+        "options": [
+          {
+            "key": "ja_st15_q1_o1",
+            "emoji": "🐙",
+            "text": "Đổi màu cơ thể giống hệt tảng đá và rong biển",
+            "isGood": true
+          },
+          {
+            "key": "ja_st15_q1_o2",
+            "emoji": "🌳",
+            "text": "Trèo lên ngọn cây dừa trên đảo hoang",
+            "isGood": false
+          },
+          {
+            "key": "ja_st15_q1_o3",
+            "emoji": "🛏️",
+            "text": "Chui vào đắp chăn bông ngủ trong nhà",
+            "isGood": false
+          },
+          {
+            "key": "ja_st15_q1_o4",
+            "emoji": "🚁",
+            "text": "Bay vút lên bầu trời cùng trực thăng",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_15_q2",
+        "question": "Vì sao các loài Tôm, Cá bơn và Bạch tuộc đều khéo léo ẩn mình dưới biển?",
+        "options": [
+          {
+            "key": "ja_st15_q2_o1",
+            "emoji": "🛡️",
+            "text": "Để tự bảo vệ mình an toàn trước kẻ thù săn mồi",
+            "isGood": true
+          },
+          {
+            "key": "ja_st15_q2_o2",
+            "emoji": "🎮",
+            "text": "Vì chúng đang thi chạy đua trên cạn",
+            "isGood": false
+          },
+          {
+            "key": "ja_st15_q2_o3",
+            "emoji": "🍿",
+            "text": "Để xếp hàng mua vé xem phim hoạt hình",
+            "isGood": false
+          },
+          {
+            "key": "ja_st15_q2_o4",
+            "emoji": "❄️",
+            "text": "Vì nước biển biến thành băng tuyết",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Dưới biển xanh có những bậc thầy ngụy trang tuyệt vời: Tôm có cơ thể trong suốt như nước, Cá Bơn nằm ép mình phủ cát lên lưng, còn Bạch Tuộc đổi màu da giống hệt tảng đá và rong rêu. Tất cả giúp chúng tự bảo vệ mình an toàn trước kẻ thù."
+  },
+  {
+    "id": "ja_story_16",
+    "image": "images/stories/ja_story_16.svg",
+    "badge": "🦋 Khoa Học Tự Nhiên 小1",
+    "title": "🐛 あおむしと ちょうちょ (Sâu Xanh Và Bướm Xinh)",
+    "audioKey": "ja_story_16",
+    "moral": "Kiên nhẫn học hỏi, chăm chỉ từng ngày giống như chú sâu xanh nhỏ, rồi bạn sẽ tỏa sáng thật rực rỡ!",
+    "jaLines": [
+      {
+        "key": "ja_story_16_l1",
+        "ja": "小さな あおむしが、みどりの はっぱの うえで 生まれました。",
+        "romaji": "Chiisana aomushi ga, midori no happa no ue de umaremashita.",
+        "vi": "Một chú sâu xanh bé xíu chào đời trên chiếc lá xanh non mơn mởn."
+      },
+      {
+        "key": "ja_story_16_l2",
+        "ja": "まいにち おいしい はっぱを モリモリ たべて、おおきく なります。",
+        "romaji": "Mainichi oishii happa o morimori tabete, ookiku narimasu.",
+        "vi": "Ngày nào sâu cũng ăn lá ngon lành rào rạo rồi lớn phổng phao từng chút một."
+      },
+      {
+        "key": "ja_story_16_l3",
+        "ja": "やがて あおむしは、じぶんの いえの 「さなぎ」を つくりました。",
+        "romaji": "Yagate aomushi wa, jibun no ie no \"sanagi\" o tsukurimashita.",
+        "vi": "Rồi một hôm, chú sâu tự dệt chiếc kén xinh xắn như ngôi nhà riêng của mình."
+      },
+      {
+        "key": "ja_story_16_l4",
+        "ja": "さなぎの 中で ゆっくり ねむって、じっと はるを まちました。",
+        "romaji": "Sanagi no naka de yukkuri nemutte, jitto haru o machimashita.",
+        "vi": "Sâu ngủ yên lành bên trong chiếc kén suốt nhiều ngày chờ nắng ấm mùa xuân."
+      },
+      {
+        "key": "ja_story_16_l5",
+        "ja": "ある あたたかい 日、さなぎが われて きれいな ちょうちょが でました！",
+        "romaji": "Aru atatakai hi, sanagi ga warete kirei na chouchou ga demashita!",
+        "vi": "Một ngày nắng đẹp, vỏ kén khẽ tách mở và một nàng Bướm tuyệt đẹp bước ra!"
+      },
+      {
+        "key": "ja_story_16_l6",
+        "ja": "はねを ひろげて、赤や きいろの 花の 上を たのしく とびました。",
+        "romaji": "Hane o hirogete, aka ya kiiro no hana no ue o tanoshiku tobimashita.",
+        "vi": "Bướm xòe đôi cánh rực rỡ, vui vẻ bay lượn trên những bông hoa đỏ vàng khoe sắc."
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_16_v1",
+        "ja": "あおむし",
+        "romaji": "aomushi",
+        "vi": "chú sâu xanh"
+      },
+      {
+        "audioKey": "ja_story_16_v2",
+        "ja": "さなぎ",
+        "romaji": "sanagi",
+        "vi": "cái kén / nhộng"
+      },
+      {
+        "audioKey": "ja_story_16_v3",
+        "ja": "ちょうちょ",
+        "romaji": "chouchou",
+        "vi": "con bướm"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_16_q1",
+        "question": "Trước khi biến thành chú Bướm xinh đẹp, Sâu Xanh đã ngủ yên ở bên trong cái gì?",
+        "options": [
+          {
+            "key": "ja_st16_q1_o1",
+            "emoji": "🫛",
+            "text": "Chiếc kén (さなぎ) do sâu tự tạo",
+            "isGood": true
+          },
+          {
+            "key": "ja_st16_q1_o2",
+            "emoji": "🐚",
+            "text": "Vỏ ốc sên ở ngoài bãi biển",
+            "isGood": false
+          },
+          {
+            "key": "ja_st16_q1_o3",
+            "emoji": "🏠",
+            "text": "Ngôi nhà gạch đỏ hai tầng",
+            "isGood": false
+          },
+          {
+            "key": "ja_st16_q1_o4",
+            "emoji": "📦",
+            "text": "Thùng giấy chở hàng hóa",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_16_q2",
+        "question": "Món ăn yêu thích giúp Sâu Xanh lớn nhanh mỗi ngày là gì?",
+        "options": [
+          {
+            "key": "ja_st16_q2_o1",
+            "emoji": "🌿",
+            "text": "Những chiếc lá xanh non",
+            "isGood": true
+          },
+          {
+            "key": "ja_st16_q2_o2",
+            "emoji": "🍔",
+            "text": "Bánh mì kẹp thịt bò",
+            "isGood": false
+          },
+          {
+            "key": "ja_st16_q2_o3",
+            "emoji": "🍦",
+            "text": "Kem ốc quế vị sô-cô-la",
+            "isGood": false
+          },
+          {
+            "key": "ja_st16_q2_o4",
+            "emoji": "🧀",
+            "text": "Phô mai vàng của đàn chuột",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Chú Sâu Xanh nhỏ sinh ra trên chiếc lá non, ngày ngày chăm chỉ ăn lá xanh lớn lên rồi tự làm chiếc kén ấm ngủ say. Tới ngày nắng đẹp, kén nở ra chú Bướm sặc sỡ tung bay rộn ràng trên vườn hoa mùa xuân."
+  },
+  {
+    "id": "ja_story_17",
+    "image": "images/stories/ja_story_17.svg",
+    "badge": "🍱 Đời Sống Học Đường 小1",
+    "title": "🍙 ぼくの おべんとう (Hộp Cơm Bento Của Tớ)",
+    "audioKey": "ja_story_17",
+    "moral": "Biết ơn công sức cha mẹ chuẩn bị từng bữa ăn đầy đủ dinh dưỡng và không bỏ phí đồ ăn!",
+    "jaLines": [
+      {
+        "key": "ja_story_17_l1",
+        "ja": "きょうは えんそくの 日！ おかあさんが おべんとうを つくって くれました。",
+        "romaji": "Kyou wa ensoku no hi! Okaasan ga obentou o tsukutte kuremashita.",
+        "vi": "Hôm nay là ngày đi dã ngoại cùng lớp! Mẹ đã chuẩn bị cho tớ hộp cơm bento thật đẹp."
+      },
+      {
+        "key": "ja_story_17_l2",
+        "ja": "ふたを あけると、しろい おにぎりが ふたつ ならんで います。",
+        "romaji": "Futa o akeru to, shiroi onigiri ga futatsu narande imasu.",
+        "vi": "Vừa mở nắp hộp ra, hai nắm cơm trắng tam giác xinh xắn nằm ngay ngắn bên nhau."
+      },
+      {
+        "key": "ja_story_17_l3",
+        "ja": "サクサクの エビフライと、まっ赤な ミニトマトも はいって います。",
+        "romaji": "Sakusaku no ebifurai to, makka na minitomato mo haitte imasu.",
+        "vi": "Cạnh đó còn có tôm chiên giòn rụm và những quả cà chua bi đỏ mọng nữa chứ!"
+      },
+      {
+        "key": "ja_story_17_l4",
+        "ja": "みどりの ブロッコリーは、ちいさな 森の 木の ように みえます。",
+        "romaji": "Midori no burokkorii wa, chiisana mori no ki no you ni miemasu.",
+        "vi": "Những bông súp lơ xanh non trông giống hệt hàng cây nhỏ xinh trong khu rừng."
+      },
+      {
+        "key": "ja_story_17_l5",
+        "ja": "ともだちと いっしょに、手を あわせて 「いただきます！」と いいました。",
+        "romaji": "Tomodachi to issho ni, te o awasete \"itadakimasu!\" to iimashita.",
+        "vi": "Cùng các bạn, tớ chắp tay lễ phép thưa: \"Con xin phép ăn cơm ạ!\" rồi thưởng thức ngon lành."
+      },
+      {
+        "key": "ja_story_17_l6",
+        "ja": "のこさず ピカピカに たべて、「ごちそうさまでした」と おれいを いいました。",
+        "romaji": "Nokosazu pikapika ni tabete, \"gochisousama deshita\" to orei o iimashita.",
+        "vi": "Tớ ăn sạch sẽ không chừa hạt cơm nào rồi cảm ơn: \"Cảm ơn mẹ vì bữa ăn ngon ạ!\""
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_17_v1",
+        "ja": "おべんとう",
+        "romaji": "obentou",
+        "vi": "hộp cơm trưa"
+      },
+      {
+        "audioKey": "ja_story_17_v2",
+        "ja": "いただきます",
+        "romaji": "itadakimasu",
+        "vi": "xin phép dùng bữa"
+      },
+      {
+        "audioKey": "ja_story_17_v3",
+        "ja": "えんそく",
+        "romaji": "ensoku",
+        "vi": "chuyến dã ngoại"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_17_q1",
+        "question": "Món rau xanh nào trong hộp bento trông giống những cái cây nhỏ trong khu rừng?",
+        "options": [
+          {
+            "key": "ja_st17_q1_o1",
+            "emoji": "🥦",
+            "text": "Bông súp lơ xanh (ブロッコリー)",
+            "isGood": true
+          },
+          {
+            "key": "ja_st17_q1_o2",
+            "emoji": "🍕",
+            "text": "Miếng bánh pizza hải sản",
+            "isGood": false
+          },
+          {
+            "key": "ja_st17_q1_o3",
+            "emoji": "🍩",
+            "text": "Chiếc bánh vòng phủ đường",
+            "isGood": false
+          },
+          {
+            "key": "ja_st17_q1_o4",
+            "emoji": "🍦",
+            "text": "Cây kem tươi vị dâu tây",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_17_q2",
+        "question": "Trước khi mở đũa ăn hộp cơm bento, cậu bé và bạn bè cùng nói câu gì?",
+        "options": [
+          {
+            "key": "ja_st17_q2_o1",
+            "emoji": "🥢",
+            "text": "Itadakimasu! (Xin phép được dùng bữa!)",
+            "isGood": true
+          },
+          {
+            "key": "ja_st17_q2_o2",
+            "emoji": "🌙",
+            "text": "Oyasuminasai! (Chúc ngủ ngon!)",
+            "isGood": false
+          },
+          {
+            "key": "ja_st17_q2_o3",
+            "emoji": "👋",
+            "text": "Sayounara! (Tạm biệt nhé!)",
+            "isGood": false
+          },
+          {
+            "key": "ja_st17_q2_o4",
+            "emoji": "🎒",
+            "text": "Ohayou! (Chào buổi sáng!)",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Ngày đi dã ngoại, cậu bé mở hộp cơm bento mẹ làm gồm cơm nắm trắng, tôm chiên giòn, cà chua bi đỏ mọng và súp lơ xanh xinh như hàng cây nhỏ. Cậu bé và các bạn lễ phép nói \"Itadakimasu!\", ăn sạch sẽ không bỏ thừa rồi nói lời cảm ơn \"Gochisousama deshita!\"."
+  },
+  {
+    "id": "ja_story_18",
+    "image": "images/stories/ja_story_18.svg",
+    "badge": "🏯 Cổ Tích Nhật Bản",
+    "title": "🐭 ねずみの すもう (Chuột Đấu Sumo)",
+    "audioKey": "ja_story_18",
+    "moral": "Sẻ chia yêu thương với người xung quanh, dù nhỏ bé ta vẫn có thể tạo nên sức mạnh kỳ diệu và tình bạn đẹp!",
+    "jaLines": [
+      {
+        "key": "ja_story_18_l1",
+        "ja": "おじいさんの いえの やせた ねずみと、やまの ふとった ねずみが すもうを とりました。",
+        "romaji": "Ojiisan no ie no yaseta nezumi to, yama no futotta nezumi ga sumou o torimashita.",
+        "vi": "Chú chuột gầy sống trong nhà ông lão đấu vật sumo cùng chú chuột béo nhà giàu trên núi."
+      },
+      {
+        "key": "ja_story_18_l2",
+        "ja": "「はっけよい、のこった！」いつも やせた ねずみが まけて しまいます。",
+        "romaji": "\"Hakkeyoi, nokotta!\" Itsumo yaseta nezumi ga makete shimaimasu.",
+        "vi": "\"Bắt đầu, cố lên nào!\" Nhưng lần nào chú chuột gầy yếu hơn cũng bị đẩy thua mất."
+      },
+      {
+        "key": "ja_story_18_l3",
+        "ja": "かわいそうに おもった おじいさんと おばあさんは、おもちを やいて あげました。",
+        "romaji": "Kawaisou ni omotta ojiisan to obaasan wa, omochi o yaite agemashita.",
+        "vi": "Thương chú chuột nhỏ bụng đói, hai ông bà nghèo liền nướng bánh giầy mochi thơm lừng tặng chú."
+      },
+      {
+        "key": "ja_story_18_l4",
+        "ja": "おもちを たべた ねずみは、ちからが モリモリ わいて きました！",
+        "romaji": "Omochi o tabeta nezumi wa, chikara ga morimori waite kimashita!",
+        "vi": "Được ăn bánh mochi nóng dẻo, chú chuột nhà bỗng thấy sức mạnh tràn trề khắp người!"
+      },
+      {
+        "key": "ja_story_18_l5",
+        "ja": "「のこった、のこった！」つぎの 日は なんと いえの ねずみが かちました！",
+        "romaji": "\"Nokotta, nokotta!\" Tsugi no hi wa nanto ie no nezumi ga kachimashita!",
+        "vi": "\"Cố lên, trụ vững nào!\" Ngày hôm sau, chú chuột nhà đã thi thắng vang dội thật bất ngờ!"
+      },
+      {
+        "key": "ja_story_18_l6",
+        "ja": "ふたりは おもちを なかよく たべて、こばんを おじいさんに おれいに わたしました。",
+        "romaji": "Futari wa omochi o nakayoku tabete, koban o ojiisan ni orei ni watashimashita.",
+        "vi": "Hai chú chuột hòa thuận chia nhau ăn bánh mochi rồi mang tiền vàng koban biếu ông bà để cảm ơn."
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_18_v1",
+        "ja": "すもう",
+        "romaji": "sumou",
+        "vi": "môn đấu vật sumo"
+      },
+      {
+        "audioKey": "ja_story_18_v2",
+        "ja": "ちから",
+        "romaji": "chikara",
+        "vi": "sức mạnh"
+      },
+      {
+        "audioKey": "ja_story_18_v3",
+        "ja": "はっけよい",
+        "romaji": "hakkeyoi",
+        "vi": "tiếng hô vào trận sumo"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_18_q1",
+        "question": "Hai ông bà nghèo đã cho chú chuột nhà ăn món gì giúp chú khỏe mạnh lên?",
+        "options": [
+          {
+            "key": "ja_st18_q1_o1",
+            "emoji": "🍡",
+            "text": "Bánh giầy mochi nướng thơm ngon",
+            "isGood": true
+          },
+          {
+            "key": "ja_st18_q1_o2",
+            "emoji": "🍦",
+            "text": "Ly kem đá bào si-rô dâu",
+            "isGood": false
+          },
+          {
+            "key": "ja_st18_q1_o3",
+            "emoji": "🥤",
+            "text": "Nước ngọt có ga nhiều đá",
+            "isGood": false
+          },
+          {
+            "key": "ja_st18_q1_o4",
+            "emoji": "🍟",
+            "text": "Khoai tây chiên đóng gói",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_18_q2",
+        "question": "Sau trận đấu sumo, hai chú chuột đã làm gì cùng nhau?",
+        "options": [
+          {
+            "key": "ja_st18_q2_o1",
+            "emoji": "🤝",
+            "text": "Chia nhau ăn mochi hòa thuận và biếu ông bà tiền vàng",
+            "isGood": true
+          },
+          {
+            "key": "ja_st18_q2_o2",
+            "emoji": "😾",
+            "text": "Giận dỗi không nhìn mặt nhau nữa",
+            "isGood": false
+          },
+          {
+            "key": "ja_st18_q2_o3",
+            "emoji": "🚂",
+            "text": "Lên tàu hỏa bỏ nhà đi thật xa",
+            "isGood": false
+          },
+          {
+            "key": "ja_st18_q2_o4",
+            "emoji": "📺",
+            "text": "Ngồi xem tivi suốt cả ngày",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Chú chuột gầy nhà ông lão thường thua chuột béo nhà giàu khi đấu vật sumo. Thương chú chuột gầy, hai ông bà nghèo nhường phần bánh mochi thơm ngon cho chú ăn lấy sức. Nhờ vậy chuột nhà thắng trận và cùng chuột bạn trở nên thân thiết, mang tiền vàng koban cảm ơn ông bà."
+  },
+  {
+    "id": "ja_story_19",
+    "image": "images/stories/ja_story_19.svg",
+    "badge": "🚄 Khám Phá Nhật Bản 小1",
+    "title": "🚄 はやぶさ しんかんせん (Tàu Siêu Tốc Hayabusa)",
+    "audioKey": "ja_story_19",
+    "moral": "Công nghệ thông minh học theo thiên nhiên giúp con người đi xa nhanh chóng, êm ái và an toàn!",
+    "jaLines": [
+      {
+        "key": "ja_story_19_l1",
+        "ja": "きれいな みどりいろの しんかんせん、「はやぶさ」が えきに きました。",
+        "romaji": "Kirei na midoriiro no shinkansen, \"Hayabusa\" ga eki ni kimashita.",
+        "vi": "Đoàn tàu siêu tốc Shinkansen màu xanh ngọc tuyệt đẹp mang tên Hayabusa vừa vào sân ga!"
+      },
+      {
+        "key": "ja_story_19_l2",
+        "ja": "先とうの かたちが とりのように ながくて、とても かっこいいです。",
+        "romaji": "Sentou no katachi ga tori no you ni nagakute, totemo kakkoii desu.",
+        "vi": "Phần đầu tàu thuôn dài hệt như mỏ chim, trông thật ngầu và khí động học."
+      },
+      {
+        "key": "ja_story_19_l3",
+        "ja": "ながい はなが あるから、トンネルに はいっても おとが しずかです。",
+        "romaji": "Nagai hana ga aru kara, tonneru ni haitte mo oto ga shizuka desu.",
+        "vi": "Chính nhờ chiếc mũi dài này mà khi tàu lao vào đường hầm tiếng ồn vẫn rất êm dịu."
+      },
+      {
+        "key": "ja_story_19_l4",
+        "ja": "大きな 山や 青い 川を みながら、かぜのように はやく はしります。",
+        "romaji": "Ookina yama ya aoi kawa o minagara, kaze no you ni hayaku hashirimasu.",
+        "vi": "Ngắm những ngọn núi hùng vĩ và dòng sông xanh biếc, đoàn tàu lướt đi nhanh như gió."
+      },
+      {
+        "key": "ja_story_19_l5",
+        "ja": "はやぶさは たくさんの 人を のせて、きまった じかんに 正しく つきます。",
+        "romaji": "Hayabusa wa takusan no hito o nosete, kimatta jikan ni tadashiku tsukimasu.",
+        "vi": "Tàu Hayabusa chở biết bao hành khách tới nơi vô cùng đúng giờ từng phút từng giây."
+      },
+      {
+        "key": "ja_story_19_l6",
+        "ja": "ぼくも いつか はやぶさに のって、とおい まちへ いって みたいです。",
+        "romaji": "Boku mo itsuka Hayabusa ni notte, tooi machi e itte mitai desu.",
+        "vi": "Một ngày nào đó tớ cũng muốn ngồi trên tàu Hayabusa đi du lịch tới những thành phố xa!"
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_19_v1",
+        "ja": "しんかんせん",
+        "romaji": "shinkansen",
+        "vi": "tàu cao tốc Shinkansen"
+      },
+      {
+        "audioKey": "ja_story_19_v2",
+        "ja": "みどりいろ",
+        "romaji": "midoriiro",
+        "vi": "màu xanh lá"
+      },
+      {
+        "audioKey": "ja_story_19_v3",
+        "ja": "えき",
+        "romaji": "eki",
+        "vi": "nhà ga tàu hỏa"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_19_q1",
+        "question": "Chiếc mũi thuôn dài của tàu siêu tốc Hayabusa có tác dụng thông minh gì?",
+        "options": [
+          {
+            "key": "ja_st19_q1_o1",
+            "emoji": "🤫",
+            "text": "Giúp tàu lao vào đường hầm êm ái, ít tiếng ồn",
+            "isGood": true
+          },
+          {
+            "key": "ja_st19_q1_o2",
+            "emoji": "⛵",
+            "text": "Giúp tàu biến thành tàu ngầm lặn dưới biển",
+            "isGood": false
+          },
+          {
+            "key": "ja_st19_q1_o3",
+            "emoji": "🎈",
+            "text": "Dùng để treo bóng bay nhiều màu sắc",
+            "isGood": false
+          },
+          {
+            "key": "ja_st19_q1_o4",
+            "emoji": "🍿",
+            "text": "Dùng để đựng bỏng ngô cho hành khách",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_19_q2",
+        "question": "Tàu siêu tốc Hayabusa nổi bật với màu sắc chủ đạo nào?",
+        "options": [
+          {
+            "key": "ja_st19_q2_o1",
+            "emoji": "🚄",
+            "text": "Màu xanh ngọc (みどりいろ) kết hợp thân trắng",
+            "isGood": true
+          },
+          {
+            "key": "ja_st19_q2_o2",
+            "emoji": "🟣",
+            "text": "Toàn bộ thân tàu sơn màu tím đậm",
+            "isGood": false
+          },
+          {
+            "key": "ja_st19_q2_o3",
+            "emoji": "🟤",
+            "text": "Màu nâu gỗ giống cổ tích ngày xưa",
+            "isGood": false
+          },
+          {
+            "key": "ja_st19_q2_o4",
+            "emoji": "⬛",
+            "text": "Màu đen tuyền từ đầu đến đuôi",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Đoàn tàu Shinkansen Hayabusa màu xanh ngọc nổi bật với phần mũi dài giống mỏ chim, giúp giảm tiếng ồn khi vào đường hầm. Tàu lướt đi nhanh như gió qua núi sông và luôn đưa hành khách đến ga đúng giờ an toàn."
+  },
+  {
+    "id": "ja_story_20",
+    "image": "images/stories/ja_story_20.svg",
+    "badge": "📘 Khoa Học Quốc Ngữ 小1–小2",
+    "title": "🌼 たんぽぽの ちえ (Trí Khôn Hoa Bồ Công Anh)",
+    "audioKey": "ja_story_20",
+    "moral": "Thiên nhiên thật kỳ diệu: biết chuẩn bị vững vàng rồi dũng cảm bay ra thế giới rộng lớn để nảy mầm sự sống mới!",
+    "jaLines": [
+      {
+        "key": "ja_story_20_l1",
+        "ja": "はるになると、くさの 中に きいろい たんぽぽの 花が さきます。",
+        "romaji": "Haru ni naru to, kusa no naka ni kiiroi tanpopo no hana ga sakimasu.",
+        "vi": "Mùa xuân đến, giữa thảm cỏ xanh mọc lên những bông hoa bồ công anh vàng rực."
+      },
+      {
+        "key": "ja_story_20_l2",
+        "ja": "二日 三日 たつと、その 花は しぼんで くろっぽく なります。",
+        "romaji": "Futsuka mikka tatsu to, sono hana wa shibonde kuroppoku narimasu.",
+        "vi": "Sau hai ba ngày, bông hoa khép lại rồi ngả sẫm màu hơn."
+      },
+      {
+        "key": "ja_story_20_l3",
+        "ja": "すると くきが じめんに ぐったり たおれて、たねに えいようを おくります。",
+        "romaji": "Suru to kuki ga jimen ni guttari taorete, tane ni eiyou o okurimasu.",
+        "vi": "Thân cây bèn nằm rạp sát mặt đất để dồn chất dinh dưỡng nuôi hạt lớn khỏe!"
+      },
+      {
+        "key": "ja_story_20_l4",
+        "ja": "やがて しろい わたげが できると、くきは ぐんぐん 上へ 立ちあがります。",
+        "romaji": "Yagate shiroi watage ga dekiru to, kuki wa gungun ue e tachiagarimasu.",
+        "vi": "Đến khi dù lông trắng muốt hình thành, thân cây lại vươn thẳng đứng thật cao!"
+      },
+      {
+        "key": "ja_story_20_l5",
+        "ja": "そして、はるの かぜが ふくと、わたげの たねは とおくへ とんで いきます。",
+        "romaji": "Soshite, haru no kaze ga fuku to, watage no tane wa tooku e tonde ikimasu.",
+        "vi": "Rồi khi làn gió xuân thổi tới, những hạt giống mang dù trắng bay vút đi thật xa."
+      },
+      {
+        "key": "ja_story_20_l6",
+        "ja": "おちた ばしょで ねを だして、つぎの はるに また きれいな 花を さかせます。",
+        "romaji": "Ochita basho de ne o dashite, tsugi no haru ni mata kirei na hana o sakasemasu.",
+        "vi": "Đáp xuống vùng đất mới, hạt đâm rễ nảy mầm để mùa xuân sau lại nở hoa vàng rực rỡ!"
+      }
+    ],
+    "vocab": [
+      {
+        "audioKey": "ja_story_20_v1",
+        "ja": "たんぽぽ",
+        "romaji": "tanpopo",
+        "vi": "hoa bồ công anh"
+      },
+      {
+        "audioKey": "ja_story_20_v2",
+        "ja": "わたげ",
+        "romaji": "watage",
+        "vi": "dù lông trắng"
+      },
+      {
+        "audioKey": "ja_story_20_v3",
+        "ja": "かぜ",
+        "romaji": "kaze",
+        "vi": "làn gió"
+      }
+    ],
+    "questions": [
+      {
+        "qKey": "ja_story_20_q1",
+        "question": "Sau khi hoa bồ công anh khép lại, vì sao thân cây lại nằm rạp sát xuống mặt đất?",
+        "options": [
+          {
+            "key": "ja_st20_q1_o1",
+            "emoji": "🌱",
+            "text": "Để nghỉ ngơi và dồn chất dinh dưỡng nuôi hạt lớn khỏe",
+            "isGood": true
+          },
+          {
+            "key": "ja_st20_q1_o2",
+            "emoji": "😴",
+            "text": "Vì hoa bị ốm không còn lớn lên được nữa",
+            "isGood": false
+          },
+          {
+            "key": "ja_st20_q1_o3",
+            "emoji": "🐜",
+            "text": "Để trốn không cho đàn kiến nhìn thấy",
+            "isGood": false
+          },
+          {
+            "key": "ja_st20_q1_o4",
+            "emoji": "🌧️",
+            "text": "Vì trời mưa làm gãy mất thân cây",
+            "isGood": false
+          }
+        ]
+      },
+      {
+        "qKey": "ja_story_20_q2",
+        "question": "Khi dù lông trắng đã sẵn sàng, nhờ đâu hạt bồ công anh bay đến những vùng đất mới?",
+        "options": [
+          {
+            "key": "ja_st20_q2_o1",
+            "emoji": "🌬️",
+            "text": "Nhờ làn gió xuân thổi mang dù lông bay đi xa",
+            "isGood": true
+          },
+          {
+            "key": "ja_st20_q2_o2",
+            "emoji": "🚒",
+            "text": "Nhờ xe cứu hỏa chở đi gieo trồng",
+            "isGood": false
+          },
+          {
+            "key": "ja_st20_q2_o3",
+            "emoji": "🐸",
+            "text": "Nhờ bạn ếch xanh cõng trên lưng",
+            "isGood": false
+          },
+          {
+            "key": "ja_st20_q2_o4",
+            "emoji": "🚀",
+            "text": "Nhờ tên lửa phóng vào vũ trụ",
+            "isGood": false
+          }
+        ]
+      }
+    ],
+    "viMeaning": "Mùa xuân hoa bồ công anh nở vàng rực rỡ. Khi hoa tàn, thân cây nằm rạp xuống đất dồn dinh dưỡng nuôi hạt khỏe mạnh. Tới lúc mọc ra quả cầu lông trắng, thân cây lại vươn cao lên đón gió thổi hạt bay xa, gieo mầm cho mùa hoa mới."
   }
 ];
 
@@ -2067,6 +3442,64 @@ function renderJaKatakanaTab() {
       nextKata();
     };
   }
+
+  let kataExtra = document.getElementById('jaKataExtraSection');
+  if (!kataExtra) {
+    kataExtra = document.createElement('div');
+    kataExtra.id = 'jaKataExtraSection';
+    kataExtra.innerHTML = `
+      <h3 class="section-blue-title" style="color: #0369a1; margin: 22px 0 8px 0;">
+        <span>🔔</span> Katakana Âm Đục &amp; Âm Tròn (濁音: ガ〜ポ • 25 chữ)
+      </h3>
+      <p class="section-sub-desc">Thêm 2 dấu nháy <strong>゛</strong> hoặc vòng tròn <strong>゜</strong> vào góc trên bên phải chữ Katakana:</p>
+      <div class="ja-hira-grid kata-extra-grid" id="jaKataDakuonGrid"></div>
+      <h3 class="section-blue-title" style="color: #6d28d9; margin: 22px 0 8px 0;">
+        <span>✨</span> Katakana Âm Ghép &amp; Âm Ngắt (拗音: キャ・シャ・チョ &amp; ッ)
+      </h3>
+      <div class="ja-hira-grid kata-extra-grid" id="jaKataYoonGrid"></div>
+    `;
+    grid.parentElement.appendChild(kataExtra);
+  }
+  const dkGrid = document.getElementById('jaKataDakuonGrid');
+  if (dkGrid) {
+    dkGrid.innerHTML = '';
+    JA_KATA_DAKUON_DATA.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'alpha-card ja-hira-card';
+      card.innerHTML = `
+        <div class="alpha-letter" style="color: #0369a1; font-size: 32px;">${item.label}</div>
+        <div class="alpha-phonetic-pill" style="background:#e0f2fe; color:#0369a1;">${item.romaji}</div>
+        <div class="alpha-ja" style="font-weight:700; color:#475569; margin-top:4px;">${item.ex}</div>
+      `;
+      card.addEventListener('click', () => {
+        stopJaAutoPlay();
+        window.soundMgr.playClick();
+        window.soundMgr.playAudioFile(item.hiraKey, null, item.label);
+        if (typeof showToast === 'function') showToast(`🔔 Katakana "${item.label}" (${item.romaji}) — ${item.ex}`);
+      });
+      dkGrid.appendChild(card);
+    });
+  }
+  const ykGrid = document.getElementById('jaKataYoonGrid');
+  if (ykGrid) {
+    ykGrid.innerHTML = '';
+    JA_KATA_YOON_DATA.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'alpha-card ja-hira-card';
+      card.innerHTML = `
+        <div class="alpha-letter" style="color: #6d28d9; font-size: ${item.label.length > 3 ? '20px' : '28px'};">${item.label}</div>
+        <div class="alpha-phonetic-pill" style="background:#ede9fe; color:#5b21b6;">${item.romaji}</div>
+        <div class="alpha-ja" style="font-weight:700; color:#475569; margin-top:4px;">${item.ex}</div>
+      `;
+      card.addEventListener('click', () => {
+        stopJaAutoPlay();
+        window.soundMgr.playClick();
+        window.soundMgr.playAudioFile(item.key, null, item.label);
+        if (typeof showToast === 'function') showToast(`✨ ${item.label} (${item.romaji}) — ${item.ex}`);
+      });
+      ykGrid.appendChild(card);
+    });
+  }
 }
 
 // ========================================================
@@ -2220,7 +3653,7 @@ function renderJaStoriesTab() {
   if (!jaStoryQState[st.id]) {
     jaStoryQState[st.id] = {
       solved: new Set(),
-      shuffledOptions: st.questions.map(q => [...q.options].sort(() => Math.random() - 0.5)),
+      shuffledOptions: st.questions.map(q => shuffleArray(q.options)),
     };
   }
   const stState = jaStoryQState[st.id];
@@ -2676,6 +4109,122 @@ function renderJaWritingTab() {
 
 let jaHasInkDrawn = false;
 const jaAwardedWriteChars = new Set();
+const jaUndoStack = [];
+let jaStrokeRafId = null;
+
+function stopJaStrokeDemo() {
+  if (jaStrokeRafId) {
+    cancelAnimationFrame(jaStrokeRafId);
+    jaStrokeRafId = null;
+  }
+}
+
+function playJaStrokeDemo(ch) {
+  if (!jaCtx || !jaCanvas) return;
+  stopJaStrokeDemo();
+  drawJaMasumeGuide();
+  const strokes = JA_STROKE_PATHS[ch];
+  const cssSize = 260;
+  const scale = cssSize / 100;
+
+  if (!strokes || strokes.length === 0) {
+    const startTs = performance.now();
+    const totalMs = 1100;
+    const step = (now) => {
+      const p = Math.min(1, (now - startTs) / totalMs);
+      drawJaMasumeGuide();
+      jaCtx.save();
+      jaCtx.beginPath();
+      jaCtx.rect(0, 0, cssSize, cssSize * p);
+      jaCtx.clip();
+      jaCtx.font = 'bold 170px "Hiragino Kaku Gothic Pro", "Yu Gothic", "Meiryo", sans-serif';
+      jaCtx.fillStyle = 'rgba(234, 88, 12, 0.72)';
+      jaCtx.textAlign = 'center';
+      jaCtx.textBaseline = 'middle';
+      jaCtx.fillText(ch, cssSize / 2, cssSize / 2 + 8);
+      jaCtx.restore();
+      if (p < 1) jaStrokeRafId = requestAnimationFrame(step);
+      else jaStrokeRafId = null;
+    };
+    jaStrokeRafId = requestAnimationFrame(step);
+    if (typeof showToast === 'function') showToast(`▶️ Tô mẫu chữ "${ch}" (${JA_KANJI_STROKES[ch] || 'theo'} nét) từ trên xuống, từ trái sang phải!`);
+    return;
+  }
+
+  if (typeof showToast === 'function') showToast(`▶️ Đang viết mẫu chữ "${ch}" (${strokes.length} nét chuẩn MEXT)!`);
+  const msPerStroke = 650;
+  const totalMs = strokes.length * msPerStroke;
+  const startTs = performance.now();
+
+  const drawStrokePartial = (pts, frac, idx) => {
+    const segs = pts.length - 1;
+    const totalLen = pts.reduce((acc, pt, i) => i === 0 ? 0 : acc + Math.hypot(pt[0] - pts[i - 1][0], pt[1] - pts[i - 1][1]), 0);
+    let targetLen = totalLen * frac;
+    jaCtx.save();
+    jaCtx.strokeStyle = '#ea580c';
+    jaCtx.lineWidth = 11;
+    jaCtx.lineCap = 'round';
+    jaCtx.lineJoin = 'round';
+    jaCtx.beginPath();
+    jaCtx.moveTo(pts[0][0] * scale, pts[0][1] * scale);
+    let penX = pts[0][0] * scale, penY = pts[0][1] * scale;
+    for (let i = 1; i <= segs; i++) {
+      const dx = pts[i][0] - pts[i - 1][0];
+      const dy = pts[i][1] - pts[i - 1][1];
+      const slen = Math.hypot(dx, dy);
+      if (targetLen >= slen) {
+        penX = pts[i][0] * scale;
+        penY = pts[i][1] * scale;
+        jaCtx.lineTo(penX, penY);
+        targetLen -= slen;
+      } else {
+        const ratio = slen > 0 ? targetLen / slen : 0;
+        penX = (pts[i - 1][0] + dx * ratio) * scale;
+        penY = (pts[i - 1][1] + dy * ratio) * scale;
+        jaCtx.lineTo(penX, penY);
+        break;
+      }
+    }
+    jaCtx.stroke();
+    // Start number badge
+    const bx = pts[0][0] * scale, by = pts[0][1] * scale;
+    jaCtx.fillStyle = '#be123c';
+    jaCtx.beginPath();
+    jaCtx.arc(bx, by, 10, 0, Math.PI * 2);
+    jaCtx.fill();
+    jaCtx.fillStyle = '#ffffff';
+    jaCtx.font = '900 11px Nunito, sans-serif';
+    jaCtx.textAlign = 'center';
+    jaCtx.textBaseline = 'middle';
+    jaCtx.fillText(String(idx + 1), bx, by + 0.5);
+    if (frac < 1) {
+      jaCtx.fillStyle = '#facc15';
+      jaCtx.strokeStyle = '#be123c';
+      jaCtx.lineWidth = 2;
+      jaCtx.beginPath();
+      jaCtx.arc(penX, penY, 7, 0, Math.PI * 2);
+      jaCtx.fill();
+      jaCtx.stroke();
+    }
+    jaCtx.restore();
+  };
+
+  const frame = (now) => {
+    const elapsed = now - startTs;
+    drawJaMasumeGuide();
+    const activeIdx = Math.min(strokes.length - 1, Math.floor(elapsed / msPerStroke));
+    for (let si = 0; si <= activeIdx; si++) {
+      const localFrac = si < activeIdx ? 1 : Math.min(1, (elapsed - si * msPerStroke) / msPerStroke);
+      drawStrokePartial(strokes[si], localFrac, si);
+    }
+    if (elapsed < totalMs) {
+      jaStrokeRafId = requestAnimationFrame(frame);
+    } else {
+      jaStrokeRafId = null;
+    }
+  };
+  jaStrokeRafId = requestAnimationFrame(frame);
+}
 
 function initJaCanvasEvents() {
   jaCanvas = document.getElementById('jaWritingCanvas');
@@ -2698,6 +4247,11 @@ function initJaCanvasEvents() {
   }
 
   jaCanvas.addEventListener('mousedown', (e) => {
+    stopJaStrokeDemo();
+    try {
+      jaUndoStack.push(jaCtx.getImageData(0, 0, jaCanvas.width, jaCanvas.height));
+      if (jaUndoStack.length > 12) jaUndoStack.shift();
+    } catch (err) {}
     jaDrawing = true;
     jaHasInkDrawn = true;
     const c = coords(e);
@@ -2741,7 +4295,28 @@ function initJaCanvasEvents() {
   });
   jaCanvas.addEventListener('touchcancel', stopJaDraw);
 
+  document.getElementById('btnJaStrokeDemo')?.addEventListener('click', () => {
+    window.soundMgr.playClick();
+    playJaStrokeDemo(jaWriteChar);
+  });
+
+  document.getElementById('btnJaUndo')?.addEventListener('click', () => {
+    stopJaStrokeDemo();
+    const prev = jaUndoStack.pop();
+    if (prev && jaCtx) {
+      jaCtx.putImageData(prev, 0, 0);
+      window.soundMgr.playPop();
+    } else if (typeof showToast === 'function') {
+      showToast('✍️ Chưa có nét nào để quay lại!');
+    }
+  });
+
   document.getElementById('btnJaClear')?.addEventListener('click', () => {
+    stopJaStrokeDemo();
+    try {
+      jaUndoStack.push(jaCtx.getImageData(0, 0, jaCanvas.width, jaCanvas.height));
+      if (jaUndoStack.length > 12) jaUndoStack.shift();
+    } catch (err) {}
     window.soundMgr.playClick();
     drawJaMasumeGuide();
   });
@@ -2887,13 +4462,13 @@ function initJaQuizGame(mode = jaQuizFilterMode) {
   });
 
   const pool = buildJaQuizPool(mode);
-  const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+  const picked = shuffleArray(pool).slice(0, 10);
 
   jaQuizQuestions = picked.map(target => {
-    const others = pool.filter(w => w.id !== target.id && w.vi !== target.vi).sort(() => Math.random() - 0.5).slice(0, 3);
+    const others = shuffleArray(pool.filter(w => w.id !== target.id && w.vi !== target.vi)).slice(0, 3);
     return {
       target,
-      choices: [target, ...others].sort(() => Math.random() - 0.5)
+      choices: shuffleArray([target, ...others])
     };
   });
 

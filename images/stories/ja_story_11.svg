@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="g11" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="65%" stop-color="#e0f2fe"/><stop offset="65%" stop-color="#86efac"/><stop offset="100%" stop-color="#4ade80"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g11)"/>
+  <path d="M230 360 Q285 270 320 234 Q360 270 430 360 Z" fill="#fde68a" stroke="#d97706" stroke-width="4"/>
+  <circle cx="95" cy="70" r="34" fill="#fde047"/>
+  <!-- Cute bear walking happily along blooming flower path -->
+  <g transform="translate(215,215)">
+    <circle cx="-18" cy="-26" r="10" fill="#92400e"/><circle cx="18" cy="-26" r="10" fill="#92400e"/>
+    <circle cx="0" cy="0" r="32" fill="#b45309"/>
+    <ellipse cx="0" cy="7" rx="14" ry="11" fill="#fde68a"/>
+    <circle cx="0" cy="3" r="4" fill="#0f172a"/><circle cx="-11" cy="-7" r="4" fill="#0f172a"/><circle cx="11" cy="-7" r="4" fill="#0f172a"/>
+    <ellipse cx="0" cy="54" rx="28" ry="26" fill="#92400e"/>
+  </g>
+  <g font-size="36" text-anchor="middle">
+    <text x="140" y="330">🌷</text><text x="200" y="305">🌸</text><text x="270" y="335">🌼</text>
+    <text x="350" y="305">🌺</text><text x="415" y="332">🌸</text><text x="475" y="310">🌻</text><text x="535" y="335">🌷</text>
+  </g>
+</svg>

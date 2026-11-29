@@ -440,13 +440,13 @@ function renderEnVocabTab() {
 // ========================================================
 function initEnQuizGame() {
   const pool = EN_VOCAB_TOPICS.flatMap(t => t.words);
-  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+  const shuffled = shuffleArray(pool).slice(0, 10);
 
   enQuizQuestions = shuffled.map(target => {
-    const others = pool.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    const others = shuffleArray(pool.filter(w => w.id !== target.id)).slice(0, 3);
     return {
       target,
-      choices: [target, ...others].sort(() => Math.random() - 0.5)
+      choices: shuffleArray([target, ...others])
     };
   });
 
@@ -560,7 +560,7 @@ function loadEnQuizQuestion() {
 // TAB 4: GHÉP CHỮ TIẾNG ANH VUI (10 TỪ)
 // ========================================================
 function initEnSpellingGame() {
-  enSpellQuestions = [...EN_SPELLING_DATA].sort(() => Math.random() - 0.5).slice(0, 10);
+  enSpellQuestions = shuffleArray(EN_SPELLING_DATA).slice(0, 10);
   enSpellIndex = 0;
   enSpellScore = 0;
   document.getElementById('enSpellPlayStage').style.display = 'block';
@@ -632,7 +632,7 @@ function loadEnSpellRound() {
     slotsBox.appendChild(slot);
   });
 
-  const bank = [...letters, ...q.distractors].sort(() => Math.random() - 0.5);
+  const bank = shuffleArray([...letters, ...q.distractors]);
   const bankBox = document.getElementById('enSpellLettersRow');
   bankBox.innerHTML = '';
   bank.forEach((ch, idx) => {

@@ -344,6 +344,16 @@ function renderScienceTopicsTab() {
   }
 }
 
+const SCIENCE_FLOAT_OBJECTS = [
+  { id: 'apple', icon: '🍎', name: 'Quả táo', floats: true, ja: 'うく (Nổi)', reason: 'Trong quả táo có nhiều khoang khí li ti nên nhẹ hơn nước và nổi được!' },
+  { id: 'wood', icon: '🪵', name: 'Khúc gỗ', floats: true, ja: 'うく (Nổi)', reason: 'Gỗ xốp nhẹ hơn nước nên nổi lềnh bềnh — từ xưa người ta dùng gỗ đóng thuyền!' },
+  { id: 'duck', icon: '🦆', name: 'Vịt nhựa', floats: true, ja: 'うく (Nổi)', reason: 'Bên trong vịt nhựa rỗng chứa đầy không khí giúp vịt nổi vui trên mặt nước!' },
+  { id: 'stone', icon: '🪨', name: 'Hòn đá', floats: false, ja: 'しずむ (Chìm)', reason: 'Đá đặc và nặng hơn nước nên rơi tõm chìm xuống tận đáy bể!' },
+  { id: 'key', icon: '🔑', name: 'Chìa khóa sắt', floats: false, ja: 'しずむ (Chìm)', reason: 'Kim loại đặc chắc và nặng hơn nước nên sẽ chìm xuống đáy!' },
+  { id: 'coin', icon: '🪙', name: 'Đồng xu', floats: false, ja: 'しずむ (Chìm)', reason: 'Đồng xu kim loại nặng hơn nước cùng thể tích nên chìm xuống đáy bể!' }
+];
+let scienceFloatActiveObj = null;
+
 const SENSE_MATCH_ITEMS = [
   { organId: 'sight', prompt: '🌈 Ngắm cầu vồng bảy sắc và đọc sách tranh', label: 'Đôi Mắt' },
   { organId: 'hear', prompt: '🚅 Nghe tiếng tàu Shinkansen & giọng ba mẹ', label: 'Đôi Tai' },
@@ -493,11 +503,55 @@ function renderScienceLabTab() {
       };
       sensesGrid.appendChild(card);
     });
+
+    let tankBox = document.getElementById('scienceFloatTankBox');
+    if (!tankBox) {
+      tankBox = document.createElement('div');
+      tankBox.id = 'scienceFloatTankBox';
+      tankBox.className = 'alpha-section-card science-buoy-card';
+      tankBox.style.marginTop = '18px';
+      sensesGrid.parentElement.parentElement.appendChild(tankBox);
+    }
+    const drawTank = () => {
+      const obj = scienceFloatActiveObj;
+      tankBox.innerHTML = `
+        <h3 class="section-blue-title" style="color: #0369a1;"><span>🧪</span> Thí Nghiệm Vật Nổi – Vật Chìm (うく・しずむ)</h3>
+        <p class="section-sub-desc">Chạm từng đồ vật bên dưới để thả vào bể nước và quan sát xem vật nào Nổi, vật nào Chìm nhé!</p>
+        <div class="science-buoy-btns">
+          ${SCIENCE_FLOAT_OBJECTS.map(o => `<button type="button" class="tool-chip science-float-pick ${obj?.id === o.id ? 'active-filter' : ''}" data-fid="${o.id}">${o.icon} ${o.name}</button>`).join('')}
+        </div>
+        <div class="science-buoy-tank">
+          <div class="buoy-water-surface"></div>
+          <div class="buoy-water-body"></div>
+          ${obj ? `<div class="buoy-drop-item ${obj.floats ? 'is-float' : 'is-sink'}">${obj.icon}</div>` : '<div class="buoy-empty-hint">💧 Thả một vật vào bể nước thử xem!</div>'}
+        </div>
+        <div class="science-buoy-result">
+          ${obj ? `<strong>${obj.icon} ${obj.name}: ${obj.floats ? '🌊 NỔI TRÊN MẶT NƯỚC' : '⚓ CHÌM XUỐNG ĐÁY'} (${obj.ja})</strong> — ${obj.reason}` : 'Chọn Quả táo 🍎, Khúc gỗ 🪵 hoặc Hòn đá 🪨 ở trên!'}
+        </div>
+      `;
+      tankBox.querySelectorAll('.science-float-pick').forEach(btn => {
+        btn.onclick = () => {
+          const found = SCIENCE_FLOAT_OBJECTS.find(x => x.id === btn.dataset.fid);
+          if (!found) return;
+          scienceFloatActiveObj = found;
+          if (found.floats) {
+            window.soundMgr.playToneFreq(520, 'sine', 0.14, 0, 0.22);
+            window.soundMgr.playToneFreq(720, 'triangle', 0.18, 0.08, 0.22);
+          } else {
+            window.soundMgr.playToneFreq(340, 'sine', 0.14, 0, 0.22);
+            window.soundMgr.playToneFreq(190, 'sine', 0.24, 0.09, 0.24);
+          }
+          addScienceScore(2);
+          drawTank();
+        };
+      });
+    };
+    drawTank();
   }
 }
 
 function initScienceQuizGame() {
-  scienceQuizList = [...SCIENCE_QUIZ_DATA].sort(() => Math.random() - 0.5).slice(0, 8);
+  scienceQuizList = shuffleArray(SCIENCE_QUIZ_DATA).slice(0, 8);
   scienceQuizIdx = 0;
   scienceQuizScore = 0;
   document.getElementById('scienceQuizPlayStage').style.display = 'block';
@@ -532,7 +586,7 @@ function loadScienceQuizQuestion() {
   const qBoxEl = document.querySelector('#scienceQuizPlayStage .quiz-question-box');
   const tour = [{ key: q.id, fallbackText: q.q, el: qBoxEl, pauseAfterMs: 180 }];
 
-  const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+  const shuffled = shuffleArray(q.opts);
   shuffled.forEach(opt => {
     const card = document.createElement('div');
     card.className = 'quiz-option-card';

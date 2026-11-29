@@ -373,7 +373,7 @@ def extract_explicit_audio_keys():
         used.add(f"vi_{ch}")
         if ch.startswith("ja_kanji_"):
             used.add(ch)
-    for stid in range(1, 11):
+    for stid in range(1, 21):
         used.add(f"ja_story_{stid}")
 
     # English dynamic keys
@@ -406,6 +406,81 @@ def check_all_audio_keys(f_set, m_set):
         errs.append(f"Missing audio MP3s ({len(real_missing)}): {real_missing[:20]}")
     if orphans:
         errs.append(f"Orphan/unreferenced MP3s ({len(orphans)}): {orphans[:15]}")
+    return errs
+
+
+def check_decodable_phonics(f_set, m_set):
+    import json
+    import unicodedata
+    txt = read("data.js")
+    m = re.search(r"const DECODABLE_PHONICS_SENTENCES\s*=\s*(\[.*?\]);", txt, re.S)
+    if not m:
+        return ["DECODABLE_PHONICS_SENTENCES not found in data.js"]
+    items = json.loads(m.group(1))
+    tone_map = {}
+    for base, chars in (
+        ("a", "áàảãạ"), ("ă", "ắằẳẵặ"), ("â", "ấầẩẫậ"),
+        ("e", "éèẻẽẹ"), ("ê", "ếềểễệ"), ("i", "íìỉĩị"),
+        ("o", "óòỏõọ"), ("ô", "ốồổỗộ"), ("ơ", "ớờởỡợ"),
+        ("u", "úùủũụ"), ("ư", "ứừửữự"), ("y", "ýỳỷỹỵ")
+    ):
+        for c in chars:
+            tone_map[c] = base
+    onsets = ["ngh", "ch", "gh", "gi", "kh", "ng", "nh", "ph", "qu", "th", "tr",
+              "b", "c", "d", "đ", "g", "h", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "x"]
+    open_rimes = {"a", "ă", "â", "e", "ê", "i", "y", "o", "ô", "ơ", "u", "ư", "ia", "ua", "ưa"}
+    lesson_rimes = {
+        1: {"ap", "ăp", "âp", "ep", "êp", "ip", "op", "ôp", "ơp", "up"},
+        2: {"at", "ăt", "ât", "et", "êt", "it", "ot", "uôt"},
+        3: {"oc", "ưc", "uc", "ach", "êch", "ich", "ac", "ăc", "âc", "ec", "ôc", "ươc"},
+        4: {"am", "âm", "em", "im", "an", "ân", "ên", "en", "ăm", "om", "ôm", "ơm", "um", "ăn", "on", "ôn", "ơn", "un", "in"},
+        5: {"ai", "ay", "ao", "oi", "ôi", "ơi", "ui", "ươi", "âu", "ây", "eo", "êu", "iu", "ưi"},
+        6: {"ang", "ăng", "âng", "ong", "ông", "ung", "ưng", "anh", "ênh", "inh"},
+        7: {"iên", "iêm", "iêng", "iêt", "iêu", "yên", "iêc", "iêp", "yêu"},
+        8: {"uôn", "uông", "uôi", "ươn", "ương", "ươm", "ươt", "ươu"},
+        9: {"oa", "oă", "oe", "oai", "oan", "oat", "oanh", "oăn"},
+        10: {"uê", "uy", "uân", "uât", "uyên", "uyêt", "uya", "uyt"},
+        11: set(),
+        12: set(),
+    }
+
+    def rime_of(w):
+        st = "".join(tone_map.get(c, c) for c in unicodedata.normalize("NFC", w.lower()))
+        if st in open_rimes:
+            return st
+        for o in onsets:
+            if st.startswith(o) and len(st) > len(o):
+                if o == "gi" and st[2] in "aăâeêioôơuưy":
+                    return st[2:]
+                if o == "qu":
+                    return st[2:] if st[2:].startswith("u") else "u" + st[2:]
+                return st[len(o):]
+        return st
+
+    errs = []
+    for s in items:
+        lnum = int(s["lessonId"].split("_")[1])
+        allowed = set(open_rimes)
+        for ln in range(1, lnum + 1):
+            allowed |= lesson_rimes[ln]
+        for tk in s["tokens"]:
+            r = rime_of(tk["part"])
+            if r not in allowed:
+                errs.append(f"Decodable {s['id']} (L{lnum}): word '{tk['label']}' uses unlearned rime '-{r}'")
+            ak = tk["key"]
+            if ak not in f_set or ak not in m_set:
+                errs.append(f"Decodable {s['id']}: missing token MP3 '{ak}'")
+    print(f"Decodable Phonics: {len(items)} sentences verified strictly against cumulative rimes, errors={len(errs)}")
+    return errs
+
+
+def check_no_biased_sort():
+    errs = []
+    for fn in sorted(glob.glob("*.js")):
+        txt = read(fn)
+        if re.search(r"\.sort\([^)]*Math\.random\(\)\s*-\s*0\.5", txt):
+            errs.append(f"{fn} contains biased .sort(() => Math.random() - 0.5)")
+    print(f"Fisher-Yates check: checked {len(glob.glob('*.js'))} JS files, biased_sorts={len(errs)}")
     return errs
 
 
@@ -530,6 +605,8 @@ def main():
     mp3_errs, f_set, m_set = check_audio_mp3s()
     errs.extend(mp3_errs)
     errs.extend(check_puzzle_splits())
+    errs.extend(check_decodable_phonics(f_set, m_set))
+    errs.extend(check_no_biased_sort())
     errs.extend(check_all_audio_keys(f_set, m_set))
     errs.extend(check_syntax())
 

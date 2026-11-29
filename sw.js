@@ -1,24 +1,25 @@
-const CACHE_NAME = 'baolong-v20261128v15';
+const SHELL_CACHE = 'baolong-shell-v20261129v18';
+const MEDIA_CACHE = 'baolong-media-v1';
 const CORE_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './style.css?v=20261128v15',
-  './data.js?v=20261128v15',
-  './speech.js?v=20261128v15',
-  './math.js?v=20261128v15',
-  './ethics.js?v=20261128v15',
-  './english.js?v=20261128v15',
-  './japanese.js?v=20261128v15',
-  './science_life.js?v=20261128v15',
-  './arts_pe.js?v=20261128v15',
-  './arcade.js?v=20261128v15',
-  './dragons.js?v=20261128v15',
-  './dino_dragon_games.js?v=20261128v15',
-  './story_scenes.js?v=20261128v15',
-  './learning_plus.js?v=20261128v15',
-  './living_media.js?v=20261128v15',
-  './app.js?v=20261128v15',
+  './style.css?v=20261129v18',
+  './data.js?v=20261129v18',
+  './speech.js?v=20261129v18',
+  './math.js?v=20261129v18',
+  './ethics.js?v=20261129v18',
+  './english.js?v=20261129v18',
+  './japanese.js?v=20261129v18',
+  './science_life.js?v=20261129v18',
+  './arts_pe.js?v=20261129v18',
+  './arcade.js?v=20261129v18',
+  './dragons.js?v=20261129v18',
+  './dino_dragon_games.js?v=20261129v18',
+  './story_scenes.js?v=20261129v18',
+  './learning_plus.js?v=20261129v18',
+  './living_media.js?v=20261129v18',
+  './app.js?v=20261129v18',
   './images/icons/icon-192.png',
   './images/icons/icon-512.png',
   './images/ethics/sit_shinkansen.svg',
@@ -29,7 +30,7 @@ const CORE_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    caches.open(SHELL_CACHE)
       .then((cache) => cache.addAll(CORE_SHELL))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
@@ -39,39 +40,103 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys
+          .filter((k) => k !== SHELL_CACHE && k !== MEDIA_CACHE)
+          .map((k) => caches.delete(k))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
+async function handleMediaRangeRequest(req, cacheKeyUrl) {
+  const mediaCache = await caches.open(MEDIA_CACHE);
+  let fullRes = await mediaCache.match(cacheKeyUrl, { ignoreSearch: true });
+  if (!fullRes) {
+    fullRes = await caches.match(cacheKeyUrl, { ignoreSearch: true });
+  }
+  if (!fullRes) {
+    const netRes = await fetch(cacheKeyUrl, { method: 'GET', credentials: 'same-origin' });
+    if (netRes && netRes.ok) {
+      await mediaCache.put(cacheKeyUrl, netRes.clone()).catch(() => {});
+    }
+    fullRes = netRes;
+  }
+  if (!fullRes || !fullRes.ok) return fullRes || Response.error();
+
+  const rangeHeader = req.headers.get('range');
+  if (!rangeHeader) return fullRes;
+
+  const buf = await fullRes.arrayBuffer();
+  const total = buf.byteLength;
+  const m = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
+  if (!m) {
+    return new Response(buf, {
+      status: 200,
+      headers: {
+        'Content-Type': fullRes.headers.get('Content-Type') || 'audio/mpeg',
+        'Accept-Ranges': 'bytes',
+        'Content-Length': String(total)
+      }
+    });
+  }
+  let start = m[1] === '' ? Math.max(0, total - Number(m[2] || 0)) : Number(m[1]);
+  let end = m[2] === '' ? total - 1 : Math.min(total - 1, Number(m[2]));
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= total) {
+    return new Response(null, {
+      status: 416,
+      headers: { 'Content-Range': `bytes */${total}` }
+    });
+  }
+  const sliced = buf.slice(start, end + 1);
+  return new Response(sliced, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': fullRes.headers.get('Content-Type') || (cacheKeyUrl.endsWith('.mp3') ? 'audio/mpeg' : 'application/octet-stream'),
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Content-Length': String(sliced.byteLength),
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET' || req.headers.get('range')) return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
   const isMedia = url.pathname.includes('/audio/') || url.pathname.includes('/images/');
   if (isMedia) {
+    if (req.headers.get('range')) {
+      event.respondWith(
+        handleMediaRangeRequest(req, url.href).catch(() => Response.error())
+      );
+      return;
+    }
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then((cached) => {
+      caches.open(MEDIA_CACHE).then(async (mediaCache) => {
+        const cached = await mediaCache.match(req, { ignoreSearch: true }) || await caches.match(req, { ignoreSearch: true });
         if (cached) return cached;
         return fetch(req).then((res) => {
           if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+            mediaCache.put(req, res.clone()).catch(() => {});
           }
           return res;
-        }).catch(() => cached || Response.error());
+        }).catch(() => Response.error());
       })
     );
     return;
   }
 
+  if (req.headers.get('range')) return;
+
   event.respondWith(
     fetch(req).then((res) => {
       if (res && res.ok) {
         const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        caches.open(SHELL_CACHE).then((c) => c.put(req, copy)).catch(() => {});
       }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }))

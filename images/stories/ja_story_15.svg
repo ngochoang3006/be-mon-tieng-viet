@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="g15" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g15)"/>
+  <ellipse cx="320" cy="340" rx="340" ry="50" fill="#fde68a"/>
+  <!-- Coral, octopus, flatfish & shrimp hiding -->
+  <path d="M90 315 Q70 255 100 225 Q115 265 130 220 Q150 265 135 315 Z" fill="#f43f5e"/>
+  <g transform="translate(220,175)">
+    <circle cx="0" cy="-12" r="32" fill="#fb7185" stroke="#be123c" stroke-width="3"/>
+    <circle cx="-10" cy="-14" r="5" fill="#fff"/><circle cx="10" cy="-14" r="5" fill="#fff"/>
+    <circle cx="-9" cy="-14" r="2.5" fill="#0f172a"/><circle cx="11" cy="-14" r="2.5" fill="#0f172a"/>
+    <path d="M-24,14 Q-32,46 -12,48 M-8,18 Q-8,52 6,50 M10,18 Q22,50 32,42" fill="none" stroke="#be123c" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="470" cy="300" rx="48" ry="22" fill="#d97706" stroke="#92400e" stroke-width="3"/>
+  <circle cx="445" cy="295" r="4" fill="#fff"/><circle cx="458" cy="295" r="4" fill="#fff"/>
+  <text x="530" y="135" font-size="48">🦐</text><text x="120" y="110" font-size="42">🫧</text>
+</svg>

@@ -2,6 +2,18 @@
 // Chuẩn hóa phát âm và đánh vần ngữ âm tiếng Việt chuẩn: BỜ A BA, ĐỜ A ĐA, CỜ A CA, CA E KÉ...
 // Kho từ vựng 8 bài + 11 Phụ âm ghép + 5 bài Tập Đánh Vần + Thế giới Khủng Long & Xe Cộ ảnh thật + 7 Minigames
 
+function shuffleArray(arr) {
+  const copy = Array.isArray(arr) ? [...arr] : [];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+window.shuffleArray = shuffleArray;
+
 const ALPHABET_DATA = [
   { char: 'A', lower: 'a', phonetic: 'a', word: 'Gà', example: 'con gà', icon: '🐔', ja: 'にわとり (Niwatori)' },
   { char: 'Ă', lower: 'ă', phonetic: 'á', word: 'Mặt trăng', example: 'mặt trăng', icon: '🌙', ja: 'つき (Tsuki)' },
@@ -1219,7 +1231,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_1_1",
     "lessonId": "phonics_1",
-    "text": "Bé tập đọc sách.",
+    "text": "Bé tập vẽ cá, gà.",
     "tokens": [
       {
         "label": "Bé",
@@ -1232,18 +1244,23 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "tập"
       },
       {
-        "label": "đọc",
-        "key": "word_đọc",
-        "part": "đọc"
+        "label": "vẽ",
+        "key": "word_vẽ",
+        "part": "vẽ"
       },
       {
-        "label": "sách",
-        "key": "word_sach",
-        "part": "sách"
+        "label": "cá",
+        "key": "word_cá",
+        "part": "cá"
+      },
+      {
+        "label": "gà",
+        "key": "word_gà",
+        "part": "gà"
       }
     ],
     "sentenceAudioKey": "decod_1_1",
-    "meaningJa": "わたしが ほんを よみます"
+    "meaningJa": "わたしが さかなと にわとりを かきます"
   },
   {
     "id": "decod_1_2",
@@ -1277,7 +1294,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_1_3",
     "lessonId": "phonics_1",
-    "text": "Bếp hồng, súp, kẹo.",
+    "text": "Bếp mẹ, súp, cá, phở.",
     "tokens": [
       {
         "label": "Bếp",
@@ -1285,9 +1302,9 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "bếp"
       },
       {
-        "label": "hồng",
-        "key": "word_hồng",
-        "part": "hồng"
+        "label": "mẹ",
+        "key": "word_mẹ",
+        "part": "mẹ"
       },
       {
         "label": "súp",
@@ -1295,18 +1312,23 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "súp"
       },
       {
-        "label": "kẹo",
-        "key": "word_kẹo",
-        "part": "kẹo"
+        "label": "cá",
+        "key": "word_cá",
+        "part": "cá"
+      },
+      {
+        "label": "phở",
+        "key": "word_phở",
+        "part": "phở"
       }
     ],
     "sentenceAudioKey": "decod_1_3",
-    "meaningJa": "キッチン、スープ、あめ"
+    "meaningJa": "ははの キッチン、スープ、さかな、フォー"
   },
   {
     "id": "decod_2_1",
     "lessonId": "phonics_2",
-    "text": "Bé viết tập vở.",
+    "text": "Bé hát, vịt, vẹt hót.",
     "tokens": [
       {
         "label": "Bé",
@@ -1314,67 +1336,67 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "bé"
       },
       {
-        "label": "viết",
-        "key": "word_viết",
-        "part": "viết"
+        "label": "hát",
+        "key": "word_hát",
+        "part": "hát"
       },
       {
-        "label": "tập",
-        "key": "word_tập",
-        "part": "tập"
+        "label": "vịt",
+        "key": "word_vịt",
+        "part": "vịt"
       },
       {
-        "label": "vở",
-        "key": "word_vở",
-        "part": "vở"
+        "label": "vẹt",
+        "key": "word_vẹt",
+        "part": "vẹt"
+      },
+      {
+        "label": "hót",
+        "key": "word_hót",
+        "part": "hót"
       }
     ],
     "sentenceAudioKey": "decod_2_1",
-    "meaningJa": "ノートに かきます"
+    "meaningJa": "うたうと、あひると オウムが さえずります"
   },
   {
     "id": "decod_2_2",
     "lessonId": "phonics_2",
-    "text": "Táo, mận, quýt đỏ.",
+    "text": "Chú vịt, chuột, vẹt.",
     "tokens": [
       {
-        "label": "Táo",
-        "key": "word_táo",
-        "part": "táo"
+        "label": "Chú",
+        "key": "word_chú",
+        "part": "chú"
       },
       {
-        "label": "mận",
-        "key": "word_mận",
-        "part": "mận"
+        "label": "vịt",
+        "key": "word_vịt",
+        "part": "vịt"
       },
       {
-        "label": "quýt",
-        "key": "word_quýt",
-        "part": "quýt"
+        "label": "chuột",
+        "key": "word_chuột",
+        "part": "chuột"
       },
       {
-        "label": "đỏ",
-        "key": "word_đỏ",
-        "part": "đỏ"
+        "label": "vẹt",
+        "key": "word_vẹt",
+        "part": "vẹt"
       }
     ],
     "sentenceAudioKey": "decod_2_2",
-    "meaningJa": "りんご、すもも、みかん"
+    "meaningJa": "あひる、ねずみ、オウム"
   },
   {
     "id": "decod_2_3",
     "lessonId": "phonics_2",
-    "text": "Mặt trời, đất Việt.",
+    "text": "Cát, đất đỏ, chú rùa.",
     "tokens": [
       {
-        "label": "Mặt",
-        "key": "syl_mặt",
-        "part": "mặt"
-      },
-      {
-        "label": "trời",
-        "key": "syl_trời",
-        "part": "trời"
+        "label": "Cát",
+        "key": "word_cát",
+        "part": "cát"
       },
       {
         "label": "đất",
@@ -1382,13 +1404,23 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "đất"
       },
       {
-        "label": "Việt",
-        "key": "syl_việt",
-        "part": "việt"
+        "label": "đỏ",
+        "key": "word_đỏ",
+        "part": "đỏ"
+      },
+      {
+        "label": "chú",
+        "key": "word_chú",
+        "part": "chú"
+      },
+      {
+        "label": "rùa",
+        "key": "word_rùa",
+        "part": "rùa"
       }
     ],
     "sentenceAudioKey": "decod_2_3",
-    "meaningJa": "たいようと ベトナム"
+    "meaningJa": "すな、あかい つち、かめさん"
   },
   {
     "id": "decod_3_1",
@@ -1422,7 +1454,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_3_2",
     "lessonId": "phonics_3",
-    "text": "Sóc đọc sách, ngựa chạy.",
+    "text": "Sóc đọc sách, ngựa ngủ.",
     "tokens": [
       {
         "label": "Sóc",
@@ -1445,18 +1477,18 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "ngựa"
       },
       {
-        "label": "chạy",
-        "key": "word_chạy",
-        "part": "chạy"
+        "label": "ngủ",
+        "key": "word_ngủ",
+        "part": "ngủ"
       }
     ],
     "sentenceAudioKey": "decod_3_2",
-    "meaningJa": "りすと うま"
+    "meaningJa": "リスが ほんを よみ、うまが ねます"
   },
   {
     "id": "decod_3_3",
     "lessonId": "phonics_3",
-    "text": "Cúc vàng, gạch đỏ.",
+    "text": "Cúc, lịch, gạch đỏ.",
     "tokens": [
       {
         "label": "Cúc",
@@ -1464,9 +1496,9 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "cúc"
       },
       {
-        "label": "vàng",
-        "key": "word_vàng",
-        "part": "vàng"
+        "label": "lịch",
+        "key": "word_lịch",
+        "part": "lịch"
       },
       {
         "label": "gạch",
@@ -1480,7 +1512,7 @@ const DECODABLE_PHONICS_SENTENCES = [
       }
     ],
     "sentenceAudioKey": "decod_3_3",
-    "meaningJa": "きいろい きく、あかい れんが"
+    "meaningJa": "きく、カレンダー、あかい レンガ"
   },
   {
     "id": "decod_4_1",
@@ -1543,7 +1575,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_4_3",
     "lessonId": "phonics_4",
-    "text": "Chim hót, vườn cam.",
+    "text": "Chim hót, cam, nấm đỏ.",
     "tokens": [
       {
         "label": "Chim",
@@ -1556,23 +1588,28 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "hót"
       },
       {
-        "label": "vườn",
-        "key": "word_vườn",
-        "part": "vườn"
-      },
-      {
         "label": "cam",
         "key": "word_cam",
         "part": "cam"
+      },
+      {
+        "label": "nấm",
+        "key": "word_nấm",
+        "part": "nấm"
+      },
+      {
+        "label": "đỏ",
+        "key": "word_đỏ",
+        "part": "đỏ"
       }
     ],
     "sentenceAudioKey": "decod_4_3",
-    "meaningJa": "とりが ないて みかんばたけ"
+    "meaningJa": "とりが さえずり、オレンジ、あかい きのこ"
   },
   {
     "id": "decod_5_1",
     "lessonId": "phonics_5",
-    "text": "Voi bơi suối núi.",
+    "text": "Voi bơi, nai chạy núi.",
     "tokens": [
       {
         "label": "Voi",
@@ -1585,9 +1622,14 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "bơi"
       },
       {
-        "label": "suối",
-        "key": "word_suối",
-        "part": "suối"
+        "label": "nai",
+        "key": "word_nai",
+        "part": "nai"
+      },
+      {
+        "label": "chạy",
+        "key": "word_chạy",
+        "part": "chạy"
       },
       {
         "label": "núi",
@@ -1596,7 +1638,7 @@ const DECODABLE_PHONICS_SENTENCES = [
       }
     ],
     "sentenceAudioKey": "decod_5_1",
-    "meaningJa": "ぞう、かわ、やま"
+    "meaningJa": "ぞうが およぎ、しかが やまを はしります"
   },
   {
     "id": "decod_5_2",
@@ -1635,7 +1677,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_5_3",
     "lessonId": "phonics_5",
-    "text": "Bưởi, chuối, dâu, xoài.",
+    "text": "Bưởi, táo, dâu tây, đào.",
     "tokens": [
       {
         "label": "Bưởi",
@@ -1643,9 +1685,9 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "bưởi"
       },
       {
-        "label": "chuối",
-        "key": "word_chuối",
-        "part": "chuối"
+        "label": "táo",
+        "key": "word_táo",
+        "part": "táo"
       },
       {
         "label": "dâu",
@@ -1653,13 +1695,18 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "dâu"
       },
       {
-        "label": "xoài",
-        "key": "word_xoài",
-        "part": "xoài"
+        "label": "tây",
+        "key": "syl_tây",
+        "part": "tây"
+      },
+      {
+        "label": "đào",
+        "key": "syl_đào",
+        "part": "đào"
       }
     ],
     "sentenceAudioKey": "decod_5_3",
-    "meaningJa": "くだもの いっぱい"
+    "meaningJa": "ざぼん、りんご、いちご、もも"
   },
   {
     "id": "decod_6_1",
@@ -1722,12 +1769,17 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_6_3",
     "lessonId": "phonics_6",
-    "text": "Chuông, bóng, cánh đồng.",
+    "text": "Làng xanh, bóng, cánh đồng.",
     "tokens": [
       {
-        "label": "Chuông",
-        "key": "word_chuông",
-        "part": "chuông"
+        "label": "Làng",
+        "key": "word_làng",
+        "part": "làng"
+      },
+      {
+        "label": "xanh",
+        "key": "word_xanh",
+        "part": "xanh"
       },
       {
         "label": "bóng",
@@ -1746,7 +1798,7 @@ const DECODABLE_PHONICS_SENTENCES = [
       }
     ],
     "sentenceAudioKey": "decod_6_3",
-    "meaningJa": "かね、ボール、のはら"
+    "meaningJa": "みどりの むら、ボール、たんぼ"
   },
   {
     "id": "decod_7_1",
@@ -1809,7 +1861,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_7_3",
     "lessonId": "phonics_7",
-    "text": "Biển xanh, thuyền, diều.",
+    "text": "Biển xanh, cát vàng, diều.",
     "tokens": [
       {
         "label": "Biển",
@@ -1822,9 +1874,14 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "xanh"
       },
       {
-        "label": "thuyền",
-        "key": "word_thuyền",
-        "part": "thuyền"
+        "label": "cát",
+        "key": "word_cát",
+        "part": "cát"
+      },
+      {
+        "label": "vàng",
+        "key": "word_vàng",
+        "part": "vàng"
       },
       {
         "label": "diều",
@@ -1833,7 +1890,7 @@ const DECODABLE_PHONICS_SENTENCES = [
       }
     ],
     "sentenceAudioKey": "decod_7_3",
-    "meaningJa": "あおい うみ、ふね、たこ"
+    "meaningJa": "あおい うみ、きんいろの すな、たこ"
   },
   {
     "id": "decod_8_1",
@@ -1983,7 +2040,7 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_9_3",
     "lessonId": "phonics_9",
-    "text": "Khoai vàng, hoa huệ.",
+    "text": "Khoai vàng, xoài, hoa đào.",
     "tokens": [
       {
         "label": "Khoai",
@@ -1996,18 +2053,23 @@ const DECODABLE_PHONICS_SENTENCES = [
         "part": "vàng"
       },
       {
+        "label": "xoài",
+        "key": "word_xoài",
+        "part": "xoài"
+      },
+      {
         "label": "hoa",
         "key": "word_hoa",
         "part": "hoa"
       },
       {
-        "label": "huệ",
-        "key": "word_huệ",
-        "part": "huệ"
+        "label": "đào",
+        "key": "syl_đào",
+        "part": "đào"
       }
     ],
     "sentenceAudioKey": "decod_9_3",
-    "meaningJa": "さつまいもと ゆり"
+    "meaningJa": "きいろい いも、マンゴー、ももの はな"
   },
   {
     "id": "decod_10_1",
@@ -2104,31 +2166,36 @@ const DECODABLE_PHONICS_SENTENCES = [
   {
     "id": "decod_11_1",
     "lessonId": "phonics_11",
-    "text": "Xe cứu hỏa đỏ.",
+    "text": "Nón lá, tre xanh, trâu.",
     "tokens": [
       {
-        "label": "Xe",
-        "key": "word_xe",
-        "part": "xe"
+        "label": "Nón",
+        "key": "word_nón",
+        "part": "nón"
       },
       {
-        "label": "cứu",
-        "key": "syl_cứu",
-        "part": "cứu"
+        "label": "lá",
+        "key": "word_lá",
+        "part": "lá"
       },
       {
-        "label": "hỏa",
-        "key": "syl_hỏa",
-        "part": "hỏa"
+        "label": "tre",
+        "key": "word_tre",
+        "part": "tre"
       },
       {
-        "label": "đỏ",
-        "key": "word_đỏ",
-        "part": "đỏ"
+        "label": "xanh",
+        "key": "word_xanh",
+        "part": "xanh"
+      },
+      {
+        "label": "trâu",
+        "key": "word_trâu",
+        "part": "trâu"
       }
     ],
     "sentenceAudioKey": "decod_11_1",
-    "meaningJa": "あかい しょうぼうしゃ"
+    "meaningJa": "すげがさ、みどりの たけ、すいぎゅう"
   },
   {
     "id": "decod_11_2",

@@ -281,7 +281,7 @@ function renderDragonCardsView() {
 // ĐỐ VUI LOÀI RỒNG (8 CÂU HỎI)
 // ========================================================
 function initDragonQuiz() {
-  dragonQuizList = [...DRAGON_QUIZ_DATA].sort(() => Math.random() - 0.5);
+  dragonQuizList = shuffleArray(DRAGON_QUIZ_DATA);
   dragonQuizIdx = 0;
   dragonQuizScore = 0;
   document.getElementById('dragonQuizPlayStage').style.display = 'block';
@@ -323,7 +323,7 @@ function loadDragonQuizQuestion() {
   const qBoxEl = document.querySelector('#dragonQuizPlayStage .quiz-question-box');
   const drTourSteps = [{ key: riddleKey, fallbackText: q.question, el: qBoxEl, pauseAfterMs: 220 }];
 
-  [...q.options].sort(() => Math.random() - 0.5).forEach(optId => {
+  shuffleArray(q.options).forEach(optId => {
     const item = DRAGON_LESSONS.find(d => d.id === optId);
     if (!item) return;
     const card = document.createElement('div');
@@ -415,13 +415,13 @@ function initDragonMemoryGame() {
   } catch (e) {}
   document.getElementById('dragonMemPairsText').innerText = `⭐ Đã ghép: 0 / 6 cặp${drBestTxt}`;
 
-  const picked = [...DRAGON_LESSONS].sort(() => Math.random() - 0.5).slice(0, 6);
+  const picked = shuffleArray(DRAGON_LESSONS).slice(0, 6);
   const deck = [];
   picked.forEach(dg => {
     deck.push({ ...dg, inst: `${dg.id}_a` });
     deck.push({ ...dg, inst: `${dg.id}_b` });
   });
-  deck.sort(() => Math.random() - 0.5);
+  deck = shuffleArray(deck);
 
   deck.forEach(cardData => {
     const el = document.createElement('div');

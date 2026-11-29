@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="g19" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="68%" stop-color="#e0f2fe"/><stop offset="68%" stop-color="#22c55e"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g19)"/>
+  <polygon points="360,245 480,105 600,245" fill="#475569"/>
+  <polygon points="442,150 480,105 518,150 495,142 480,152 465,142" fill="#ffffff"/>
+  <rect x="0" y="252" width="640" height="12" fill="#475569"/>
+  <!-- Green & White Hayabusa Shinkansen -->
+  <path d="M55 245 L420 245 Q555 245 555 224 Q505 182 405 182 L55 182 Z" fill="#10b981" stroke="#064e3b" stroke-width="4"/>
+  <path d="M55 215 L535 215 L548 228 L55 228 Z" fill="#f43f5e"/>
+  <path d="M55 228 L548 228 Q555 245 420 245 L55 245 Z" fill="#f8fafc"/>
+  <rect x="95" y="192" width="38" height="16" rx="4" fill="#bae6fd"/>
+  <rect x="150" y="192" width="38" height="16" rx="4" fill="#bae6fd"/>
+  <rect x="205" y="192" width="38" height="16" rx="4" fill="#bae6fd"/>
+  <rect x="260" y="192" width="38" height="16" rx="4" fill="#bae6fd"/>
+  <rect x="315" y="192" width="38" height="16" rx="4" fill="#bae6fd"/>
+</svg>

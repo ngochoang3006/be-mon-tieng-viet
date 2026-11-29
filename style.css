@@ -7117,3 +7117,180 @@ body.in-arcade-mode .dino-buddy-dock {
   object-fit: contain !important;
   background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
 }
+/* === Upgrades: Pianica Guide, Paint Templates, PE Coach, Science Buoyancy, Katakana Extra === */
+.pianica-guide-bar {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #faf5ff;
+  border: 2px solid #e9d5ff;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #581c87;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pianica-guide-bar.is-active {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.p-keynum {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  color: #94a3b8;
+}
+.pianica-key-btn {
+  position: relative;
+}
+.pianica-key-btn.is-guide-target {
+  background: linear-gradient(180deg, #fef08a 0%, #fde047 100%) !important;
+  border-color: #d97706 !important;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
+}
+.art-template-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.pe-coach-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border: 2px solid #fdba74;
+  border-bottom: 4px solid #ea580c;
+  border-radius: 18px;
+}
+.pe-coach-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 260px;
+}
+.pe-coach-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid #fb923c;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  flex-shrink: 0;
+}
+.pe-coach-avatar.is-active {
+  animation: peBounce 0.7s ease-in-out infinite alternate;
+}
+@keyframes peBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-6px) scale(1.06); }
+}
+.pe-timer-badge {
+  background: #ffffff;
+  border: 2px solid #ea580c;
+  color: #c2410c;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.science-buoy-card {
+  border-color: #7dd3fc !important;
+  border-bottom-color: #0284c7 !important;
+}
+.science-buoy-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.science-buoy-tank {
+  position: relative;
+  height: 150px;
+  border-radius: 18px;
+  border: 3px solid #0284c7;
+  background: linear-gradient(180deg, #f0f9ff 0%, #f0f9ff 36%, #7dd3fc 36%, #0284c7 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.buoy-water-surface {
+  position: absolute;
+  top: 35%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.buoy-water-body {
+  position: absolute;
+  inset: 36% 0 0 0;
+  pointer-events: none;
+}
+.buoy-drop-item {
+  position: relative;
+  z-index: 2;
+  font-size: 44px;
+  line-height: 1;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.buoy-drop-item.is-float {
+  transform: translateY(-18px);
+  animation: buoyBob 1.6s ease-in-out infinite alternate;
+}
+.buoy-drop-item.is-sink {
+  transform: translateY(42px);
+}
+@keyframes buoyBob {
+  from { transform: translateY(-18px) rotate(-4deg); }
+  to { transform: translateY(-25px) rotate(4deg); }
+}
+.buoy-empty-hint {
+  position: relative;
+  z-index: 2;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+}
+.science-buoy-result {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f0f9ff;
+  font-size: 13.5px;
+  color: #0c4a6e;
+  font-weight: 700;
+}
+.kata-extra-grid {
+  margin-top: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-coach-avatar.is-active,
+  .buoy-drop-item.is-float {
+    animation: none !important;
+  }
+}
+.art-guide-song-btn,
+.art-play-song-btn,
+.art-size-btn,
+.art-tpl-btn,
+.decod-full-btn,
+.offline-pack-btn,
+.science-float-pick,
+.weak-rec-shortcut {
+  cursor: pointer;
+}

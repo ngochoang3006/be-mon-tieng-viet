@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><linearGradient id="g20" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="72%" stop-color="#e0f2fe"/><stop offset="72%" stop-color="#4ade80"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g20)"/>
+  <!-- Yellow dandelion & white fluffy seed head blowing parachutes -->
+  <line x1="190" y1="295" x2="190" y2="180" stroke="#15803d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="190" cy="165" r="36" fill="#facc15" stroke="#eab308" stroke-width="5"/>
+  <line x1="395" y1="295" x2="395" y2="125" stroke="#15803d" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="395" cy="115" r="42" fill="#ffffff" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6 4"/>
+  <text x="515" y="95" font-size="40">🌬️🌱</text>
+  <text x="530" y="155" font-size="28">❄️</text>
+</svg>

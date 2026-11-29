@@ -1,69 +1,70 @@
 # 🦖 Tổng Hợp Hệ Thống Học Tập & Vui Chơi Lớp 1 Việt – Nhật Cho Bảo Long
 
-> **Phiên bản:** Full-Year Grade 1 VN & JP + Hoạt họa Đa cảnh chính xác + 4 Mini-game Rồng/Khủng long (`v20261128v15`)  
-> **Cập nhật:** 28/11/2026 • **Git Branch:** `main`
+> **Phiên bản:** Full-Year Grade 1 VN & JP + 20 Truyện Đọc 小1 chuẩn 80 Kanji MEXT + Các Nâng Cấp Tương Tác (`v20261129v18`)  
+> **Cập nhật:** 29/11/2026 • **Git Branch:** `main`
 
 ---
 
 ## 1. Kiến Trúc & Các `class` / `function` Chính
 
-Ứng dụng chạy hoàn toàn client-side (HTML5 + CSS3 + Vanilla JS + Canvas 2D + Local MP3 Audio + IndexedDB ghi âm & video cục bộ + WebAudio + Service Worker PWA). Tổng cộng **15 module JS ứng dụng + `sw.js`** (`16` file `.js` ở gốc) gồm **1 class (`SoundManager` với `46` methods + `3` WebAudio SFX)** cùng các module đóng gói `storySceneRenderer`, `living_media.js`, `dinoDragonGames`:
+Ứng dụng chạy hoàn toàn client-side (HTML5 + CSS3 + Vanilla JS + Canvas 2D + `2.452` cặp MP3 Edge Neural + IndexedDB ghi âm & video cục bộ + WebAudio + Service Worker PWA tách Shell/Media & `HTTP 206 Range`). Tổng cộng **15 module JS ứng dụng + `sw.js`** (`16` file `.js` ở gốc):
 
 | File | Kích thước | Nhiệm vụ chính | Ghi chú kỹ thuật |
 | :--- | :---: | :--- | :--- |
-| [`data.js`](data.js) | 2.466 dòng<br>(132.191 B) | Dữ liệu Tiếng Việt, `36` câu giải mã, `12` nhóm cặp tối thiểu, Khủng long, Xe cộ, `6` Truyện Đọc VN kèm ảnh bìa | Đồng bộ 100% với kho `2.253` cặp MP3 |
-| [`speech.js`](speech.js) | 774 dòng<br>(25.947 B) | Âm thanh 3 tầng Nam/Nữ, LRU `blobCache` (800 mục), `prefetchKeys`, `normalizeKey` NFC, iOS unlock không dính mute, `DynamicsCompressorNode` | **`class SoundManager` (`46` methods)** |
-| [`learning_plus.js`](learning_plus.js) | 1.289 dòng<br>(54.137 B) | Lộ trình hôm nay, Lịch 7 ngày, Leitner SRS, Karaoke & `customVoiceStore`, Góc Phụ Huynh (`#parentVideoManagerHost`, `#parentHideBuddyChk`) | **`26` functions + `customVoiceStore`** |
-| [`story_scenes.js`](story_scenes.js) | 1.375 dòng<br>(62.827 B) | **Hệ thống dựng cảnh hoạt họa 60fps riêng cho từng câu (`STORYBOARDS` cho 10 truyện Nhật, 6 truyện Việt, `traffic_hero`; `29` `BACKDROPS`, vẽ riêng Cua/Kangaroo/Ngựa vằn/Sư tử/Chim & `drawSmartImageFrame` chống cắt ảnh)** | API: `window.storySceneRenderer` (`drawSceneAnimated`, `getSceneExtras`) |
-| [`living_media.js`](living_media.js) | 1.347 dòng<br>(57.394 B) | **Rạp Phim Hoạt Hình 60fps (`storyTheater` + Dino MC có mào & bìa Giao thông `eth_6.svg`), Kho Video (`customVideoStore` + YouTube NoCookie), `livingFX`, WebAudio SFX & `dinoBuddy`** | API: `initLivingMedia`, `openStoryTheater`, `openVideoHub`, `renderParentVideoManager`, `livingFX`, `dinoBuddy` |
-| [`dino_dragon_games.js`](dino_dragon_games.js) | 601 dòng<br>(25.365 B) | **4 Mini-Game Rồng & Khủng Long mới: Ấp Trứng Rồng (`8` màu trứng theo hệ), Rồng Bắt Chữ, Khủng Long Ăn Chữ (`EDIBLE_DINO_WORDS`), Ấp Trứng Khủng Long (`10` loài)** | API: `window.dinoDragonGames` (`createEggHatchController`, `createArenaFeedGame`) |
-| [`app.js`](app.js) | 3.475 dòng<br>(137.781 B) | Điều hướng, Tiến độ `localStorage`, Canvas 4 ô ly, **9 Mini-game** (kèm Khủng Long Ăn Chữ & Ấp Trứng), ngăn kéo di động, tự ẩn Dino Buddy khi đua | **`82+` functions** |
-| [`math.js`](math.js) | 1.920 dòng<br>(81.204 B) | Toán Lớp 1 VN & JP, Đồng hồ 12 giờ + kim giây chạy thật `#btnToggleClockTick`, 2D/3D SVG, Thước cm (`? cm` trong Quiz), Thứ; nút `.math-ans-row` chuẩn ARIA | **`28` functions** |
-| [`science_life.js`](science_life.js) | 591 dòng<br>(32.815 B) | Tự nhiên & Đời sống + cây Bìm Bìm `あさがお` hiệu ứng Mưa/Nắng/Bướm & nút `🎬 Xem phim Cây Bìm Bìm`, 5 Giác quan & Đố vui | **`9` functions** |
-| [`ethics.js`](ethics.js) | 899 dòng<br>(45.328 B) | Đạo Đức Lớp 1: `12` bài học + `12` tình huống đúng chủ đề (kèm 4 SVG `sit_*.svg` mới & `sc_topic_1.jpg`), Đèn giao thông & Phân loại rác | **`12` functions** |
-| [`arts_pe.js`](arts_pe.js) | 648 dòng<br>(28.676 B) | Đàn Pianica 8 phím, Pha màu tương tác, Vẽ tranh (Tẩy/Undo/Tải PNG/cảnh báo bảng trống) & Thể dục | **`10` functions** |
-| [`japanese.js`](japanese.js) | 3.003 dòng<br>(153.379 B) | Hiragana (+ Yoon/Sokuon), Katakana, 80 Kanji (kèm số nét), 10 Truyện Đọc 小1 kèm nút `🎬 Xem phim hoạt hình` đa cảnh | **`16` functions** |
-| [`english.js`](english.js) | 696 dòng<br>(34.831 B) | Tiếng Anh Lớp 1 (`Jenny & Andrew`, `64` từ, Đố vui & Ghép từ sửa từng ô đỏ `.slot-wrong`) | **`10` functions** |
-| [`dragons.js`](dragons.js) | 502 dòng<br>(23.589 B) | Vương Quốc Rồng (`8` loài rồng ảnh thật, gầm rung + hạt nguyên tố, Đố vui, Lật thẻ giữ nguyên Kỷ lục, **Ấp Trứng Rồng** & **Rồng Bắt Chữ**) | **`7` functions** |
-| [`arcade.js`](arcade.js) | 1.504 dòng<br>(58.543 B) | Giải Đua 3 Chặng (~60–90s), khóa `ready` suốt `3-2-1`, nút `#btnArcadePause`, Cổng Chữ MP3 thật, AI & Xưởng Xu | **`31` functions** |
-| [`sw.js`](sw.js) | 79 dòng<br>(2.401 B) | Service Worker PWA (`baolong-v20261128v15`) precache shell gồm `story_scenes.js`, `dino_dragon_games.js` và 4 ảnh Đạo đức mới | Precache shell + media runtime cache |
+| [`data.js`](data.js) | 2.533 dòng<br>(133.773 B) | Dữ liệu Tiếng Việt, `36` câu Decodable Phonics chuẩn vần tích lũy (đã viết lại 14 câu vượt cấp), `12` nhóm cặp tối thiểu, Khủng long, Xe cộ, `6` Truyện VN | **1 top-level helper (`shuffleArray`)** |
+| [`speech.js`](speech.js) | 774 dòng<br>(25.947 B) | Âm thanh 3 tầng Nam/Nữ Edge Neural, LRU `blobCache` (800 mục), `prefetchKeys`, `normalizeKey` NFC, iOS unlock & `DynamicsCompressorNode` | **`class SoundManager` (`46` methods)** |
+| [`learning_plus.js`](learning_plus.js) | 1.538 dòng<br>(69.158 B) | Lộ trình hôm nay, Leitner SRS (cờ `masteryAwarded` + trần `30⭐/ngày`, ưu tiên từ yếu/trễ), Decodable `"🔊 Đọc cả câu"`, Góc Phụ Huynh (đa hồ sơ bé, precache offline pack, thu âm từ yếu) | **`30` functions + `customVoiceStore`** |
+| [`story_scenes.js`](story_scenes.js) | 1.703 dòng<br>(80.908 B) | Hoạt họa 60fps cho toàn bộ **`20` truyện Nhật (`ja_story_1..20`) + `6` truyện Việt + `traffic_hero`**; `34` `BACKDROPS` & prop mới (Gấu, Rùa, Thủy cung, Jizo, Mặt trăng, Bướm, Bento, Sumo, Bồ công anh) | API: `window.storySceneRenderer` |
+| [`living_media.js`](living_media.js) | 1.367 dòng<br>(58.819 B) | Rạp Phim Hoạt Hình 60fps (`26` truyện Việt–Nhật + Asagao + Giao thông), Kho Video Ba Mẹ (hạn mức `150MB/600MB` + `referrerpolicy="no-referrer"`), `livingFX` & `dinoBuddy` | API: `initLivingMedia`, `openStoryTheater`, `openVideoHub`, `customVideoStore` |
+| [`dino_dragon_games.js`](dino_dragon_games.js) | 609 dòng<br>(25.646 B) | 4 Mini-Game Rồng & Khủng Long: Ấp Trứng Rồng (`8` màu), Rồng Bắt Chữ, Khủng Long Ăn Chữ (`EDIBLE_DINO_WORDS`), Ấp Trứng Khủng Long (`10` trứng) | API: `window.dinoDragonGames` |
+| [`app.js`](app.js) | 3.535 dòng<br>(140.026 B) | Điều hướng, Tiến độ `localStorage`, Canvas 4 ô ly kèm Undo (`#btnCanvasUndo`), trần sao thành thạo ngày, tự sao lưu & xác nhận trước khi nhập JSON (`#parentImportConfirmRow`), 9 Mini-game | **`82` functions** |
+| [`math.js`](math.js) | 1.932 dòng<br>(82.655 B) | Toán Lớp 1 VN & JP, Đồng hồ, Thước `cm` (`? cm` trong Quiz), 2D/3D, Thứ; tích hợp `recordAnswer` vào 10 câu đố Hình/Giờ/Thước/Thứ | **`28` functions** |
+| [`science_life.js`](science_life.js) | 645 dòng<br>(36.400 B) | Tự nhiên & Đời sống, cây Bìm Bìm `あさがお`, 5 Giác quan & **Thí Nghiệm Vật Nổi – Vật Chìm** tương tác | **`9` functions** |
+| [`ethics.js`](ethics.js) | 899 dòng<br>(45.236 B) | Đạo Đức Lớp 1 (`12` bài + `12` tình huống kèm `sit_*.svg` & `sc_topic_1.jpg`), Đèn giao thông & Phân loại rác | **`12` functions** |
+| [`arts_pe.js`](arts_pe.js) | 918 dòng<br>(41.238 B) | Đàn Pianica **theo ánh sáng**, Pha màu, Vẽ tranh (**4 mẫu tô màu**, cỡ cọ, **cọ Cầu Vồng**) & **HLV Thể Dục 15s** | **`13` functions** |
+| [`japanese.js`](japanese.js) | 4.578 dòng<br>(221.289 B) | Hiragana (`71`), Katakana (`46` + `25` Dakuon + `10` Yoon/Sokuon), `80` Kanji, **40 chữ hoạt họa nét mẫu MEXT (`playJaStrokeDemo`)** + Undo, **`20` Truyện Đọc 小1** chuẩn 100% 80 Kanji cấp 小1 | **`18` functions** |
+| [`english.js`](english.js) | 696 dòng<br>(34.731 B) | Tiếng Anh Lớp 1 (`Jenny & Andrew`, `64` từ, Đố vui & Ghép từ) | **`10` functions** |
+| [`dragons.js`](dragons.js) | 502 dòng<br>(23.509 B) | Vương Quốc Rồng (`8` loài), gầm rung + hạt nguyên tố, Đố vui, Lật thẻ, Ấp Trứng & Rồng Bắt Chữ | **`7` functions** |
+| [`arcade.js`](arcade.js) | 1.521 dòng<br>(59.653 B) | Giải Đua 3 Chặng: AI bám đuổi thật, Cổng Chữ thưởng `+12 🪙` & Nitro `145`, stun sai cổng + phát lại đáp án, trần `120 🪙/ngày` | **`32` functions** |
+| [`sw.js`](sw.js) | 144 dòng<br>(4.597 B) | Service Worker PWA (`baolong-shell-v20261129v18` + `baolong-media-v1`) kèm `HTTP 206 Partial Content` & precache 20 bìa SVG | **`1` helper (`handleMediaRangeRequest`)** |
 
 ---
 
-## 2. Những Điểm Nâng Cấp Mới (`v20261128v15`)
+## 2. Những Điểm Nâng Cấp Mới (`v20261129v18`)
 
-1. **Hoạt Họa Đa Cảnh Khớp 100% Câu Chữ (`story_scenes.js`):** Sửa toàn bộ các cảnh chưa khớp nội dung (gieo hạt không có củ cải mọc sẵn, luống rau dưới mưa không nhầm thành củ cải, núi cuộn tơ thay rương vàng, ảnh kỷ niệm thay chó sống cuối truyện *Elf*, cua có 2 càng thật thay tai gấu, bé cưỡi khớp nhịp đám mây cá voi, bổ đào thấy em bé, cần cẩu vươn tay + 4 chân trụ).
-2. **Độ Rõ Ảnh & Đồng Bộ Chủ Đề:** Thêm 4 ảnh SVG tình huống Đạo Đức (`sit_*.svg`), gắn đúng bìa giao thông `eth_6.svg` cho `traffic_hero`, mở khung `16/9` đầy đủ và áp dụng `object-fit: contain` cho ảnh ngang dài/dọc (`veh_tau_hoa.jpg`, `veh_truc_thang.jpg`).
-3. **Sửa Logic Thước cm, Mini-Game & A11y:** Thước đo Quiz trong `math.js` hiển thị `? cm` (thay vì in đáp án lên thanh vật thể) với viền chữ tương phản cao và không tô đỏ vạch đích; Trứng Rồng/Khủng long mang màu theo loài & không lộ gợi ý sớm ở bước 0; *Khủng Long Ăn Chữ* chỉ dùng từ đồ ăn/trái cây hợp lý; Lật thẻ Rồng giữ nguyên Kỷ lục; câu đố Đồng hồ/Thước cm loại bỏ `div[role="button"]` lồng nút.
+1. **Mở Rộng Lên 20 Truyện Đọc Tiếng Nhật 小1 & Vá Lỗi Sách Học:** Sửa toàn bộ Kanji vượt cấp ở `ja_story_1..10` về đúng 80 Kanji MEXT 小1, sửa cốt truyện *Guồng Quay Tơ* Cảnh 6–8, *Củ Cải Khổng Lồ* L3/L6/L8, *Đám Mây Cá Voi* lớp `1-2`, *Momotaro* L1/L7, *So Sánh Xe* (`にもつ`), *Động Vật Sơ Sinh* L6 & huy hiệu *Ếch Và Cóc*; tạo thêm 10 bài đọc `ja_story_11..20` (`はなの みち`, `うらしまたろう`, `かさじぞう`, `おつきさま こんばんは`, `うみの かくれんぼ`, `あおむしと ちょうちょ`, `ぼくの おべんとう`, `ねずみの すもう`, `はやぶさ しんかんせん`, `たんぽぽの ちえ`) kèm SVG, hoạt họa đa cảnh và âm thanh Edge Neural Nam/Nữ.
+2. **Hoàn Thiện Toàn Bộ Phản Hồi `FEEDBACK_BAN_CAP_NHAT.md`:** Vá khai thác sao Leitner, tách SW Shell/Media + HTTP 206 Range, chuẩn hóa 36 câu giải mã vần tích lũy, Fisher–Yates đồng loạt ở 50 chỗ tráo bài, `recordAnswer` cho Toán Hình/Giờ/Thước/Thứ, cân bằng AI & Xu Arcade, bảo vệ video YouTube/dung lượng & xác nhận nhập JSON.
+3. **Nâng Cấp Trải Nghiệm Tương Tác:** Katakana Âm đục/Âm ghép, Hoạt họa 40 nét mẫu MEXT + Undo, Pianica Follow-the-Lights, Vẽ tranh theo mẫu tô màu + Cọ cầu vồng, HLV Thể dục 15s, Thí nghiệm Vật Nổi – Vật Chìm, Tải gói học Offline & Chuyển hồ sơ nhiều bé.
 
 ---
 
-## 3. Kết Quả Kiểm Thử Sau Chỉnh Sửa Cuối (28/11/2026)
+## 3. Kết Quả Kiểm Thử Sau Chỉnh Sửa Cuối (29/11/2026)
 
 ### A. Kiểm tra tĩnh tự động ([`tools/audit.py`](tools/audit.py))
 ```text
-DOM IDs: html=623, dyn_js=75, getElementById=558, missing=0
-Local Images: 71 referenced, missing=0
-CSS Classes: used=734, defined=774, missing=0
+DOM IDs: html=630, dyn_js=95, getElementById=583, missing=0
+Local Images: 81 referenced, missing=0
+CSS Classes: used=759, defined=801, missing=0
 A11y & Button types: checked 17 files, issues=0
-Audio MP3s: female=2253, male=2253, size_mb=78.25, small=0, identical_FM=0, gtts_fff384c4=0
+Audio MP3s: female=2452, male=2452, size_mb=89.63, small=0, identical_FM=0, gtts_fff384c4=0
 Puzzle checks: 229 lesson words + 12 hard cases verified
-Audio Keys: checked=2253, missing=0, orphans=0
+Decodable Phonics: 36 sentences verified strictly against cumulative rimes, errors=0
+Fisher-Yates check: checked 16 JS files, biased_sorts=0
+Audio Keys: checked=2452, missing=0, orphans=0
 Node syntax check: skipped (node not installed)
 Python JS structure check: 16 files checked
 
 AUDIT PASSED: All DOM, CSS, A11y, Image, Audio, Puzzle & JS checks clean!
 ```
 
-### B. Kiểm thử trình duyệt Live (`http://127.0.0.1:8080/?v=20261128v15`)
-- **Desktop `1280×800` & Mobile `390×844`:** `0` lỗi console, `0` lỗi HTTP `404`/`>= 400`, `document.querySelectorAll('div[role="button"]').length === 0`.
-- Đã kiểm chứng trực quan thước đo `cm` Toán (`? cm` không lộ đáp án khi đố, hiển thị đúng `cm` ở tab Học), từng cảnh truyện, màu trứng theo hệ, Lật thẻ Rồng giữ `Kỷ lục`, Khủng Long Ăn Chữ 100% từ món ăn, ảnh `veh_tau_hoa.jpg` & `veh_truc_thang.jpg` không cắt mép và giao diện di động `390×844` không tràn ngang (`body.width = 375,43px`).
+### B. Kiểm thử trình duyệt Live (`http://127.0.0.1:8080/?v=20261129v18`)
+- **Desktop `1280×800` & Mobile `390×844`:** `0` lỗi console, `0` pageerror, `0` HTTP `>= 400`; `46/46` thẻ Katakana, `25` Dakuon, `10` Yoon/Sokuon hiển thị đúng sau khi vá `item.kata`; đủ `20` Truyện đọc `小1` và `26` Phim Truyện Việt–Nhật trong Media Hub; Story Theater cảnh 6 *Guồng quay tơ* mùa tuyết & truyện mới `ja_story_11, 15, 19` chạy mượt; mobile `390×844` không tràn ngang. *(Do sandbox trình duyệt chặn `page.evaluate`, các hàm nội bộ được xác nhận qua tương tác UI và ảnh chụp thực tế).*
 
-### C. Lịch sử Git (`origin/main`)
+### C. Lịch sử Git gần nhất (`origin/main`)
 ```text
+4f3b9cd fix: resolve image clarity, story caption mismatches, ruler quiz leak, and game logic bugs
 02bcb7d feat: add multi-scene story animations, 4 dragon/dino mini-games, and fix mobile drawer
 a702305 feat: add 60fps offline Story Theater, parent video library, living FX, and dino companion
 af80334 feat: fix 100-point review issues, add subject illustrations, PWA support, and upgrade audit
 8333273 feat: expand Japanese Grade 1 stories to 10 complete interactive tales with dual-voice Edge Neural audio
-d64b291 feat: fix male voices across EN/JA/VI, trim math pauses, and upgrade all 7 mini-games
 ```

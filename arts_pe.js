@@ -126,12 +126,39 @@ let artAwardedThisSession = false;
 let artUndoStack = [];
 let mixerSelection = [];
 
+let pianicaGuideState = null;
+let pianicaKeyListenerBound = false;
+let artBrushSize = 7;
+let artRainbowMode = false;
+let artRainbowHue = 0;
+let peTimerId = null;
+let peCoachSeconds = 0;
+let peCoachIdx = 0;
+
+function stopPeCoachTimer() {
+  if (peTimerId) {
+    clearInterval(peTimerId);
+    peTimerId = null;
+  }
+}
+
+function stopPianicaGuide() {
+  pianicaGuideState = null;
+  document.querySelectorAll('#pianicaKeysRow .pianica-key-btn.is-guide-target').forEach(b => b.classList.remove('is-guide-target'));
+  const gBar = document.getElementById('pianicaGuideBar');
+  if (gBar) {
+    gBar.className = 'pianica-guide-bar';
+    gBar.innerHTML = '🎹 <strong>Mẹo chơi nhanh:</strong> Chạm phím đàn hoặc bấm số <strong>1 → 8</strong> trên bàn phím, hoặc chọn <strong>🌟 Tập đánh theo đèn</strong> bên dưới!';
+  }
+}
+
 function stopArtsSongPlayback() {
+  stopPeCoachTimer();
   artSongTimers.forEach(t => clearTimeout(t));
   artSongTimers = [];
   if (artSongActiveBtn) {
     artSongActiveBtn.classList.remove('playing');
-    artSongActiveBtn.innerText = '▶️ Nghe đàn Pianica';
+    artSongActiveBtn.innerText = '▶️ Nghe đàn';
     artSongActiveBtn = null;
   }
   document.querySelectorAll('#pianicaKeysRow .pianica-key-btn.pressed').forEach(b => b.classList.remove('pressed'));
@@ -176,10 +203,66 @@ function switchArtsSubTab(subtab) {
   else if (subtab === 'quiz') initArtsQuizGame();
 }
 
+function syncPianicaGuideHighlight() {
+  const gBar = document.getElementById('pianicaGuideBar');
+  const keysRow = document.getElementById('pianicaKeysRow');
+  if (!keysRow) return;
+  keysRow.querySelectorAll('.pianica-key-btn.is-guide-target').forEach(b => b.classList.remove('is-guide-target'));
+  if (!pianicaGuideState) return;
+  const { song, playable, pos } = pianicaGuideState;
+  const targetIdx = playable[pos];
+  const noteObj = PIANICA_NOTES[targetIdx];
+  const btn = keysRow.querySelector(`[data-note-idx="${targetIdx}"]`);
+  if (btn) btn.classList.add('is-guide-target');
+  if (gBar && noteObj) {
+    gBar.className = 'pianica-guide-bar is-active';
+    gBar.innerHTML = `🌟 <strong>Đang tập "${song.title}":</strong> Bấm phím sáng <strong>${noteObj.vi} (${noteObj.ja}) [phím ${targetIdx + 1}]</strong> • Nốt <strong>${pos + 1}/${playable.length}</strong> <button type="button" class="tool-chip" id="btnCancelPianicaGuide" style="padding:2px 8px;font-size:11px;margin-left:6px;">✖ Tắt</button>`;
+    document.getElementById('btnCancelPianicaGuide')?.addEventListener('click', stopPianicaGuide);
+  }
+}
+
 function renderArtsMusicTab() {
   const keysRow = document.getElementById('pianicaKeysRow');
   const songsList = document.getElementById('artSongsList');
   if (!keysRow) return;
+
+  let guideBar = document.getElementById('pianicaGuideBar');
+  if (!guideBar) {
+    guideBar = document.createElement('div');
+    guideBar.id = 'pianicaGuideBar';
+    guideBar.className = 'pianica-guide-bar';
+    keysRow.parentElement.insertBefore(guideBar, keysRow);
+  }
+
+  const triggerNoteAt = (idx) => {
+    const n = PIANICA_NOTES[idx];
+    if (!n) return;
+    window.soundMgr.playToneFreq(n.freq, 'triangle', 0.42, 0, 0.28);
+    const keyBtn = keysRow.querySelector(`[data-note-idx="${idx}"]`);
+    if (keyBtn) {
+      keyBtn.classList.add('pressed');
+      setTimeout(() => keyBtn.classList.remove('pressed'), 260);
+    }
+    addArtsScore(1);
+    if (pianicaGuideState) {
+      const expected = pianicaGuideState.playable[pianicaGuideState.pos];
+      if (idx === expected) {
+        pianicaGuideState.pos++;
+        if (pianicaGuideState.pos >= pianicaGuideState.playable.length) {
+          const doneTitle = pianicaGuideState.song.title;
+          stopPianicaGuide();
+          if (typeof fireConfetti === 'function') fireConfetti();
+          window.soundMgr.playCorrect();
+          addArtsScore(10);
+          if (typeof awardStars === 'function') awardStars(5, `Đánh trọn bài "${doneTitle}" trên đàn Pianica!`);
+        } else {
+          syncPianicaGuideHighlight();
+        }
+      } else {
+        if (typeof showToast === 'function') showToast(`🎹 Thử chạm phím sáng ${PIANICA_NOTES[expected].vi} (${expected + 1}) nhé!`);
+      }
+    }
+  };
 
   keysRow.innerHTML = '';
   PIANICA_NOTES.forEach((n, idx) => {
@@ -189,20 +272,30 @@ function renderArtsMusicTab() {
     keyBtn.dataset.noteIdx = String(idx);
     keyBtn.style.setProperty('--note-color', n.color);
     keyBtn.innerHTML = `
+      <span class="p-keynum">${idx + 1}</span>
       <span class="p-ja">${n.ja}</span>
       <span class="p-vi">${n.vi}</span>
       <span class="p-dot" style="background:${n.color};"></span>
     `;
-    const playNote = () => {
-      window.soundMgr.playToneFreq(n.freq, 'triangle', 0.42, 0, 0.28);
-      keyBtn.classList.add('pressed');
-      setTimeout(() => keyBtn.classList.remove('pressed'), 260);
-      addArtsScore(1);
-    };
-    keyBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); playNote(); });
-    keyBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playNote(); } });
+    keyBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerNoteAt(idx); });
+    keyBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerNoteAt(idx); } });
     keysRow.appendChild(keyBtn);
   });
+
+  if (!pianicaKeyListenerBound) {
+    pianicaKeyListenerBound = true;
+    window.addEventListener('keydown', (e) => {
+      if (typeof currentMode === 'undefined' || currentMode !== 'arts_pe' || currentArtsTab !== 'music') return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      const num = Number(e.key);
+      if (num >= 1 && num <= 8) {
+        e.preventDefault();
+        triggerNoteAt(num - 1);
+      }
+    });
+  }
+
+  stopPianicaGuide();
 
   if (songsList) {
     songsList.innerHTML = '';
@@ -212,15 +305,20 @@ function renderArtsMusicTab() {
       card.innerHTML = `
         <div class="art-song-title">${song.title}</div>
         <div class="art-song-notes">${song.labels}</div>
-        <button type="button" class="tool-chip tool-chip-listen" style="margin-top:8px;">▶️ Nghe đàn Pianica</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" class="tool-chip tool-chip-listen art-play-song-btn">▶️ Nghe đàn</button>
+          <button type="button" class="tool-chip art-guide-song-btn" style="background:#fef3c7; border-color:#f59e0b; color:#b45309;">🌟 Tập đánh theo đèn</button>
+        </div>
       `;
-      const playBtn = card.querySelector('button');
+      const playBtn = card.querySelector('.art-play-song-btn');
+      const guideBtn = card.querySelector('.art-guide-song-btn');
       playBtn.onclick = () => {
         if (artSongActiveBtn === playBtn) {
           stopArtsSongPlayback();
           return;
         }
         stopArtsSongPlayback();
+        stopPianicaGuide();
         artSongActiveBtn = playBtn;
         playBtn.classList.add('playing');
         playBtn.innerText = '⏹️ Dừng đàn';
@@ -245,6 +343,14 @@ function renderArtsMusicTab() {
         }, song.notes.length * 340 + 350);
         artSongTimers.push(endTid);
         addArtsScore(3);
+      };
+      guideBtn.onclick = () => {
+        stopArtsSongPlayback();
+        window.soundMgr.playClick();
+        const playable = song.notes.filter(ni => ni >= 0 && PIANICA_NOTES[ni]);
+        pianicaGuideState = { song, playable, pos: 0 };
+        syncPianicaGuideHighlight();
+        keysRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
       songsList.appendChild(card);
     });
@@ -397,10 +503,15 @@ function initArtCanvasOnce() {
     const move = (ev) => {
       if (!drawing || artDrawSticker) return;
       const p = getPt(ev);
-      ctx.lineWidth = artDrawColor === '#ffffff' ? 18 : 7;
+      ctx.lineWidth = artDrawColor === '#ffffff' ? Math.max(16, artBrushSize * 2) : artBrushSize;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = artDrawColor;
+      if (artRainbowMode && artDrawColor !== '#ffffff') {
+        artRainbowHue = (artRainbowHue + 6) % 360;
+        ctx.strokeStyle = `hsl(${artRainbowHue}, 92%, 52%)`;
+      } else {
+        ctx.strokeStyle = artDrawColor;
+      }
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
     };
@@ -414,9 +525,102 @@ function initArtCanvasOnce() {
     cv.addEventListener('touchend', stop);
     cv.addEventListener('touchcancel', stop);
 
+    const drawColoringTemplate = (tplId) => {
+      pushUndo();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      artHasDrawnInk = false;
+      ctx.save();
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (tplId === 'dino') {
+        // Cute T-Rex coloring outline
+        ctx.beginPath();
+        ctx.ellipse(240, 175, 65, 48, 0, 0, Math.PI * 2);
+        ctx.moveTo(182, 185); ctx.quadraticCurveTo(110, 210, 118, 160); ctx.quadraticCurveTo(155, 168, 178, 155);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(312, 95, 42, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(325, 85, 5, 0, Math.PI * 2); ctx.fillStyle = '#334155'; ctx.fill();
+        ctx.beginPath(); ctx.arc(218, 226, 12, 0, Math.PI); ctx.moveTo(270, 224); ctx.arc(270, 226, 12, 0, Math.PI); ctx.stroke();
+        ctx.strokeRect(212, 218, 18, 36); ctx.strokeRect(262, 218, 18, 36);
+        // Back spikes
+        [[198,134],[224,126],[252,126],[274,116]].forEach(([sx,sy]) => {
+          ctx.beginPath(); ctx.moveTo(sx-8, sy); ctx.lineTo(sx, sy-18); ctx.lineTo(sx+10, sy); ctx.stroke();
+        });
+      } else if (tplId === 'shinkansen') {
+        ctx.beginPath();
+        ctx.moveTo(90, 185); ctx.lineTo(340, 185); ctx.quadraticCurveTo(445, 185, 445, 160);
+        ctx.quadraticCurveTo(405, 120, 325, 120); ctx.lineTo(90, 120); ctx.closePath(); ctx.stroke();
+        [120, 170, 220, 270].forEach(wx => ctx.strokeRect(wx, 134, 34, 22));
+        ctx.beginPath(); ctx.moveTo(90, 164); ctx.lineTo(436, 164); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(45, 200); ctx.lineTo(475, 200); ctx.stroke();
+      } else if (tplId === 'sakura') {
+        for (let i = 0; i < 5; i++) {
+          const ang = (i * Math.PI * 2) / 5 - Math.PI / 2;
+          ctx.save();
+          ctx.translate(260 + Math.cos(ang) * 46, 136 + Math.sin(ang) * 46);
+          ctx.rotate(ang);
+          ctx.beginPath(); ctx.ellipse(0, 0, 34, 22, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(260, 136, 18, 0, Math.PI * 2); ctx.stroke();
+      } else if (tplId === 'house') {
+        ctx.strokeRect(175, 140, 170, 105);
+        ctx.beginPath(); ctx.moveTo(155, 140); ctx.lineTo(260, 68); ctx.lineTo(365, 140); ctx.closePath(); ctx.stroke();
+        ctx.strokeRect(240, 182, 42, 63);
+        ctx.strokeRect(194, 162, 32, 32);
+        ctx.beginPath(); ctx.arc(415, 76, 26, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    };
+
+    if (!document.getElementById('artTemplateBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'artTemplateBar';
+      bar.className = 'art-template-bar';
+      bar.innerHTML = `
+        <span style="font-size:12px; font-weight:800; color:#6b21a8;">🖼️ Tô mẫu:</span>
+        <button type="button" class="tool-chip art-tpl-btn" data-tpl="dino">🦖 Khủng long</button>
+        <button type="button" class="tool-chip art-tpl-btn" data-tpl="shinkansen">🚅 Shinkansen</button>
+        <button type="button" class="tool-chip art-tpl-btn" data-tpl="sakura">🌸 Hoa Anh Đào</button>
+        <button type="button" class="tool-chip art-tpl-btn" data-tpl="house">🏠 Ngôi nhà</button>
+        <button type="button" class="tool-chip" id="btnArtRainbow">🌈 Bút cầu vồng</button>
+        <button type="button" class="tool-chip art-size-btn active-filter" data-sz="7">✏️ Vừa</button>
+        <button type="button" class="tool-chip art-size-btn" data-sz="14">🖌️ To</button>
+      `;
+      cv.parentElement.insertBefore(bar, cv);
+      bar.querySelectorAll('.art-tpl-btn').forEach(tb => {
+        tb.onclick = () => {
+          window.soundMgr.playPop();
+          drawColoringTemplate(tb.dataset.tpl);
+          if (typeof showToast === 'function') showToast('🎨 Đã vẽ khung tranh mẫu! Bảo Long tô màu thật đẹp nhé!');
+        };
+      });
+      const rBtn = document.getElementById('btnArtRainbow');
+      if (rBtn) rBtn.onclick = () => {
+        artDrawSticker = null;
+        artRainbowMode = !artRainbowMode;
+        if (artRainbowMode && artDrawColor === '#ffffff') artDrawColor = '#e11d48';
+        rBtn.classList.toggle('active-filter', artRainbowMode);
+        window.soundMgr.playPop();
+      };
+      bar.querySelectorAll('.art-size-btn').forEach(sb => {
+        sb.onclick = () => {
+          artBrushSize = Number(sb.dataset.sz) || 7;
+          bar.querySelectorAll('.art-size-btn').forEach(x => x.classList.remove('active-filter'));
+          sb.classList.add('active-filter');
+          window.soundMgr.playClick();
+        };
+      });
+    }
+
     document.querySelectorAll('.art-color-dot').forEach(dot => {
       dot.onclick = () => {
         artDrawSticker = null;
+        artRainbowMode = false;
+        document.getElementById('btnArtRainbow')?.classList.remove('active-filter');
         document.querySelectorAll('.art-sticker-btn.active-filter, #btnArtEraser.active-filter').forEach(b => b.classList.remove('active-filter'));
         document.querySelectorAll('.art-color-dot').forEach(d => d.classList.remove('active-dot'));
         dot.classList.add('active-dot');
@@ -531,9 +735,75 @@ function initArtCanvasOnce() {
   }
 }
 
+const PE_EXERCISES = [
+  { name: 'Vươn vai hít thở sâu', emoji: '🙆', tip: 'Hai tay giơ cao lên trời, hít thật sâu bằng mũi!' },
+  { name: 'Nhảy bật tại chỗ nhẹ', emoji: '🦘', tip: 'Bật bằng mũi bàn chân thật êm 15 giây!' },
+  { name: 'Giữ thăng bằng chim hạc', emoji: '🦩', tip: 'Đứng 1 chân, dang hai tay giữ thăng bằng siêu đỉnh!' },
+  { name: 'Xoay khớp cổ tay & vai', emoji: '🤸', tip: 'Xoay tròn nhẹ nhàng hai vai và cổ tay dẻo dai!' }
+];
+
 function renderArtsPeTab() {
   const grid = document.getElementById('artsPeGrid');
   if (!grid) return;
+  stopPeCoachTimer();
+
+  let coachBox = document.getElementById('peCoachBox');
+  if (!coachBox) {
+    coachBox = document.createElement('div');
+    coachBox.id = 'peCoachBox';
+    coachBox.className = 'pe-coach-box';
+    grid.parentElement.insertBefore(coachBox, grid);
+  }
+  const drawCoach = () => {
+    const ex = PE_EXERCISES[peCoachIdx % PE_EXERCISES.length];
+    coachBox.innerHTML = `
+      <div class="pe-coach-left">
+        <div class="pe-coach-avatar ${peTimerId ? 'is-active' : ''}">${ex.emoji}</div>
+        <div>
+          <div style="font-size:15px; font-weight:900; color:#c2410c;">⏱️ Huấn Luyện Viên Thể Dục (15 giây): ${ex.name}</div>
+          <div style="font-size:13px; font-weight:700; color:#475569; margin-top:2px;">${ex.tip}</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="pe-timer-badge" id="peTimerBadge">${peTimerId ? `⏳ ${peCoachSeconds}s` : '15s'}</span>
+        <button type="button" class="challenge-btn" id="btnPeCoachToggle" style="padding:7px 14px; font-size:13px;">${peTimerId ? '⏹️ Dừng' : '🏃 Bắt đầu tập 15s!'}</button>
+        <button type="button" class="tool-chip" id="btnPeCoachNext">🔄 Đổi động tác</button>
+      </div>
+    `;
+    document.getElementById('btnPeCoachNext')?.addEventListener('click', () => {
+      stopPeCoachTimer();
+      peCoachIdx = (peCoachIdx + 1) % PE_EXERCISES.length;
+      window.soundMgr.playPop();
+      drawCoach();
+    });
+    document.getElementById('btnPeCoachToggle')?.addEventListener('click', () => {
+      if (peTimerId) {
+        stopPeCoachTimer();
+        drawCoach();
+        return;
+      }
+      peCoachSeconds = 15;
+      window.soundMgr.playToneFreq(780, 'triangle', 0.2, 0, 0.25);
+      drawCoach();
+      peTimerId = setInterval(() => {
+        peCoachSeconds--;
+        const bEl = document.getElementById('peTimerBadge');
+        if (bEl) bEl.innerText = `⏳ ${peCoachSeconds}s`;
+        if (peCoachSeconds > 0 && peCoachSeconds <= 3) {
+          window.soundMgr.playToneFreq(660, 'sine', 0.1, 0, 0.18);
+        }
+        if (peCoachSeconds <= 0) {
+          stopPeCoachTimer();
+          window.soundMgr.playCorrect();
+          if (typeof fireConfetti === 'function') fireConfetti();
+          addArtsScore(5);
+          if (typeof showToast === 'function') showToast(`💪 Hoan hô Bảo Long hoàn thành "${ex.name}" (+5 điểm Vận động)!`);
+          drawCoach();
+        }
+      }, 1000);
+    });
+  };
+  drawCoach();
   grid.innerHTML = '';
   ART_PE_CARDS.forEach(c => {
     const card = document.createElement('div');
@@ -554,7 +824,7 @@ function renderArtsPeTab() {
 }
 
 function initArtsQuizGame() {
-  artsQuizList = [...ARTS_QUIZ_DATA].sort(() => Math.random() - 0.5);
+  artsQuizList = shuffleArray(ARTS_QUIZ_DATA);
   artsQuizIdx = 0;
   artsQuizScore = 0;
   document.getElementById('artsQuizPlayStage').style.display = 'block';
@@ -589,7 +859,7 @@ function loadArtsQuizQuestion() {
   const qBoxEl = document.querySelector('#artsQuizPlayStage .quiz-question-box');
   const tour = [{ key: q.id, fallbackText: q.q, el: qBoxEl, pauseAfterMs: 180 }];
 
-  const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+  const shuffled = shuffleArray(q.opts);
   shuffled.forEach(opt => {
     const card = document.createElement('div');
     card.className = 'quiz-option-card';

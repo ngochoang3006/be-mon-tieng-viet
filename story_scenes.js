@@ -36,6 +36,12 @@
     rainbow_meadow: { sky: ['#38bdf8', '#bae6fd', '#fef9c3'], ground: '#22c55e', rainbow: true, sun: true },
     shinkansen_fuji:{ sky: ['#0ea5e9', '#bae6fd', '#fff1f2'], ground: '#64748b', fuji: true, rail: true },
     lotus_pond:     { sky: ['#7dd3fc', '#cffafe', '#fef9c3'], ground: '#0d9488', water: true }
+,
+    undersea:      { sky: ['#0284c7', '#0369a1'], ground: '#0ea5e9', oceanWaves: true },
+    night_roof:    { sky: ['#1e1b4b', '#312e81'], ground: '#1e293b', stars: true, cabin: true },
+    dojo_room:     { sky: ['#fef3c7', '#fde68a'], ground: '#d97706', room: true },
+    spring_meadow: { sky: ['#7dd3fc', '#e0f2fe'], ground: '#4ade80', mtns: true, sun: true, trees: true },
+    picnic_park:   { sky: ['#38bdf8', '#bae6fd'], ground: '#86efac', hill: '#4ade80', sun: true, trees: true },
   };
 
   function rr(ctx, x, y, w, h, r) {
@@ -390,6 +396,41 @@
     ctx.fill();
 
     // Custom distinct silhouettes per species
+    if (kind === 'turtle') {
+      const bobSwim = pose === 'swim' ? Math.sin(t * 5) * 8 : 0;
+      ctx.translate(0, bobSwim);
+      // Shell
+      ctx.fillStyle = '#15803d';
+      ctx.strokeStyle = '#064e3b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 28, 18, 0, Math.PI, Math.PI * 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Belly rim
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(-26, 2, 52, 6);
+      // Head
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath();
+      ctx.arc(30, -2, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(33, -4, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Flippers
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath();
+      ctx.ellipse(-12, 14, 9, 5, 0.3, 0, Math.PI * 2);
+      ctx.ellipse(14, 14, 9, 5, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
     if (kind === 'crab') {
       // Legs
       ctx.strokeStyle = '#dc2626';
@@ -542,6 +583,7 @@
 
     const palette = {
       dog:         { body: '#d97706', ear: '#92400e', belly: '#fef3c7' },
+      bear:        { body: '#92400e', ear: '#78350f', belly: '#fde68a' },
       elf_old:     { body: '#f59e0b', ear: '#b45309', belly: '#ffffff' },
       cat:         { body: '#f472b6', ear: '#db2777', belly: '#fdf2f8', pointy: true },
       mouse:       { body: '#94a3b8', ear: '#cbd5e1', belly: '#f8fafc', bigEars: true },
@@ -1070,6 +1112,212 @@
       ctx.font = 'bold 28px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(emoji, 0, -52 + Math.abs(Math.sin(t * 4)) * -20);
+    } else if (kind === 'seed_sack') {
+      ctx.fillStyle = '#b45309';
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 3;
+      rr(ctx, -28, -32, 56, 60, 18);
+      ctx.fill(); ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        const sy = ((t * 60 + i * 22) % 80);
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(-18 - i * 16, 26 + sy * 0.4, 5, 7, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (kind === 'dragon_palace') {
+      ctx.fillStyle = '#fce7f3';
+      ctx.strokeStyle = '#db2777';
+      ctx.lineWidth = 3;
+      rr(ctx, -70, -10, 140, 82, 8);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(-88, -8); ctx.lineTo(0, -56); ctx.lineTo(88, -8); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#f59e0b';
+      rr(ctx, -20, 26, 40, 46, 6);
+      ctx.fill();
+      for (let b = 0; b < 5; b++) {
+        const by = -60 - ((t * 45 + b * 24) % 90);
+        ctx.strokeStyle = 'rgba(224,242,254,0.85)';
+        ctx.beginPath();
+        ctx.arc(-60 + b * 30, by, 6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (kind === 'jizo_row') {
+      [-90, 0, 90].forEach(jx => {
+        ctx.fillStyle = '#94a3b8';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(jx, 18, 22, 26, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.arc(jx, -16, 16, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        if (extra === 'hats') {
+          ctx.fillStyle = '#fde047';
+          ctx.strokeStyle = '#b45309';
+          ctx.beginPath();
+          ctx.moveTo(jx - 28, -20); ctx.lineTo(jx, -42); ctx.lineTo(jx + 28, -20); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        }
+      });
+    } else if (kind === 'moon_face') {
+      const pulse = 1 + Math.sin(t * 2) * 0.04;
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = '#facc15';
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 56, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#713f12';
+      ctx.beginPath();
+      ctx.arc(-18, -10, 5, 0, Math.PI * 2);
+      ctx.arc(18, -10, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#713f12';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 6, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      if (extra === 'cloud_hide') {
+        const cx = Math.sin(t * 2) * 14;
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.arc(cx - 28, 6, 32, 0, Math.PI * 2);
+        ctx.arc(cx + 12, -2, 38, 0, Math.PI * 2);
+        ctx.arc(cx + 48, 8, 28, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (kind === 'sea_hiders') {
+      const wave = Math.sin(t * 3) * 8;
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.strokeStyle = '#bae6fd';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(-80 + wave, -10, 34, 16, -0.2, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#eab308';
+      ctx.beginPath();
+      ctx.ellipse(10, 30, 42, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.arc(100, 0 + wave * 0.5, 24, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (kind === 'caterpillar_life') {
+      if (extra === 'cocoon') {
+        const sw = Math.sin(t * 3) * 0.08;
+        ctx.rotate(sw);
+        ctx.fillStyle = '#22c55e';
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 22, 42, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else if (extra === 'butterfly') {
+        const fl = 0.75 + Math.abs(Math.sin(t * 8)) * 0.35;
+        ctx.translate(0, Math.sin(t * 3) * 18);
+        ctx.scale(fl, 1);
+        ['#f43f5e', '#facc15'].forEach((col, i) => {
+          const s = i === 0 ? -1 : 1;
+          ctx.fillStyle = '#fb7185';
+          ctx.beginPath();
+          ctx.ellipse(s * 26, -12, 26, 18, s * 0.3, 0, Math.PI * 2);
+          ctx.ellipse(s * 20, 14, 18, 14, -s * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#1e293b';
+        rr(ctx, -4, -22, 8, 44, 4);
+        ctx.fill();
+      } else {
+        for (let i = 0; i < 4; i++) {
+          const yy = Math.sin(t * 6 + i) * 4;
+          ctx.fillStyle = i % 2 === 0 ? '#22c55e' : '#4ade80';
+          ctx.beginPath();
+          ctx.arc(-42 + i * 24, yy, 14, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(34, -4, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (kind === 'bento_box') {
+      ctx.fillStyle = '#78350f';
+      rr(ctx, -95, -58, 190, 116, 16);
+      ctx.fill();
+      ctx.fillStyle = '#fef3c7';
+      rr(ctx, -84, -47, 168, 94, 10);
+      ctx.fill();
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🍙', -42, -16);
+      ctx.fillText('🍙', -42, 20);
+      ctx.fillText('🍤', 24, -14);
+      ctx.fillText('🥦🍅', 34, 20);
+    } else if (kind === 'sumo_stage') {
+      ctx.fillStyle = '#eab308';
+      ctx.strokeStyle = '#854d0e';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.ellipse(0, 18, 145, 42, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      if (extra === 'mochi') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(-22, -6, 18, 10, 0, 0, Math.PI * 2);
+        ctx.ellipse(22, -4, 18, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (kind === 'dandelion_life') {
+      if (extra === 'rest') {
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 34);
+        ctx.quadraticCurveTo(22, 32, 48, 22);
+        ctx.stroke();
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.arc(48, 22, 12, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (extra === 'fluff') {
+        ctx.strokeStyle = '#15803d';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(0, 38); ctx.lineTo(0, -45);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        ctx.arc(0, -45, 32, 0, Math.PI * 2);
+        ctx.fill();
+        for (let f = 0; f < 4; f++) {
+          const fx = ((t * 75 + f * 48) % 180) + 18;
+          const fy = -55 - Math.sin(t * 3 + f) * 18;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(fx, fy, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        [-45, 0, 45].forEach(dx => {
+          ctx.strokeStyle = '#15803d';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(dx, 34); ctx.lineTo(dx, -10);
+          ctx.stroke();
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(dx, -16, 18, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
     } else if (kind === 'emoji_big') {
       const pulse = 1 + Math.sin(t * 4) * 0.08;
       ctx.scale(pulse, pulse);
@@ -1131,7 +1379,7 @@
       { env: 'cabin_night', props: [['spinning_wheel', 430, 275]], actors: [['person', 330, 275, 0.98, '#fde68a', '#94a3b8', '#db2777', false, 'Kii-kara-kara!', 'idle'], ['animal', 'tanuki', 560, 295, 0.9, 'jump']] },
       { env: 'morning_sad', props: [['beams_rope', 420, 290]], actors: [['animal', 'tanuki', 420, 215, 0.92, 'idle'], ['person', 220, 280, 1, '#fde68a', '#475569', '#78350f', true, 'Bắt được chú rồi!', 'sad']] },
       { env: 'forest_path', props: [['emoji_big', 220, 250, '✂️✨']], actors: [['person', 210, 280, 0.95, '#fde68a', '#94a3b8', '#db2777', false, 'Chạy về rừng mau!', 'idle'], ['animal', 'tanuki', 540, 290, 0.95, 'run']] },
-      { env: 'cabin_sick', props: [['sick_bed', 490, 275], ['emoji_big', 490, 175, '🤒']], actors: [['person', 290, 280, 0.95, '#fde68a', '#475569', '#78350f', true, 'Trời đông lạnh quá!', 'sad']] },
+      { env: 'winter_snow', props: [['emoji_big', 520, 165, '❄️🏘️']], actors: [['person', 260, 285, 0.96, '#fde68a', '#475569', '#78350f', true, 'Xuống làng tránh rét ❄️', 'idle'], ['person', 360, 288, 0.94, '#fde68a', '#94a3b8', '#db2777', false, null, 'idle']] },
       { env: 'cabin_night', props: [['spinning_wheel', 470, 275]], actors: [['animal', 'tanuki', 350, 285, 1.05, 'run']] },
       { env: 'kitchen_home', props: [['silk_mountain', 535, 295], ['spinning_wheel', 670, 290]], actors: [['person', 210, 280, 0.98, '#fde68a', '#475569', '#78350f', true, 'Cả núi cuộn tơ mượt! 💖', 'jump'], ['person', 310, 280, 0.95, '#fde68a', '#94a3b8', '#db2777', false, null, 'jump']] }
     ],
@@ -1204,6 +1452,86 @@
       { env: 'kitchen_home', props: [['emoji_big', 450, 270, '🌰🐝🪨']], actors: [['animal', 'crab', 210, 295, 0.95, 'idle']] },
       { env: 'kitchen_home', props: [['emoji_big', 380, 210, '💥🌰🐝🪨']], actors: [['animal', 'monkey', 540, 280, 1.05, 'jump']] },
       { env: 'rainbow_meadow', props: [['emoji_big', 430, 175, '🍊🤝🍊']], actors: [['animal', 'monkey', 310, 285, 1, 'idle'], ['animal', 'crab', 490, 295, 1, 'jump']] }
+    ],
+    ja_story_11: [
+      { env: 'forest_path', props: [['seed_sack', 490, 285]], actors: [['animal', 'bear', 280, 295, 1.08, 'idle']] },
+      { env: 'forest_path', props: [['seed_sack', 480, 280], ['emoji_big', 480, 175, '🌱✨']], actors: [['animal', 'bear', 270, 295, 1.05, 'jump']] },
+      { env: 'forest_path', props: [['seed_sack', 330, 285], ['seed_drop', 250, 290]], actors: [['animal', 'bear', 350, 295, 1.05, 'run']] },
+      { env: 'winter_snow', props: [['emoji_big', 230, 145, '❄️💤']], actors: [['animal', 'bear', 420, 305, 1.0, 'sleep']] },
+      { env: 'spring_meadow', props: [['flowers_row', 440, 302]], actors: [['animal', 'bear', 240, 295, 1.05, 'jump']] },
+      { env: 'spring_meadow', props: [['flowers_row', 430, 302]], actors: [['animal', 'bear', 240, 295, 1.05, 'jump'], ['animal', 'mouse', 580, 305, 0.95, 'jump']] }
+    ],
+    ja_story_12: [
+      { env: 'sunny_sea_city', props: [], actors: [['person', 250, 280, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Urashima Taro', 'idle'], ['animal', 'turtle', 480, 305, 1.05, 'idle']] },
+      { env: 'storm_sea', props: [], actors: [['animal', 'turtle', 420, 295, 1.25, 'swim'], ['person', 420, 240, 0.92, '#fef3c7', '#0f172a', '#0284c7', false, 'Xuống biển thôi!', 'jump']] },
+      { env: 'undersea', props: [['dragon_palace', 520, 248]], actors: [['person', 230, 280, 0.96, '#fef3c7', '#0f172a', '#0284c7', false, 'Thủy Cung đẹp quá!', 'jump']] },
+      { env: 'undersea', props: [['dragon_palace', 470, 250], ['emoji_big', 250, 165, '🎶🐠']], actors: [['person', 220, 285, 0.95, '#fef3c7', '#0f172a', '#0284c7', false, 'Ca múa thật vui!', 'jump'], ['animal', 'turtle', 610, 295, 1.0, 'swim']] },
+      { env: 'undersea', props: [['gold_chest', 490, 290]], actors: [['person', 280, 280, 0.98, '#fef3c7', '#0f172a', '#0284c7', false, 'Hộp Tamatebako', 'idle']] },
+      { env: 'sunny_sea_city', props: [['gold_chest', 500, 290]], actors: [['person', 270, 280, 0.98, '#fef3c7', '#0f172a', '#0284c7', false, 'Đừng mở nhé!', 'bow']] }
+    ],
+    ja_story_13: [
+      { env: 'winter_snow', props: [['emoji_big', 490, 265, '👒']], actors: [['person', 280, 280, 1.0, '#fde68a', '#e2e8f0', '#78350f', true, 'Bán nón lá đây...', 'idle']] },
+      { env: 'winter_snow', props: [['emoji_big', 210, 150, '❄️']], actors: [['person', 340, 282, 1.0, '#fde68a', '#e2e8f0', '#78350f', true, 'Tuyết rơi nhiều quá!', 'sad']] },
+      { env: 'winter_snow', props: [['jizo_row', 510, 285]], actors: [['person', 190, 282, 0.95, '#fde68a', '#e2e8f0', '#78350f', true, 'Các tượng lạnh quá!', 'sad']] },
+      { env: 'winter_snow', props: [['jizo_row', 510, 285, 'hats']], actors: [['person', 190, 282, 0.95, '#fde68a', '#e2e8f0', '#78350f', true, 'Đội nón ấm nhé!', 'bow']] },
+      { env: 'cabin_night', props: [['mochi_mortar', 540, 285], ['emoji_big', 380, 175, '🎶']], actors: [['person', 220, 280, 0.95, '#fde68a', '#e2e8f0', '#78350f', true, 'Tiếng hát ngoài cửa!', 'idle'], ['person', 320, 280, 0.92, '#fde68a', '#94a3b8', '#db2777', false, null, 'idle']] },
+      { env: 'kitchen_home', props: [['mochi_mortar', 530, 285], ['emoji_big', 380, 170, '🍡✨']], actors: [['person', 215, 280, 1.0, '#fde68a', '#e2e8f0', '#78350f', true, 'Cảm ơn tượng Jizo!', 'jump'], ['person', 320, 280, 0.95, '#fde68a', '#94a3b8', '#db2777', false, null, 'jump']] }
+    ],
+    ja_story_14: [
+      { env: 'night_roof', props: [], actors: [['animal', 'cat', 220, 300, 0.95, 'sleep']] },
+      { env: 'night_roof', props: [['emoji_big', 500, 155, '✨']], actors: [['animal', 'cat', 220, 300, 0.95, 'idle']] },
+      { env: 'night_roof', props: [['moon_face', 440, 145]], actors: [['animal', 'cat', 220, 300, 0.95, 'jump']] },
+      { env: 'night_roof', props: [['moon_face', 440, 145, 'cloud_hide']], actors: [['animal', 'cat', 220, 300, 0.95, 'idle']] },
+      { env: 'night_roof', props: [['moon_face', 440, 145]], actors: [['animal', 'cat', 220, 300, 0.95, 'idle']] },
+      { env: 'night_roof', props: [['moon_face', 440, 145]], actors: [['animal', 'cat', 220, 300, 0.95, 'jump'], ['animal', 'bird', 590, 240, 0.9, 'idle']] }
+    ],
+    ja_story_15: [
+      { env: 'undersea', props: [['sea_hiders', 420, 265]], actors: [] },
+      { env: 'undersea', props: [['emoji_big', 350, 255, '🦐'], ['emoji_big', 500, 225, '🫧']], actors: [] },
+      { env: 'undersea', props: [['sea_hiders', 420, 265], ['emoji_big', 240, 235, '🦐']], actors: [] },
+      { env: 'undersea', props: [['emoji_big', 420, 275, '🐟'], ['soil_patch', 420, 305]], actors: [] },
+      { env: 'undersea', props: [['emoji_big', 420, 250, '🐙'], ['lotus', 240, 280]], actors: [] },
+      { env: 'undersea', props: [['sea_hiders', 420, 265]], actors: [] }
+    ],
+    ja_story_16: [
+      { env: 'spring_meadow', props: [['caterpillar_life', 420, 285, 'eat']], actors: [] },
+      { env: 'spring_meadow', props: [['caterpillar_life', 380, 285, 'eat'], ['emoji_big', 540, 255, '🌿']], actors: [] },
+      { env: 'spring_meadow', props: [['caterpillar_life', 420, 235, 'cocoon']], actors: [] },
+      { env: 'cabin_night', props: [['caterpillar_life', 420, 235, 'cocoon']], actors: [] },
+      { env: 'spring_meadow', props: [['caterpillar_life', 420, 220, 'butterfly'], ['emoji_big', 540, 165, '✨']], actors: [] },
+      { env: 'spring_meadow', props: [['caterpillar_life', 420, 195, 'butterfly'], ['flowers_row', 420, 310]], actors: [] }
+    ],
+    ja_story_17: [
+      { env: 'picnic_park', props: [['bento_box', 515, 285]], actors: [['person', 240, 280, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Hộp cơm Bento!', 'jump']] },
+      { env: 'picnic_park', props: [['bento_box', 515, 285]], actors: [['person', 240, 280, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, '2 nắm cơm trắng!', 'idle']] },
+      { env: 'picnic_park', props: [['bento_box', 515, 285]], actors: [['person', 240, 280, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Tôm & cà chua!', 'idle']] },
+      { env: 'picnic_park', props: [['bento_box', 515, 285]], actors: [['person', 240, 280, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Rừng súp lơ xanh!', 'idle']] },
+      { env: 'picnic_park', props: [['bento_box', 545, 285]], actors: [['person', 220, 280, 0.96, '#fef3c7', '#0f172a', '#0284c7', false, 'Itadakimasu!', 'bow'], ['person', 330, 280, 0.96, '#fef3c7', '#78350f', '#ec4899', false, null, 'bow']] },
+      { env: 'picnic_park', props: [['bento_box', 515, 285]], actors: [['person', 240, 280, 1.0, '#fef3c7', '#0f172a', '#0284c7', false, 'Gochisousama!', 'jump']] }
+    ],
+    ja_story_18: [
+      { env: 'dojo_room', props: [['sumo_stage', 420, 305]], actors: [['animal', 'mouse', 320, 290, 0.85, 'idle'], ['animal', 'mouse', 520, 282, 1.25, 'idle']] },
+      { env: 'dojo_room', props: [['sumo_stage', 420, 305]], actors: [['animal', 'mouse', 270, 290, 0.85, 'run'], ['animal', 'mouse', 470, 282, 1.25, 'jump']] },
+      { env: 'kitchen_home', props: [['mochi_mortar', 450, 288]], actors: [['person', 210, 280, 0.96, '#fde68a', '#e2e8f0', '#78350f', true, 'Ăn bánh mochi nhé!', 'idle'], ['animal', 'mouse', 550, 300, 0.95, 'jump']] },
+      { env: 'kitchen_home', props: [['sumo_stage', 420, 305, 'mochi']], actors: [['animal', 'mouse', 420, 290, 1.15, 'jump']] },
+      { env: 'dojo_room', props: [['sumo_stage', 420, 305]], actors: [['animal', 'mouse', 380, 285, 1.1, 'jump'], ['animal', 'mouse', 580, 292, 1.1, 'idle']] },
+      { env: 'kitchen_home', props: [['gold_chest', 320, 290]], actors: [['person', 200, 280, 0.96, '#fde68a', '#e2e8f0', '#78350f', true, 'Cảm ơn 2 chú chuột!', 'jump'], ['animal', 'mouse', 440, 300, 0.95, 'idle'], ['animal', 'mouse', 540, 300, 1.0, 'idle']] }
+    ],
+    ja_story_19: [
+      { env: 'shinkansen_fuji', props: [['shinkansen', 420, 282]], actors: [['person', 190, 282, 0.95, '#fef3c7', '#0f172a', '#10b981', false, 'Tàu Hayabusa kìa!', 'jump']] },
+      { env: 'shinkansen_fuji', props: [['shinkansen', 420, 282]], actors: [['person', 190, 282, 0.95, '#fef3c7', '#0f172a', '#10b981', false, 'Mũi dài thật ngầu!', 'idle']] },
+      { env: 'city_road', props: [['shinkansen', 420, 282], ['emoji_big', 200, 160, '🤫']], actors: [] },
+      { env: 'spring_meadow', props: [['shinkansen', 420, 282]], actors: [] },
+      { env: 'city_road', props: [['shinkansen', 515, 282]], actors: [['person', 195, 282, 0.95, '#fef3c7', '#0f172a', '#10b981', false, 'Đúng giờ thật!', 'idle'], ['person', 290, 282, 0.95, '#fef3c7', '#78350f', '#ec4899', false, null, 'jump']] },
+      { env: 'shinkansen_fuji', props: [['shinkansen', 470, 282]], actors: [['person', 205, 280, 1.0, '#fef3c7', '#0f172a', '#10b981', false, 'Tớ cũng muốn đi!', 'jump']] }
+    ],
+    ja_story_20: [
+      { env: 'spring_meadow', props: [['dandelion_life', 420, 288, 'bloom']], actors: [] },
+      { env: 'spring_meadow', props: [['dandelion_life', 420, 288, 'bloom'], ['emoji_big', 560, 165, '☀️']], actors: [] },
+      { env: 'spring_meadow', props: [['dandelion_life', 420, 288, 'rest']], actors: [] },
+      { env: 'spring_meadow', props: [['dandelion_life', 420, 288, 'fluff']], actors: [] },
+      { env: 'spring_meadow', props: [['dandelion_life', 390, 288, 'fluff'], ['emoji_big', 200, 165, '🌬️']], actors: [] },
+      { env: 'spring_meadow', props: [['dandelion_life', 420, 288, 'bloom'], ['soil_patch', 250, 308, 'sprout']], actors: [] }
     ],
     st_vn1: [
       { env: 'garden_morning', props: [['flowers_row', 420, 310]], actors: [] },

@@ -1006,8 +1006,27 @@
     },
 
     async saveVideo(title, fileBlob) {
+      const MAX_SINGLE_BYTES = 150 * 1024 * 1024;
+      const MAX_TOTAL_BYTES = 600 * 1024 * 1024;
+      if (!fileBlob) return { ok: false, error: 'Không có tệp video hợp lệ.' };
+      if ((fileBlob.size || 0) > MAX_SINGLE_BYTES) {
+        return { ok: false, error: `Video dài quá 150 MB (${(fileBlob.size / 1048576).toFixed(0)} MB). Hãy chọn video ngắn hơn nhé!` };
+      }
+      await this.refreshList();
+      const usedBytes = (this.items || []).reduce((acc, x) => acc + (x.size || 0), 0);
+      if (usedBytes + (fileBlob.size || 0) > MAX_TOTAL_BYTES) {
+        return { ok: false, error: 'Kho video đã chạm giới hạn 600 MB. Hãy xóa bớt video cũ trước khi thêm mới!' };
+      }
+      try {
+        if (navigator.storage?.estimate) {
+          const est = await navigator.storage.estimate();
+          if (est?.quota && est.usage !== undefined && (est.quota - est.usage) < (fileBlob.size || 0) + 10 * 1024 * 1024) {
+            return { ok: false, error: 'Bộ nhớ trình duyệt không còn đủ dung lượng trống cho video này!' };
+          }
+        }
+      } catch (e) {}
       const db = await this.openDB();
-      if (!db || !fileBlob) return false;
+      if (!db) return { ok: false, error: 'Trình duyệt không hỗ trợ kho IndexedDB.' };
       const rec = {
         id: `vid_${Date.now()}_${Math.floor(Math.random() * 999)}`,
         title: title || fileBlob.name || 'Video của Bảo Long',
@@ -1020,9 +1039,9 @@
         try {
           const tx = db.transaction('videos', 'readwrite');
           tx.objectStore('videos').put(rec);
-          tx.oncomplete = async () => { await this.refreshList(); resolve(true); };
-          tx.onerror = () => resolve(false);
-        } catch (e) { resolve(false); }
+          tx.oncomplete = async () => { await this.refreshList(); resolve({ ok: true }); };
+          tx.onerror = () => resolve({ ok: false, error: 'Lỗi ghi vào bộ nhớ trình duyệt (có thể hết dung lượng).' });
+        } catch (e) { resolve({ ok: false, error: 'Không thể lưu video vào IndexedDB.' }); }
       });
     },
 
@@ -1118,7 +1137,7 @@
       stage.innerHTML = `
         <div class="kid-video-stage-head">▶️ ${escHtml(title)} (YouTube An Toàn)</div>
         <div class="kid-yt-frame-wrap">
-          <iframe class="kid-yt-iframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(src)}?rel=0&modestbranding=1" title="${escHtml(title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe class="kid-yt-iframe" referrerpolicy="no-referrer" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(src)}?rel=0&modestbranding=1" title="${escHtml(title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       `;
     }
@@ -1291,12 +1310,13 @@
       if (!file) return;
       const titleInp = document.getElementById('parentVidTitleInput');
       const title = (titleInp?.value || '').trim() || file.name.replace(/\.[^.]+$/, '');
-      const ok = await customVideoStore.saveVideo(title, file);
-      if (ok) {
+      const res = await customVideoStore.saveVideo(title, file);
+      const savedOk = res === true || (res && res.ok);
+      if (savedOk) {
         if (typeof showToast === 'function') showToast(`💾 Đã lưu video offline "${title}"!`);
         renderParentVideoManager();
       } else if (typeof showToast === 'function') {
-        showToast('⚠️ Không thể lưu video vào trình duyệt (có thể file quá lớn).');
+        showToast(`⚠️ ${(res && res.error) || 'Không thể lưu video vào trình duyệt.'}`);
       }
       e.target.value = '';
     });

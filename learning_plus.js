@@ -14,6 +14,9 @@ function escapeHtmlPlus(str) {
     .replace(/'/g, '&#39;');
 }
 const DAILY_ARCADE_STAR_CAP = 25;
+const DAILY_MASTERY_STAR_CAP = 30;
+const OFFLINE_MEDIA_CACHE = 'baolong-media-v1';
+const MULTI_PROFILES_KEY = 'baolong_profiles_v1';
 
 const CUSTOM_VOICE_PRESETS = [
   { key: 'alpha_a', label: 'Chữ A (a)' },
@@ -290,11 +293,16 @@ function normalizePlusStateFields(raw) {
   Object.keys(rawStats).forEach(k => {
     const st = rawStats[k];
     if (!st || typeof st !== 'object') return;
+    const rawWrong = Math.max(0, Math.floor(Number(st.wrong) || 0));
+    const rawLevel = Math.max(0, Math.min(4, Math.floor(Number(st.level) || 0)));
     cleanStats[k] = {
-      level: Math.max(0, Math.min(4, Math.floor(Number(st.level) || 0))),
+      level: rawLevel,
       due: typeof st.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(st.due) ? st.due : getLocalDateKey(0),
       seen: Math.max(0, Math.floor(Number(st.seen) || 0)),
-      wrong: Math.max(0, Math.floor(Number(st.wrong) || 0)),
+      wrong: rawWrong,
+      wrongRecent: Math.max(0, Math.min(10, Math.floor(Number(st.wrongRecent ?? Math.min(3, rawWrong))))),
+      lastWrongDate: typeof st.lastWrongDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(st.lastWrongDate) ? st.lastWrongDate : '',
+      masteryAwarded: typeof st.masteryAwarded === 'boolean' ? st.masteryAwarded : (rawLevel >= 3),
       lastSeen: typeof st.lastSeen === 'string' ? st.lastSeen : getLocalDateKey(0),
       label: typeof st.label === 'string' ? st.label : k,
       mode: typeof st.mode === 'string' ? st.mode : 'vocab',
@@ -314,6 +322,8 @@ function normalizePlusStateFields(raw) {
     cleanDaily[dKey] = {
       starsEarned: Math.max(0, Math.floor(Number(row.starsEarned) || 0)),
       arcadeStars: Math.max(0, Math.floor(Number(row.arcadeStars) || 0)),
+      arcadeCoins: Math.max(0, Math.floor(Number(row.arcadeCoins) || 0)),
+      masteryStars: Math.max(0, Math.floor(Number(row.masteryStars) || 0)),
       newWords: Math.max(0, Math.floor(Number(row.newWords) || 0)),
       reviewed: Math.max(0, Math.floor(Number(row.reviewed) || 0)),
       seconds: Math.max(0, Math.floor(Number(row.seconds) || 0)),
@@ -368,6 +378,8 @@ function ensureTodayLog() {
     explorerState.dailyLog[today] = {
       starsEarned: 0,
       arcadeStars: 0,
+      arcadeCoins: 0,
+      masteryStars: 0,
       newWords: 0,
       reviewed: 0,
       seconds: 0,
@@ -394,7 +406,7 @@ function getWordMetaById(itemId) {
   }
   if (typeof DECODABLE_PHONICS_SENTENCES !== 'undefined') {
     const s = DECODABLE_PHONICS_SENTENCES.find(x => x.id === itemId);
-    if (s) return { label: s.text, ja: s.meaningJa || '', icon: '📖', mode: 'phonics', audioKey: '' };
+    if (s) return { label: s.text, ja: s.meaningJa || '', icon: '📖', mode: 'phonics', audioKey: s.sentenceAudioKey || s.id };
   }
   return null;
 }
@@ -412,6 +424,9 @@ function recordAnswer(itemId, isCorrect, meta = {}) {
     due: today,
     seen: 0,
     wrong: 0,
+    wrongRecent: 0,
+    lastWrongDate: '',
+    masteryAwarded: false,
     lastSeen: today,
     label: meta.label || itemId,
     mode: meta.mode || 'vocab',
@@ -427,6 +442,7 @@ function recordAnswer(itemId, isCorrect, meta = {}) {
 
   if (isCorrect) {
     existing.level = Math.min(4, prevLevel + 1);
+    existing.wrongRecent = existing.level >= 3 ? 0 : Math.max(0, (existing.wrongRecent || 0) - 1);
     const interval = LEITNER_INTERVAL_DAYS[existing.level + 1] || 1;
     existing.due = addDaysToDateKey(today, interval);
     if (!meta.noAutoCoin && meta.mode !== 'arcade' && existing.lastCoinDate !== today && typeof window.awardCoins === 'function') {
@@ -435,6 +451,8 @@ function recordAnswer(itemId, isCorrect, meta = {}) {
     }
   } else {
     existing.wrong += 1;
+    existing.wrongRecent = Math.min(10, (existing.wrongRecent || 0) + 1);
+    existing.lastWrongDate = today;
     existing.level = Math.max(0, prevLevel - 1);
     existing.due = today;
   }
@@ -446,8 +464,13 @@ function recordAnswer(itemId, isCorrect, meta = {}) {
     if (meta.isReview) log.steps.review = true;
   }
 
-  if (isCorrect && prevLevel < 3 && existing.level >= 3 && typeof awardStars === 'function') {
-    awardStars(3, `Ghi nhớ vững "${existing.label}"!`, false, 'mastery');
+  if (isCorrect && !existing.masteryAwarded && existing.level >= 3) {
+    existing.masteryAwarded = true;
+    if (typeof awardStars === 'function') {
+      awardStars(3, `Ghi nhớ vững "${existing.label}"!`, false, 'mastery');
+    } else if (typeof saveProgress === 'function') {
+      saveProgress();
+    }
   } else if (typeof saveProgress === 'function') {
     saveProgress();
   }
@@ -487,6 +510,15 @@ function getDueReviewItems(limit = 6, forceSampleOnly = false) {
     const isDue = !st.due || st.due <= today;
     if (isDue) {
       const m = getWordMetaById(id) || {};
+      const dDue = st.due || today;
+      const overdueDays = Math.max(0, Math.round((new Date(`${today}T00:00:00`) - new Date(`${dDue}T00:00:00`)) / 86400000));
+      let recentW = st.wrongRecent ?? Math.min(3, st.wrong || 0);
+      if (st.lastWrongDate) {
+        const wAge = Math.max(0, Math.round((new Date(`${today}T00:00:00`) - new Date(`${st.lastWrongDate}T00:00:00`)) / 86400000));
+        if (wAge > 10) recentW = Math.floor(recentW / 2);
+      }
+      if ((st.level || 0) >= 3) recentW = 0;
+      const priorityScore = (4 - (st.level || 0)) * 10 + overdueDays * 4 + recentW * 6;
       list.push({
         id,
         label: st.label || m.label || id,
@@ -494,8 +526,9 @@ function getDueReviewItems(limit = 6, forceSampleOnly = false) {
         icon: m.icon || '🌟',
         audioKey: st.audioKey || m.audioKey || '',
         level: st.level || 0,
-        wrong: st.wrong || 0,
-        due: st.due || today
+        wrong: recentW,
+        due: dDue,
+        priorityScore
       });
     }
   });
@@ -517,7 +550,7 @@ function getDueReviewItems(limit = 6, forceSampleOnly = false) {
       if (m) list.push({ id: w.id, label: m.label, ja: m.ja, icon: m.icon, audioKey: m.audioKey, level: 0, wrong: 0, due: today });
     }
   }
-  list.sort((a, b) => (b.wrong - a.wrong) || (a.level - b.level));
+  list.sort((a, b) => ((b.priorityScore ?? (4 - b.level) * 10) - (a.priorityScore ?? (4 - a.level) * 10)) || (a.level - b.level));
   return list.slice(0, limit);
 }
 
@@ -806,6 +839,7 @@ function renderPhonicsDecodableSection(lessonId) {
           <button type="button" class="tool-chip decod-pass-btn" style="background:#dcfce7;border-color:#22c55e;color:#15803d;">✅ Tự đọc đúng</button>
           <button type="button" class="tool-chip decod-fail-btn" style="background:#fef3c7;border-color:#f59e0b;color:#b45309;">🔁 Cần ôn</button>
         ` : `
+          <button type="button" class="tool-chip decod-full-btn">🔊 Đọc cả câu</button>
           <button type="button" class="tool-chip tool-chip-listen decod-karaoke-btn">🎧 Nghe Karaoke từng tiếng</button>
         `}
       </div>
@@ -826,6 +860,12 @@ function renderPhonicsDecodableSection(lessonId) {
           }
         }
       });
+    });
+
+    card.querySelector('.decod-full-btn')?.addEventListener('click', () => {
+      window.soundMgr?.playClick();
+      window.soundMgr?.playAudioFile(s.sentenceAudioKey || s.id, null, s.text);
+      markDailyStep('learn');
     });
 
     card.querySelector('.decod-karaoke-btn')?.addEventListener('click', () => {
@@ -864,14 +904,14 @@ function renderPhonicsDecodableSection(lessonId) {
 
     card.querySelector('.decod-pass-btn')?.addEventListener('click', () => {
       window.soundMgr?.playCorrect();
-      recordAnswer(s.id, true, { label: s.text, mode: 'phonics' });
+      recordAnswer(s.id, true, { label: s.text, mode: 'phonics', audioKey: s.sentenceAudioKey || s.id });
       markDailyStep('learn');
       if (typeof showToast === 'function') showToast(`🌟 Tuyệt vời! Con đã tự đọc câu "${s.text}"!`);
       renderPhonicsDecodableSection(lessonId);
     });
     card.querySelector('.decod-fail-btn')?.addEventListener('click', () => {
       window.soundMgr?.playWrong();
-      recordAnswer(s.id, false, { label: s.text, mode: 'phonics' });
+      recordAnswer(s.id, false, { label: s.text, mode: 'phonics', audioKey: s.sentenceAudioKey || s.id });
       if (typeof showToast === 'function') showToast('🔁 Không sao! Hệ thống đã đưa câu này vào danh sách ôn hôm nay.');
     });
 
@@ -1115,14 +1155,106 @@ function startStudyActivityTimer() {
   }, 30000);
 }
 
+function collectSubjectOfflineUrls(pack) {
+  const gender = window.soundMgr?.gender === 'male' ? 'male' : 'female';
+  const keys = new Set();
+  const imgs = new Set();
+  if (pack === 'vi') {
+    if (typeof ALPHABET_DATA !== 'undefined') ALPHABET_DATA.forEach(a => { keys.add(`alpha_${a.lower}`); keys.add(`word_${a.word.toLowerCase()}`); });
+    if (typeof DIGRAPH_DATA !== 'undefined') DIGRAPH_DATA.forEach(d => { keys.add(`alpha_${d.lower}`); keys.add(`word_${d.word.toLowerCase()}`); });
+    if (typeof TONES_DATA !== 'undefined') TONES_DATA.forEach(t => keys.add(`tone_${t.key}`));
+    if (typeof VOCAB_LESSONS !== 'undefined') VOCAB_LESSONS.forEach(l => l.words.forEach(w => { keys.add(`word_${w.word.toLowerCase()}`); keys.add(`spell_${w.word.toLowerCase()}`); }));
+    if (typeof PHONICS_LESSONS !== 'undefined') PHONICS_LESSONS.forEach(l => l.words.forEach(w => { keys.add(`word_${w.word.toLowerCase()}`); keys.add(`spell_${w.word.toLowerCase()}`); }));
+    if (typeof DECODABLE_PHONICS_SENTENCES !== 'undefined') DECODABLE_PHONICS_SENTENCES.forEach(s => keys.add(s.sentenceAudioKey || s.id));
+    if (typeof VIET_STORIES_DATA !== 'undefined') VIET_STORIES_DATA.forEach(s => { if (s.audioKey) keys.add(s.audioKey); if (s.image) imgs.add(s.image); });
+  } else if (pack === 'stem') {
+    for (let i = 0; i <= 20; i++) keys.add(`math_num_${i}`);
+    for (let i = 0; i <= 100; i++) keys.add(`math_v_${i}`);
+    for (let h = 1; h <= 12; h++) { keys.add(`math_clock_${h}`); keys.add(`math_clock_half_${h}`); }
+    for (let d = 2; d <= 8; d++) keys.add(`math_day_${d}`);
+    if (typeof SCIENCE_TOPICS !== 'undefined') SCIENCE_TOPICS.forEach(t => { if (t.image) imgs.add(t.image); t.cards.forEach(c => keys.add(c.id)); });
+    if (typeof ETHICS_LESSONS_DATA !== 'undefined') ETHICS_LESSONS_DATA.forEach(e => { keys.add(`ethics_${e.id}`); if (e.img) imgs.add(e.img); });
+    if (typeof ETHICS_SITUATIONS_DATA !== 'undefined') ETHICS_SITUATIONS_DATA.forEach(s => { keys.add(s.qAudio); if (s.img) imgs.add(s.img); });
+  } else if (pack === 'ja') {
+    if (typeof JA_HIRAGANA_DATA !== 'undefined') JA_HIRAGANA_DATA.forEach(h => keys.add(`ja_hira_${h.hira}`));
+    if (typeof JA_DAKUON_DATA !== 'undefined') JA_DAKUON_DATA.forEach(h => keys.add(`ja_hira_${h.hira}`));
+    if (typeof JA_KATAKANA_DATA !== 'undefined') JA_KATAKANA_DATA.forEach(k => keys.add(`ja_kata_${k.kata}`));
+    if (typeof JA_KANJI_80_DATA !== 'undefined') JA_KANJI_80_DATA.forEach(kj => { keys.add(kj.id); keys.add(`vi_${kj.id}`); });
+    if (typeof JA_STORIES_DATA !== 'undefined') JA_STORIES_DATA.forEach(st => { if (st.image) imgs.add(st.image); st.jaLines.forEach(l => keys.add(l.key)); });
+  } else if (pack === 'en_fun') {
+    if (typeof EN_ALPHABET_DATA !== 'undefined') EN_ALPHABET_DATA.forEach(a => { keys.add(a.audioKey); keys.add(`en_letter_${a.lower}`); });
+    if (typeof EN_VOCAB_TOPICS !== 'undefined') EN_VOCAB_TOPICS.forEach(t => t.words.forEach(w => { keys.add(w.audioKey); keys.add(`vi_${w.id}`); }));
+    if (typeof DINO_LESSONS !== 'undefined') DINO_LESSONS.forEach(d => { keys.add(d.audioKey); const m = d.icon.match(/src="([^"]+)"/); if (m) imgs.add(m[1]); });
+    if (typeof VEHICLE_LESSONS !== 'undefined') VEHICLE_LESSONS.forEach(v => { keys.add(v.audioKey); const m = v.icon.match(/src="([^"]+)"/); if (m) imgs.add(m[1]); });
+    if (typeof DRAGON_LESSONS !== 'undefined') DRAGON_LESSONS.forEach(dg => { keys.add(dg.audioKey); const m = dg.icon.match(/src="([^"]+)"/); if (m) imgs.add(m[1]); });
+  }
+  const norm = k => window.soundMgr?.normalizeKey ? window.soundMgr.normalizeKey(k) : String(k).normalize('NFC').trim().toLowerCase();
+  const urls = [];
+  keys.forEach(k => { if (k && !String(k).includes(' ')) urls.push(`audio/${gender}/${encodeURIComponent(norm(k))}.mp3`); });
+  imgs.forEach(im => { if (im) urls.push(im); });
+  return Array.from(new Set(urls));
+}
+
+async function precacheOfflinePack(pack, barEl, txtEl) {
+  if (typeof caches === 'undefined') {
+    if (typeof showToast === 'function') showToast('ℹ️ Trình duyệt cần chạy qua HTTPS hoặc localhost/PWA để lưu Cache Offline.');
+    return;
+  }
+  const urls = collectSubjectOfflineUrls(pack);
+  if (!urls.length) return;
+  const cache = await caches.open(OFFLINE_MEDIA_CACHE);
+  let done = 0;
+  let okCount = 0;
+  const batchSize = 6;
+  for (let i = 0; i < urls.length; i += batchSize) {
+    const chunk = urls.slice(i, i + batchSize);
+    await Promise.all(chunk.map(async (u) => {
+      try {
+        const hit = await cache.match(u, { ignoreSearch: true });
+        if (hit) { okCount++; return; }
+        const res = await fetch(u, { credentials: 'same-origin' });
+        if (res && res.ok) {
+          await cache.put(u, res);
+          okCount++;
+        }
+      } catch (e) {}
+      finally { done++; }
+    }));
+    const pct = Math.min(100, Math.round((done / urls.length) * 100));
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (txtEl) txtEl.innerText = `Đang tải học offline: ${done}/${urls.length} tệp (${okCount} sẵn sàng)...`;
+  }
+  if (txtEl) txtEl.innerText = `✅ Đã lưu ${okCount}/${urls.length} tệp học offline cho iPad/máy tính bảng!`;
+  if (typeof showToast === 'function') showToast(`📦 Hoàn tất tải sẵn ${okCount} tệp học offline!`);
+}
+
+function loadMultiProfilesStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(MULTI_PROFILES_KEY) || '{}');
+    if (raw && typeof raw === 'object' && raw.profiles && typeof raw.profiles === 'object') return raw;
+  } catch (e) {}
+  return {
+    activeId: 'baolong',
+    profiles: {
+      baolong: { name: 'Bảo Long', state: null }
+    }
+  };
+}
+
+function saveMultiProfilesStore(store) {
+  try {
+    localStorage.setItem(MULTI_PROFILES_KEY, JSON.stringify(store));
+  } catch (e) {}
+}
+
 function renderParentPlusSection() {
   const host = document.getElementById('parentPlusHost');
   if (!host || typeof explorerState === 'undefined') return;
   const stats = explorerState.wordStats || {};
   const mastered = Object.values(stats).filter(s => (s.level || 0) >= 3).length;
   const weakList = Object.entries(stats)
-    .filter(([, s]) => (s.wrong || 0) > 0)
-    .sort((a, b) => b[1].wrong - a[1].wrong)
+    .filter(([, s]) => (s.wrongRecent ?? s.wrong ?? 0) > 0 || ((s.level || 0) < 3 && (s.wrong || 0) > 0))
+    .sort((a, b) => ((b[1].wrongRecent ?? b[1].wrong ?? 0) - (a[1].wrongRecent ?? a[1].wrong ?? 0)) || (b[1].wrong - a[1].wrong))
     .slice(0, 5);
 
   let daysActive = 0;
@@ -1135,23 +1267,44 @@ function renderParentPlusSection() {
       if ((d.newWords || 0) > 0 || (d.reviewed || 0) > 0 || (d.starsEarned || 0) > 0) daysActive++;
     }
   }
-  const todayArcade = ensureTodayLog()?.arcadeStars || 0;
+  const todayLog = ensureTodayLog();
+  const todayArcade = todayLog?.arcadeStars || 0;
+  const todayMastery = todayLog?.masteryStars || 0;
+  const todayCoins = todayLog?.arcadeCoins || 0;
   const set = explorerState.parentSettings || {};
   const sysDisabled = window.soundMgr ? !window.soundMgr.allowSystemTTS : true;
   const customCount = customVoiceStore.listKeys().length;
 
+  const voicePresetList = [...CUSTOM_VOICE_PRESETS];
+  weakList.forEach(([wid, w]) => {
+    const ak = w.audioKey && !w.audioKey.includes(',') ? w.audioKey : '';
+    if (ak && !voicePresetList.some(p => p.key === ak)) {
+      voicePresetList.unshift({ key: ak, label: `⚠️ Từ hay nhầm: ${w.label}` });
+    }
+  });
+
+  const profStore = loadMultiProfilesStore();
+  if (profStore.profiles[profStore.activeId]) {
+    profStore.profiles[profStore.activeId].state = explorerState;
+  }
+
   host.innerHTML = `
     <div class="parent-analytics-box">
-      <div class="parent-sub-title">📊 Báo cáo tuần gần nhất</div>
+      <div class="parent-sub-title">📊 Báo cáo tuần gần nhất (${escapeHtmlPlus(profStore.profiles[profStore.activeId]?.name || 'Bảo Long')})</div>
       <div class="parent-kpi-row">
         <span>📅 ${daysActive}/7 ngày học</span>
         <span>⏱️ ${Math.round(totalSec / 60)} phút</span>
         <span>🧠 ${mastered} từ nhớ vững (mức ≥3)</span>
-        <span>🏎️ Sao đua xe hôm nay: ${todayArcade}/${set.dailyArcadeCap || DAILY_ARCADE_STAR_CAP}⭐</span>
+        <span>⭐ Ghi nhớ hôm nay: ${todayMastery}/${DAILY_MASTERY_STAR_CAP}⭐</span>
+        <span>🏎️ Đua xe: ${todayArcade}/${set.dailyArcadeCap || DAILY_ARCADE_STAR_CAP}⭐ • ${todayCoins}/120🪙</span>
       </div>
       <div class="parent-weak-list">
-        <strong>Từ hay nhầm cần ôn thêm:</strong>
-        ${weakList.length ? weakList.map(([, w]) => `<span class="weak-pill">${escapeHtmlPlus(w.label)} (${w.wrong} lần)</span>`).join('') : '<span>Chưa có lỗi nào 🎉</span>'}
+        <strong>Từ/âm hay nhầm gần đây (chạm 🎙️ để thu giọng Ba/Mẹ):</strong>
+        ${weakList.length ? weakList.map(([, w]) => {
+          const singleKey = w.audioKey && !w.audioKey.includes(',') ? w.audioKey : '';
+          const recCount = w.wrongRecent ?? w.wrong ?? 0;
+          return `<span class="weak-pill">${escapeHtmlPlus(w.label)} (${recCount} lần)${singleKey ? ` <button type="button" class="tool-chip weak-rec-shortcut" data-rec-key="${escapeHtmlPlus(singleKey)}" style="padding:1px 6px;font-size:11px;margin-left:4px;">🎙️</button>` : ''}</span>`;
+        }).join('') : '<span>Chưa có lỗi nào 🎉</span>'}
       </div>
     </div>
 
@@ -1188,18 +1341,47 @@ function renderParentPlusSection() {
     <div class="parent-voice-box">
       <div class="parent-sub-title">🎙️ Phòng Thu Giọng Ba/Mẹ Cục Bộ (${customCount} bản thu)</div>
       <p style="font-size: 11px; color: #475569; margin: 2px 0 8px 0;">
-        🔒 Bản ghi âm chỉ lưu cục bộ trong trình duyệt thiết bị này và sẽ phát ưu tiên trước giọng mẫu.
+        🔒 Tự động dừng sau <strong>10 giây</strong> • Lưu cục bộ 100% trong máy này &amp; phát ưu tiên trước giọng mẫu.
       </p>
       <div class="parent-voice-row">
         <select id="parentVoiceKeySelect">
-          ${CUSTOM_VOICE_PRESETS.map(p => `<option value="${p.key}">${p.label}${customVoiceStore.hasClip(p.key) ? ' ✓' : ''}</option>`).join('')}
+          ${voicePresetList.map(p => `<option value="${escapeHtmlPlus(p.key)}">${escapeHtmlPlus(p.label)}${customVoiceStore.hasClip(p.key) ? ' ✓' : ''}</option>`).join('')}
         </select>
-        <button type="button" class="tool-chip" id="btnParentRecStart">🎙️ Thu âm</button>
+        <button type="button" class="tool-chip" id="btnParentRecStart">🎙️ Thu âm (10s)</button>
         <button type="button" class="tool-chip" id="btnParentRecPlay">▶️ Nghe</button>
         <button type="button" class="tool-chip" id="btnParentRecDel">✖ Xóa mục</button>
       </div>
       <div style="margin-top: 8px; display: flex; justify-content: flex-end;">
         <button type="button" class="tool-chip parent-reset-btn" id="btnParentClearAllClips">🗑️ Xóa toàn bộ bản ghi âm cá nhân</button>
+      </div>
+    </div>
+
+    <div class="parent-voice-box" style="margin-top: 10px; border-color: #86efac; background: #f0fdf4;" id="parentOfflinePreloadBox">
+      <div class="parent-sub-title" style="color: #15803d;">📦 Tải Sẵn Dữ Liệu Học Offline (Dành cho iPad / Không Mạng)</div>
+      <p style="font-size: 11px; color: #475569; margin: 2px 0 8px 0;">Tải trước file phát âm &amp; ảnh vào bộ nhớ cache bền vững (không bị mất khi cập nhật phiên bản mới).</p>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="tool-chip offline-pack-btn" data-pack="vi">🇻🇳 Tiếng Việt &amp; Truyện</button>
+        <button type="button" class="tool-chip offline-pack-btn" data-pack="stem">🧮 Toán • Đạo Đức • KH</button>
+        <button type="button" class="tool-chip offline-pack-btn" data-pack="ja">🇯🇵 Tiếng Nhật &amp; Kanji</button>
+        <button type="button" class="tool-chip offline-pack-btn" data-pack="en_fun">🇬🇧 Anh • Khủng Long • Rồng</button>
+      </div>
+      <div class="lesson-progress-row" style="margin-top:8px;">
+        <div class="lesson-progress-bar-bg">
+          <div class="lesson-progress-bar-fill" id="offlinePreloadBar" style="width:0%; background:#16a34a;"></div>
+        </div>
+        <span class="lesson-progress-label" id="offlinePreloadText">Chạm một gói bên trên để tải sẵn offline</span>
+      </div>
+    </div>
+
+    <div class="parent-voice-box" style="margin-top: 10px; border-color: #ddd6fe; background: #faf5ff;">
+      <div class="parent-sub-title" style="color: #6d28d9;">👥 Hồ Sơ Bé Đang Học (<span id="parentProfileActiveName">${escapeHtmlPlus(profStore.profiles[profStore.activeId]?.name || 'Bảo Long')}</span>)</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+        <select id="parentProfileSelect" style="padding:4px 8px; border-radius:8px; border:1px solid #c4b5fd; font-weight:700;">
+          ${Object.entries(profStore.profiles).map(([pid, p]) => `<option value="${escapeHtmlPlus(pid)}" ${pid === profStore.activeId ? 'selected' : ''}>${escapeHtmlPlus(p.name)}</option>`).join('')}
+        </select>
+        <button type="button" class="tool-chip" id="btnParentSwitchProfile">🔄 Đổi hồ sơ</button>
+        <input type="text" id="parentNewProfileName" class="parent-vid-input" style="max-width:140px;" placeholder="Tên bé mới...">
+        <button type="button" class="tool-chip" id="btnParentAddProfile">➕ Thêm bé</button>
       </div>
     </div>
     <div id="parentVideoManagerHost"></div>
@@ -1228,10 +1410,22 @@ function renderParentPlusSection() {
   });
 
   const sel = document.getElementById('parentVoiceKeySelect');
-  if (sel && CUSTOM_VOICE_PRESETS.some(p => p.key === lastParentVoiceKey)) {
+  if (sel && voicePresetList.some(p => p.key === lastParentVoiceKey)) {
     sel.value = lastParentVoiceKey;
   }
   sel?.addEventListener('change', () => { lastParentVoiceKey = sel.value; });
+  host.querySelectorAll('.weak-rec-shortcut').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.recKey;
+      if (sel && k) {
+        sel.value = k;
+        lastParentVoiceKey = k;
+        document.getElementById('btnParentRecStart')?.focus();
+        if (typeof showToast === 'function') showToast(`🎙️ Đã chọn "${k}" — bấm "Thu âm (10s)" để đọc mẫu cho con!`);
+      }
+    });
+  });
+
   const recBtn = document.getElementById('btnParentRecStart');
   let parentRecording = false;
   recBtn?.addEventListener('click', async () => {
@@ -1240,7 +1434,7 @@ function renderParentPlusSection() {
     if (!parentRecording) {
       const ok = await customVoiceStore.startRecording(key, (saved) => {
         parentRecording = false;
-        if (recBtn) recBtn.innerText = '🎙️ Thu âm';
+        if (recBtn) recBtn.innerText = '🎙️ Thu âm (10s)';
         if (saved && typeof showToast === 'function') {
           showToast(`🎙️ Đã lưu giọng Ba/Mẹ cho "${key}"!`);
           renderParentPlusSection();
@@ -1272,6 +1466,61 @@ function renderParentPlusSection() {
     await customVoiceStore.clearAll();
     renderParentPlusSection();
     if (typeof showToast === 'function') showToast('🗑️ Đã xóa toàn bộ bản ghi âm cá nhân trên thiết bị.');
+  });
+
+  host.querySelectorAll('.offline-pack-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.soundMgr?.playClick();
+      precacheOfflinePack(btn.dataset.pack, document.getElementById('offlinePreloadBar'), document.getElementById('offlinePreloadText'));
+    });
+  });
+
+  document.getElementById('btnParentSwitchProfile')?.addEventListener('click', () => {
+    const targetId = document.getElementById('parentProfileSelect')?.value;
+    if (!targetId) return;
+    const store = loadMultiProfilesStore();
+    if (!store.profiles[targetId]) return;
+    if (store.profiles[store.activeId]) store.profiles[store.activeId].state = JSON.parse(JSON.stringify(explorerState));
+    store.activeId = targetId;
+    saveMultiProfilesStore(store);
+    if (typeof migrateProgressData === 'function') {
+      explorerState = migrateProgressData(store.profiles[targetId].state || {});
+      saveProgress?.();
+      updateProfileHUD?.();
+      applyParentFocusMode();
+      renderDailyRoadmapHost();
+      renderCurrentView?.();
+    }
+    renderParentPlusSection();
+    if (typeof showToast === 'function') showToast(`👥 Đã chuyển sang hồ sơ "${store.profiles[targetId].name}"!`);
+  });
+  document.getElementById('btnParentAddProfile')?.addEventListener('click', () => {
+    const nameInp = document.getElementById('parentNewProfileName');
+    const name = (nameInp?.value || '').trim().slice(0, 30);
+    if (!name) {
+      if (typeof showToast === 'function') showToast('👤 Nhập tên bé trước khi tạo hồ sơ nhé!');
+      return;
+    }
+    const store = loadMultiProfilesStore();
+    if (Object.keys(store.profiles).length >= 6) {
+      if (typeof showToast === 'function') showToast('👤 Tối đa 6 hồ sơ trên một thiết bị.');
+      return;
+    }
+    if (store.profiles[store.activeId]) store.profiles[store.activeId].state = JSON.parse(JSON.stringify(explorerState));
+    const newId = `kid_${Date.now()}`;
+    store.profiles[newId] = { name, state: typeof migrateProgressData === 'function' ? migrateProgressData({}) : {} };
+    store.activeId = newId;
+    saveMultiProfilesStore(store);
+    if (typeof migrateProgressData === 'function') {
+      explorerState = migrateProgressData(store.profiles[newId].state);
+      saveProgress?.();
+      updateProfileHUD?.();
+      applyParentFocusMode();
+      renderDailyRoadmapHost();
+      renderCurrentView?.();
+    }
+    renderParentPlusSection();
+    if (typeof showToast === 'function') showToast(`🎉 Đã tạo và chuyển sang hồ sơ mới "${name}"!`);
   });
 
   window.renderParentVideoManager?.();

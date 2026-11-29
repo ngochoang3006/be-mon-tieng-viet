@@ -491,7 +491,7 @@ function renderEthicsLessonsTab() {
 // TAB 2: XỬ LÝ TÌNH HUỐNG NHẬP VAI (8 TÌNH HUỐNG)
 // ========================================================
 function initEthicsSituationsGame() {
-  ethicsSitQuestions = [...ETHICS_SITUATIONS_DATA].sort(() => Math.random() - 0.5).slice(0, 8);
+  ethicsSitQuestions = shuffleArray(ETHICS_SITUATIONS_DATA).slice(0, 8);
   ethicsSitIndex = 0;
   ethicsSitScore = 0;
 
@@ -533,7 +533,7 @@ function loadEthicsSituationQuestion() {
 
   const optsWrap = document.getElementById('ethicsSitOptionsWrap');
   optsWrap.innerHTML = '';
-  const choices = [...q.options].sort(() => Math.random() - 0.5);
+  const choices = shuffleArray(q.options);
   let sitLocked = false;
   const qCardEl = document.querySelector('#ethicsPaneSituations .ethics-sit-card');
   const tourSteps = [{ key: q.audioKey, fallbackText: q.question, el: qCardEl, pauseAfterMs: 180 }];
@@ -614,7 +614,7 @@ function loadEthicsSituationQuestion() {
 // TAB 3: GAME NÊN LÀM HAY KHÔNG NÊN LÀM (10 CÂU)
 // ========================================================
 function initEthicsTfGame() {
-  ethicsTfQuestions = [...ETHICS_TF_DATA].sort(() => Math.random() - 0.5).slice(0, 10);
+  ethicsTfQuestions = shuffleArray(ETHICS_TF_DATA).slice(0, 10);
   ethicsTfIndex = 0;
   ethicsTfScore = 0;
   ethicsTfStreak = 0;
@@ -794,7 +794,7 @@ function renderTrafficEcoTab() {
 }
 
 function initEcoSortingGame() {
-  ecoQueue = [...ECO_TRASH_ITEMS].sort(() => Math.random() - 0.5).slice(0, 8);
+  ecoQueue = shuffleArray(ECO_TRASH_ITEMS).slice(0, 8);
   ecoIndex = 0;
   ecoScore = 0;
 

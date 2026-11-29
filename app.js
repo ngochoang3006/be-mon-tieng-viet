@@ -173,6 +173,11 @@ function awardStars(amount, reasonText = '', countAsGame = amount >= 10, sourceC
     const remain = Math.max(0, cap - (log.arcadeStars || 0));
     actual = Math.min(amount, remain);
     log.arcadeStars = (log.arcadeStars || 0) + actual;
+  } else if (sourceCategory === 'mastery' && log) {
+    const mCap = typeof DAILY_MASTERY_STAR_CAP === 'number' ? DAILY_MASTERY_STAR_CAP : 30;
+    const remain = Math.max(0, mCap - (log.masteryStars || 0));
+    actual = Math.min(amount, remain);
+    log.masteryStars = (log.masteryStars || 0) + actual;
   }
   explorerState.stars += actual;
   if (log) log.starsEarned = (log.starsEarned || 0) + actual;
@@ -197,6 +202,8 @@ function awardStars(amount, reasonText = '', countAsGame = amount >= 10, sourceC
     showToast(`🎊 THĂNG HẠNG! Bảo Long đạt danh hiệu mới: ${nextRank.badge} ${nextRank.title}!`);
   } else if (sourceCategory === 'arcade' && actual === 0) {
     showToast(`🏎️ Bảo Long đã nhận đủ Sao Đua Xe hôm nay — sang học Tiếng Việt / Toán để kiếm thêm Sao nhé!`);
+  } else if (sourceCategory === 'mastery' && actual === 0) {
+    if (reasonText) showToast(`🧠 ${reasonText} (Đã đạt trần 30 ⭐ ghi nhớ hôm nay!)`);
   } else if (reasonText) {
     showToast(`⭐ +${actual} Sao: ${reasonText}`);
   }
@@ -1061,7 +1068,7 @@ let orthoQuizScore = 0;
 function initOrthographyQuiz() {
   if (typeof ORTHOGRAPHY_QUIZ_DATA === 'undefined') return;
   orthoQuizEpoch++;
-  orthoQuizList = [...ORTHOGRAPHY_QUIZ_DATA].sort(() => Math.random() - 0.5);
+  orthoQuizList = shuffleArray(ORTHOGRAPHY_QUIZ_DATA);
   orthoQuizIdx = 0;
   orthoQuizScore = 0;
   loadOrthoQuizQuestion();
@@ -1095,7 +1102,7 @@ function loadOrthoQuizQuestion() {
   const qBox = document.querySelector('#orthoQuizStage .quiz-question-box');
   const tour = [{ key: `oq_q_${q.id}`, fallbackText: `Từ ${q.fullWord}, chọn chữ nào đúng?`, el: qBox, pauseAfterMs: 180 }];
 
-  [...q.options].sort(() => Math.random() - 0.5).forEach(opt => {
+  shuffleArray(q.options).forEach(opt => {
     const card = document.createElement('div');
     card.className = 'quiz-option-card';
     card.innerHTML = `
@@ -1220,7 +1227,7 @@ function renderVnStoriesView() {
   const tour = [{ key: st.qAudioKey, fallbackText: st.question, el: qBox, pauseAfterMs: 180 }];
   let locked = false;
 
-  [...st.options].sort(() => Math.random() - 0.5).forEach(opt => {
+  shuffleArray(st.options).forEach(opt => {
     const card = document.createElement('div');
     card.className = 'quiz-option-card';
     card.innerHTML = `
@@ -1546,7 +1553,25 @@ function initCanvas() {
     stopDraw();
   });
 
+  const vnUndoStack = [];
+  window._pushVnUndo = () => {
+    if (!ctx || !canvas) return;
+    try {
+      vnUndoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (vnUndoStack.length > 12) vnUndoStack.shift();
+    } catch (e) {}
+  };
+  document.getElementById('btnCanvasUndo')?.addEventListener('click', () => {
+    const prev = vnUndoStack.pop();
+    if (prev && ctx) {
+      ctx.putImageData(prev, 0, 0);
+      window.soundMgr?.playPop?.();
+    } else if (typeof showToast === 'function') {
+      showToast('✏️ Chưa có nét nào để quay lại nhé!');
+    }
+  });
   document.getElementById('btnCanvasClear')?.addEventListener('click', () => {
+    window._pushVnUndo?.();
     window.soundMgr.playClick();
     clearCanvas();
     if (currentWordModal) drawLetterGuide(currentWordModal.word);
@@ -1645,6 +1670,7 @@ function getCanvasCoords(e) {
 }
 
 function startDraw(e) {
+  window._pushVnUndo?.();
   isDrawing = true;
   const coords = getCanvasCoords(e);
   ctx.save();
@@ -1917,7 +1943,7 @@ function startMiniGame(source = 'default') {
     gameQuestions = [...SPELL_BUILDER_DATA];
   }
 
-  gameQuestions.sort(() => Math.random() - 0.5);
+  gameQuestions = shuffleArray(gameQuestions);
   gameCurrentIndex = 0;
   gameScore = 0;
   puzzleStreak = 0;
@@ -1982,7 +2008,7 @@ function loadGameQuestion() {
 
   const optionsContainer = document.getElementById('optionsLettersRow');
   optionsContainer.innerHTML = '';
-  const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+  const shuffledOptions = shuffleArray(q.options);
   shuffledOptions.forEach((char, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -2130,10 +2156,10 @@ function initListenCatchGame(mode = listenMode) {
 
   let pool;
   if (mode === 'blitz') {
-    pool = [...LISTEN_CATCH_POOLS.tricky, ...LISTEN_CATCH_POOLS.words].sort(() => Math.random() - 0.5);
+    pool = shuffleArray([...LISTEN_CATCH_POOLS.tricky, ...LISTEN_CATCH_POOLS.words]);
     listenQuestions = pool;
   } else {
-    pool = [...LISTEN_CATCH_POOLS[mode]].sort(() => Math.random() - 0.5);
+    pool = shuffleArray(LISTEN_CATCH_POOLS[mode]);
     listenQuestions = pool.slice(0, Math.min(10, pool.length));
   }
 
@@ -2178,7 +2204,7 @@ function loadListenCatchQuestion() {
   const myNav = window.appNavEpoch;
   const myEpoch = listenEpoch;
   if (listenMode === 'blitz' && listenIndex >= listenQuestions.length) {
-    listenQuestions = [...LISTEN_CATCH_POOLS.tricky, ...LISTEN_CATCH_POOLS.words].sort(() => Math.random() - 0.5);
+    listenQuestions = shuffleArray([...LISTEN_CATCH_POOLS.tricky, ...LISTEN_CATCH_POOLS.words]);
     listenIndex = 0;
   }
   if (listenIndex >= listenQuestions.length) {
@@ -2208,7 +2234,7 @@ function loadListenCatchQuestion() {
 
   const grid = document.getElementById('listenOptionsGrid');
   grid.innerHTML = '';
-  const choices = [...q.choices].sort(() => Math.random() - 0.5);
+  const choices = shuffleArray(q.choices);
   let listenLocked = false;
 
   choices.forEach(ch => {
@@ -2300,7 +2326,7 @@ function showListenCatchVictory() {
 // GAME 3: 🚅 TÀU SHINKANSEN ĐÁNH VẦN (ĐÈN GA + CÂU THỰC TẾ)
 // ========================================================
 function initShinkansenGame() {
-  shinkansenQuestions = [...SHINKANSEN_WORDS_DATA].sort(() => Math.random() - 0.5).slice(0, 10);
+  shinkansenQuestions = shuffleArray(SHINKANSEN_WORDS_DATA).slice(0, 10);
   shinkansenIndex = 0;
   shinkansenScore = 0;
 
@@ -2355,7 +2381,7 @@ function loadShinkansenRound() {
 
   const headGrid = document.getElementById('shinkansenHeadChoices');
   headGrid.innerHTML = '';
-  [...q.headOptions].sort(() => Math.random() - 0.5).forEach(h => {
+  shuffleArray(q.headOptions).forEach(h => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'train-part-btn';
@@ -2373,7 +2399,7 @@ function loadShinkansenRound() {
 
   const tailGrid = document.getElementById('shinkansenTailChoices');
   tailGrid.innerHTML = '';
-  [...q.tailOptions].sort(() => Math.random() - 0.5).forEach(t => {
+  shuffleArray(q.tailOptions).forEach(t => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'train-part-btn';
@@ -2532,14 +2558,14 @@ function initDinoMemoryGame(pairCount = memoryTargetPairs) {
   memoryIsLocked = false;
   updateMemoryStats();
 
-  const chosen = [...DINO_MEMORY_POOL].sort(() => Math.random() - 0.5).slice(0, memoryTargetPairs);
+  const chosen = shuffleArray(DINO_MEMORY_POOL).slice(0, memoryTargetPairs);
   const pairDeck = [];
   chosen.forEach(dino => {
     pairDeck.push({ ...dino, instanceId: `${dino.id}_a` });
     pairDeck.push({ ...dino, instanceId: `${dino.id}_b` });
   });
 
-  pairDeck.sort(() => Math.random() - 0.5);
+  pairDeck = shuffleArray(pairDeck);
   memoryCards = pairDeck;
 
   pairDeck.forEach(cardData => {
@@ -2663,7 +2689,7 @@ function handleMemoryCardClick(cardData, cardEl) {
 // GAME 5: ĐỐ VUI KHỦNG LONG (KÈM KIẾN THỨC THỰC TẾ + XU + SRS)
 // ========================================================
 function initDinoQuiz() {
-  dinoQuizQuestions = [...DINO_QUIZ_DATA].sort(() => Math.random() - 0.5);
+  dinoQuizQuestions = shuffleArray(DINO_QUIZ_DATA);
   dinoQuizCurrentIndex = 0;
   dinoQuizScore = 0;
 
@@ -2693,7 +2719,7 @@ function loadDinoQuizQuestion() {
 
   const container = document.getElementById('dinoQuizOptionsGrid');
   container.innerHTML = '';
-  const shuffledOpts = [...q.options].sort(() => Math.random() - 0.5);
+  const shuffledOpts = shuffleArray(q.options);
   let dinoQuizLocked = false;
   const qBoxEl = document.querySelector('#dinoQuizPlayStage .quiz-question-box');
   const dinoTourSteps = [{ key: riddleKey, fallbackText: q.question, el: qBoxEl, pauseAfterMs: 200 }];
@@ -2996,7 +3022,7 @@ function showDinoDigVictory() {
 // GAME 7: ĐỐ VUI XE CỘ (KÈM SỰ THẬT THÚ VỊ + XU + SRS)
 // ========================================================
 function initVehicleQuiz() {
-  const pool = [...VEHICLE_QUIZ_DATA].sort(() => Math.random() - 0.5).slice(0, 8);
+  const pool = shuffleArray(VEHICLE_QUIZ_DATA).slice(0, 8);
   quizQuestions = pool.map(item => ({
     target: VEHICLE_LESSONS.find(v => v.id === item.targetId),
     question: item.question,
@@ -3036,7 +3062,7 @@ function loadQuizQuestion() {
   const qBoxEl = document.querySelector('#quizPlayStage .quiz-question-box');
   const vehTourSteps = [{ key: riddleKey, fallbackText: q.question, el: qBoxEl, pauseAfterMs: 200 }];
 
-  const allChoices = [q.target, ...q.distractors].sort(() => Math.random() - 0.5);
+  const allChoices = shuffleArray([q.target, ...q.distractors]);
   allChoices.forEach(item => {
     if (!item) return;
     const card = document.createElement('div');
@@ -3384,6 +3410,51 @@ function initParentCornerOnce() {
     };
   }
 
+  let pendingImportPayload = null;
+  const impConfirmRow = document.getElementById('parentImportConfirmRow');
+  const impConfirmText = document.getElementById('parentImportConfirmText');
+  const btnImpOk = document.getElementById('btnParentImportConfirm');
+  const btnImpCancel = document.getElementById('btnParentImportCancel');
+
+  const applyPendingImport = () => {
+    if (!pendingImportPayload) return;
+    const { data, candidate } = pendingImportPayload;
+    pendingImportPayload = null;
+    if (impConfirmRow) impConfirmRow.style.display = 'none';
+    try {
+      const prevRaw = localStorage.getItem(PROGRESS_KEY);
+      if (prevRaw) localStorage.setItem(`${PROGRESS_KEY}_pre_import_backup`, prevRaw);
+    } catch (e) {}
+    explorerState = migrateProgressData(candidate);
+    saveProgress();
+    if (data.audioPrefs && typeof data.audioPrefs === 'object') {
+      if (data.audioPrefs.gender === 'male' || data.audioPrefs.gender === 'female') {
+        window.soundMgr.setGender(data.audioPrefs.gender);
+      }
+      if (data.audioPrefs.speedRate === 0.8 || data.audioPrefs.speedRate === 1.0) {
+        window.soundMgr.setSpeed(data.audioPrefs.speedRate === 0.8 ? 'slow' : 'normal');
+      }
+      if (typeof data.audioPrefs.isMuted === 'boolean') {
+        window.soundMgr.setMuted(data.audioPrefs.isMuted);
+      }
+      syncTopControlsUI();
+    }
+    updateProfileHUD();
+    window.applyParentFocusMode?.();
+    window.renderDailyRoadmapHost?.();
+    renderCurrentView();
+    openStickerModal();
+    showToast('📂 Đã khôi phục tiến độ thành công (đã sao lưu tạm dữ liệu trước đó)!');
+  };
+
+  if (btnImpOk) btnImpOk.onclick = applyPendingImport;
+  if (btnImpCancel && impConfirmRow) {
+    btnImpCancel.onclick = () => {
+      pendingImportPayload = null;
+      impConfirmRow.style.display = 'none';
+    };
+  }
+
   if (btnImport && fileInp) {
     btnImport.onclick = () => fileInp.click();
     fileInp.onchange = (e) => {
@@ -3403,26 +3474,15 @@ function initParentCornerOnce() {
           if (!hasExpectedKey) {
             throw new Error('File không chứa trường tiến độ của Bảo Long');
           }
-          explorerState = migrateProgressData(candidate);
-          saveProgress();
-          if (data.audioPrefs && typeof data.audioPrefs === 'object') {
-            if (data.audioPrefs.gender === 'male' || data.audioPrefs.gender === 'female') {
-              window.soundMgr.setGender(data.audioPrefs.gender);
-            }
-            if (data.audioPrefs.speedRate === 0.8 || data.audioPrefs.speedRate === 1.0) {
-              window.soundMgr.setSpeed(data.audioPrefs.speedRate === 0.8 ? 'slow' : 'normal');
-            }
-            if (typeof data.audioPrefs.isMuted === 'boolean') {
-              window.soundMgr.setMuted(data.audioPrefs.isMuted);
-            }
-            syncTopControlsUI();
+          pendingImportPayload = { data, candidate };
+          if (impConfirmRow && impConfirmText) {
+            const newStars = Number(candidate.stars) || 0;
+            const newLearned = Array.isArray(candidate.learnedIds) ? candidate.learnedIds.length : 0;
+            impConfirmText.innerText = `⚠️ Xác nhận nhập "${file.name}" (${newStars} ⭐, ${newLearned} từ)? Tiến độ hiện tại sẽ được tự động sao lưu tạm.`;
+            impConfirmRow.style.display = 'flex';
+          } else {
+            applyPendingImport();
           }
-          updateProfileHUD();
-          window.applyParentFocusMode?.();
-          window.renderDailyRoadmapHost?.();
-          renderCurrentView();
-          openStickerModal();
-          showToast('📂 Đã khôi phục tiến độ thành công!');
         } catch (err) {
           showToast('❌ File JSON không hợp lệ, chưa thể khôi phục.');
         } finally {
@@ -3448,7 +3508,7 @@ function initParentCornerOnce() {
       try {
         ['baolong_mem_best_4', 'baolong_mem_best_6', 'baolong_mem_best_8',
          'baolong_dragon_mem_best', 'baolong_science_asagao_v1', 'baolong_audio_prefs_v1',
-         `${PROGRESS_KEY}_corrupt_backup`].forEach(k => localStorage.removeItem(k));
+         `${PROGRESS_KEY}_corrupt_backup`, `${PROGRESS_KEY}_pre_import_backup`].forEach(k => localStorage.removeItem(k));
       } catch (e) {}
       await window.customVoiceStore?.clearAll?.();
       await window.customVideoStore?.clearAll?.();

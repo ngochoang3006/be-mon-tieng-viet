@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#1e293b"/>
+  <rect y="265" width="640" height="95" fill="#f8fafc"/>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="90" cy="60" r="4"/><circle cx="190" cy="95" r="5"/><circle cx="320" cy="50" r="4"/>
+    <circle cx="460" cy="85" r="5"/><circle cx="560" cy="60" r="4"/><circle cx="135" cy="175" r="4"/><circle cx="520" cy="165" r="4"/>
+  </g>
+  <!-- Jizo statues wearing bamboo straw hats -->
+  <g transform="translate(170,225)">
+    <ellipse cx="0" cy="24" rx="26" ry="30" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+    <circle cx="0" cy="-14" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+    <polygon points="-32,-18 0,-42 32,-18" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+  </g>
+  <g transform="translate(320,225)">
+    <ellipse cx="0" cy="24" rx="26" ry="30" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+    <circle cx="0" cy="-14" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+    <polygon points="-32,-18 0,-42 32,-18" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+  </g>
+  <g transform="translate(470,225)">
+    <ellipse cx="0" cy="24" rx="26" ry="30" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+    <circle cx="0" cy="-14" r="18" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+    <polygon points="-32,-18 0,-42 32,-18" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+  </g>
+</svg>

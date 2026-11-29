@@ -533,7 +533,7 @@ function initMathCalcGame(mode = mathCalcMode) {
 
     mathCalcQuestions.push({
       a, b, op, ans, sakura,
-      choices: Array.from(choices).sort(() => Math.random() - 0.5),
+      choices: shuffleArray(Array.from(choices)),
       emoji: ['🦖', '🦕', '🚗', '🚅', '🍎', '⭐'][Math.floor(Math.random() * 6)]
     });
   }
@@ -1377,36 +1377,36 @@ function initGeoClockQuiz() {
 
   mathGeoQuizQuestions = [];
   // 2 câu Hình phẳng 2D
-  const flatPrompts = [
+  const flatPrompts = shuffleArray([
     { q: 'Bảo Long ơi, đâu là Hình Tròn (như bánh xe, mặt trời)?', targetId: 'tron', audioKey: 'math_q_shape_tron' },
     { q: 'Đâu là Hình Vuông có 4 cạnh dài bằng nhau?', targetId: 'vuong', audioKey: 'math_q_shape_vuong' },
     { q: 'Hình nào là Hình Tam Giác có 3 cạnh nhọn?', targetId: 'tam_giac', audioKey: 'math_q_shape_tam_giac' },
     { q: 'Đâu là Hình Chữ Nhật giống quyển sách hay cánh cửa?', targetId: 'chu_nhat', audioKey: 'math_q_shape_chu_nhat' }
-  ].sort(() => Math.random() - 0.5).slice(0, 2);
+  ]).slice(0, 2);
   flatPrompts.forEach(sp => {
     mathGeoQuizQuestions.push({
       kind: 'shape',
       question: sp.q,
       audioKey: sp.audioKey,
       target: sp.targetId,
-      options: [...MATH_SHAPES_DATA].sort(() => Math.random() - 0.5)
+      options: shuffleArray(MATH_SHAPES_DATA)
     });
   });
 
   // 2 câu Khối 3D Lớp 1
-  const solidPrompts = [...MATH_SOLIDS_DATA].sort(() => Math.random() - 0.5).slice(0, 2);
+  const solidPrompts = shuffleArray(MATH_SOLIDS_DATA).slice(0, 2);
   solidPrompts.forEach(sl => {
     mathGeoQuizQuestions.push({
       kind: 'shape',
       question: `Khối nào là ${sl.name}? (${sl.desc.split('—')[1]?.trim() || sl.desc})`,
       audioKey: sl.quizQKey,
       target: sl.id,
-      options: [...MATH_SOLIDS_DATA].sort(() => Math.random() - 0.5)
+      options: shuffleArray(MATH_SOLIDS_DATA)
     });
   });
 
   // 2 câu Đo cm bằng thước
-  const rulerPicks = [...MATH_RULER_ITEMS].sort(() => Math.random() - 0.5).slice(0, 2);
+  const rulerPicks = shuffleArray(MATH_RULER_ITEMS).slice(0, 2);
   rulerPicks.forEach(item => {
     const opts = new Set([item.cm]);
     while (opts.size < 4) {
@@ -1423,7 +1423,7 @@ function initGeoClockQuiz() {
   });
 
   // 3 câu Đồng hồ (mix Giờ đúng :00 & Giờ rưỡi :30)
-  const clockHours = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].sort(() => Math.random() - 0.5).slice(0, 3);
+  const clockHours = shuffleArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).slice(0, 3);
   clockHours.forEach((h, idx) => {
     const isHalf = idx === 1 || idx === 2;
     const opts = new Set([h]);
@@ -1461,10 +1461,10 @@ function initGeoClockQuiz() {
     question: dPick.q,
     audioKey: dPick.audioKey,
     target: dPick.target,
-    options: dPick.optIds.map(id => MATH_WEEKDAYS_DATA.find(d => d.id === id)).sort(() => Math.random() - 0.5)
+    options: shuffleArray(dPick.optIds.map(id => MATH_WEEKDAYS_DATA.find(d => d.id === id)))
   });
 
-  mathGeoQuizQuestions.sort(() => Math.random() - 0.5);
+  mathGeoQuizQuestions = shuffleArray(mathGeoQuizQuestions);
   mathGeoQuizIndex = 0;
   mathGeoQuizScore = 0;
   loadGeoClockQuestion();
@@ -1532,6 +1532,7 @@ function loadGeoClockQuestion() {
         if (h === q.targetHour) {
           geoLocked = true;
           btn.classList.add('correct');
+          window.recordAnswer?.(`math_clk_${q.targetHour}_${q.targetMinute || 0}`, true, { label: `Đồng hồ ${labelTxt}`, mode: 'math', audioKey: aKey });
           mathGeoQuizScore += 10;
           addMathSessionScore(10);
           document.getElementById('mathGeoScoreText').innerText = `⭐ ${mathGeoQuizScore} điểm`;
@@ -1547,6 +1548,9 @@ function loadGeoClockQuestion() {
           );
         } else {
           btn.classList.add('wrong');
+          const _ansLbl = isHalf ? `${q.targetHour}:30 (${q.targetHour} giờ rưỡi)` : `${q.targetHour} giờ`;
+          const _ansKey = isHalf ? `math_clock_half_${q.targetHour}` : `math_clock_${q.targetHour}`;
+          window.recordAnswer?.(`math_clk_${q.targetHour}_${q.targetMinute || 0}`, false, { label: `Đồng hồ ${_ansLbl}`, mode: 'math', audioKey: _ansKey });
           window.soundMgr.playWrong();
           window.soundMgr.speakTryAgain();
           if (typeof showToast === 'function') showToast('🕒 Mẹo: Xem kim NGẮN màu ĐỎ đang chỉ qua số nào nhé!');
@@ -1588,6 +1592,7 @@ function loadGeoClockQuestion() {
         if (cmVal === q.targetCm) {
           geoLocked = true;
           btn.classList.add('correct');
+          window.recordAnswer?.(`math_ruler_${q.rulerItem.id}`, true, { label: `Đo ${q.rulerItem.name} (${q.targetCm} cm)`, mode: 'math', audioKey: `math_cm_${q.targetCm}` });
           mathGeoQuizScore += 10;
           addMathSessionScore(10);
           document.getElementById('mathGeoScoreText').innerText = `⭐ ${mathGeoQuizScore} điểm`;
@@ -1603,6 +1608,7 @@ function loadGeoClockQuestion() {
           );
         } else {
           btn.classList.add('wrong');
+          window.recordAnswer?.(`math_ruler_${q.rulerItem.id}`, false, { label: `Đo ${q.rulerItem.name} (${q.targetCm} cm)`, mode: 'math', audioKey: `math_cm_${q.targetCm}` });
           window.soundMgr.playWrong();
           window.soundMgr.speakTryAgain();
           if (typeof showToast === 'function') showToast('📏 Mẹo: Đuôi bắt đầu ở số 0, nhìn mũi nhọn chạm vạch số mấy nhé!');
@@ -1637,6 +1643,7 @@ function loadGeoClockQuestion() {
         if (dayObj.id === q.target) {
           geoLocked = true;
           card.classList.add('correct');
+          window.recordAnswer?.(`math_day_${q.target}`, true, { label: dayObj.name, mode: 'math', audioKey: `math_day_${q.target}` });
           mathGeoQuizScore += 10;
           addMathSessionScore(10);
           document.getElementById('mathGeoScoreText').innerText = `⭐ ${mathGeoQuizScore} điểm`;
@@ -1652,6 +1659,8 @@ function loadGeoClockQuestion() {
           );
         } else {
           card.classList.add('wrong');
+          const tgtDay = MATH_WEEKDAYS_DATA.find(d => d.id === q.target);
+          window.recordAnswer?.(`math_day_${q.target}`, false, { label: tgtDay ? tgtDay.name : q.question, mode: 'math', audioKey: `math_day_${q.target}` });
           window.soundMgr.playWrong();
           window.soundMgr.speakTryAgain();
         }
@@ -1681,6 +1690,7 @@ function loadGeoClockQuestion() {
         if (sh.id === q.target) {
           geoLocked = true;
           card.classList.add('correct');
+          window.recordAnswer?.(`math_sh_${q.target}`, true, { label: sh.name, mode: 'math', audioKey: sh.audioKey });
           mathGeoQuizScore += 10;
           addMathSessionScore(10);
           document.getElementById('mathGeoScoreText').innerText = `⭐ ${mathGeoQuizScore} điểm`;
@@ -1696,6 +1706,8 @@ function loadGeoClockQuestion() {
           );
         } else {
           card.classList.add('wrong');
+          const tgtSh = q.options.find(x => x.id === q.target);
+          window.recordAnswer?.(`math_sh_${q.target}`, false, { label: tgtSh ? tgtSh.name : q.question, mode: 'math', audioKey: tgtSh ? tgtSh.audioKey : q.audioKey });
           window.soundMgr.playWrong();
           window.soundMgr.speakTryAgain();
           if (typeof showToast === 'function') showToast(`📐 Thử nhìn lại hình khác nhé Bảo Long!`);
