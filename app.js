@@ -1083,8 +1083,44 @@ function renderAlphabetView() {
       orthoStage.style.display = 'none';
     };
   }
+  if (typeof renderVnPostureAndCapCard === 'function') {
+    renderVnPostureAndCapCard();
+  }
   if (typeof renderMinimalPairDrill === 'function') {
     renderMinimalPairDrill();
+  }
+}
+
+function renderVnPostureAndCapCard() {
+  const host = document.getElementById('vnPostureHost');
+  if (!host) return;
+  host.innerHTML = `
+    <div class="alpha-section-card" style="margin-top: 20px; border-color: #93c5fd; border-bottom-color: #2563eb;">
+      <div class="section-header-flex" style="margin-bottom: 10px;">
+        <div>
+          <h3 class="section-blue-title" style="color: #1d4ed8; margin: 0;">
+            <span>🪑</span> Tư Thế Ngồi Viết &amp; Cầm Bút Chuẩn BGD&amp;ĐT (KNTT 2026)
+          </h3>
+          <p class="section-sub-desc" style="margin: 4px 0 0 0;">Ngồi học đúng tư thế bảo vệ cột sống, chống cận thị và rèn viết hoa đẹp ngay từ Lớp 1!</p>
+        </div>
+        <button type="button" class="tool-chip tool-chip-listen" id="btnHearVnPosture">
+          <span>🔊</span> Nghe hướng dẫn
+        </button>
+      </div>
+      <div class="vn-posture-grid">
+        <div class="vn-posture-item"><span>📏</span><strong>Khoảng cách 25–30 cm</strong><p>Mắt cách vở đúng 1 gang tay người lớn, nơi ngồi đủ ánh sáng từ bên trái.</p></div>
+        <div class="vn-posture-item"><span>🪑</span><strong>Lưng thẳng, không tì ngực</strong><p>Ngồi ngay ngắn, hai chân đặt song song trên sàn, đầu hơi cúi nhẹ.</p></div>
+        <div class="vn-posture-item"><span>✏️</span><strong>Cầm bút 3 ngón tay</strong><p>Cầm bằng ngón cái, ngón trỏ và ngón giữa; tay trái giữ nhẹ mép vở.</p></div>
+        <div class="vn-posture-item"><span>🔠</span><strong>Chữ Hoa &amp; Tên Riêng</strong><p>Viết hoa đầu câu sau dấu chấm và viết hoa tên riêng (Bảo Long, Hà Nội).</p></div>
+      </div>
+    </div>
+  `;
+  const btn = document.getElementById('btnHearVnPosture');
+  if (btn) {
+    btn.onclick = () => {
+      window.soundMgr.playClick();
+      window.soundMgr.playAudioFile('ort_posture', null, 'Ngồi thẳng lưng, không tì ngực vào bàn, mắt cách vở 25 đến 30 xăng-ti-mét, cầm bút bằng 3 ngón tay và nhớ viết hoa đầu câu cùng tên riêng!');
+    };
   }
 }
 
@@ -1111,7 +1147,7 @@ function loadOrthoQuizQuestion() {
     window.soundMgr.playVictory();
     window.soundMgr.speakPraise(true);
     awardStars(15, 'Bậc Thầy Chính Tả Lớp 1!');
-    showToast(`🏆 Bảo Long hoàn thành 12 câu Chính tả đạt ${orthoQuizScore} điểm (+15 ⭐)!`);
+    showToast(`🏆 Bảo Long hoàn thành ${orthoQuizList.length} câu Chính tả đạt ${orthoQuizScore} điểm (+15 ⭐)!`);
     orthoQuizIdx = 0;
     orthoQuizScore = 0;
     document.getElementById('orthoQuizStage').style.display = 'none';

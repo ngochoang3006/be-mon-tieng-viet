@@ -2,10 +2,10 @@
 
 > **Tên ứng dụng:** Bảo Long Thám Hiểm Tiếng Việt – Hệ Thống Học Tập & Vui Chơi Lớp 1 Song Ngữ Việt – Nhật  
 > **Repository Git:** https://github.com/ngochoang3006/be-mon-tieng-viet.git  
-> **Nhánh hiện tại:** `main` (nền `4f3b9cd` + bản nâng cấp toàn diện theo `FEEDBACK_BAN_CAP_NHAT.md` & mở rộng `20` Truyện Đọc 小1 `v20261129v22`)  
-> **Ngày cập nhật hồ sơ & chạy kiểm thử:** 29/11/2026
+> **Nhánh hiện tại:** `main` (nền `9d6874d` + cập nhật toàn diện Chương trình Lớp 1 mới nhất 2026 VN CT GDPT 2018 KNTT 2026–2027 & Nhật Bản MEXT 令和6年度 `v20261129v23`)  
+> **Ngày cập nhật hồ sơ & chạy kiểm thử:** 30/11/2026
 
-Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản vá kiểm toán `FEEDBACK_BAN_CAP_NHAT.md`, hệ thống 20 Truyện Đọc Tiếng Nhật 小1 chuẩn 80 Kanji MEXT, kho 2.452 cặp MP3 song giọng Edge Neural & kết quả kiểm thử tĩnh/trình duyệt thực tế.
+Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản vá kiểm toán `FEEDBACK_BAN_CAP_NHAT.md`, hệ thống 20 Truyện Đọc Tiếng Nhật 小1 chuẩn 80 Kanji MEXT, **chuẩn chương trình Lớp 1 mới nhất 2026 Việt Nam (KNTT 2026–2027, QĐ 3588, TT 17/2025) & Nhật Bản (MEXT 令和6年度)**, kho **2.508 cặp MP3 song giọng Edge Neural** & kết quả kiểm thử tĩnh/trình duyệt thực tế.
 
 ---
 
@@ -15,22 +15,22 @@ Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản v
 
 | File | Kích thước | Vai trò chính | Tổng `class` / `function` |
 | :--- | :---: | :--- | :--- |
-| [`data.js`](data.js) | 2.533 dòng<br>(133.773 B) | Kho dữ liệu Tiếng Việt, `DECODABLE_PHONICS_SENTENCES` (36 câu chuẩn vần tích lũy), `shuffleArray()` Fisher–Yates, Khủng long, Xe cộ, `VIET_STORIES_DATA` (6 truyện) | **1 top-level helper (`shuffleArray`)** |
+| [`data.js`](data.js) | 2.537 dòng<br>(134.872 B) | Kho dữ liệu Tiếng Việt KNTT 2026–2027, **8 Quy tắc chính tả** (`c/k`, `g/gh`, `ng/ngh`, `s/x`, `ch/tr`, `l/n`, **`i/y`**, **Viết Hoa tên riêng/đầu câu**), `DECODABLE_PHONICS_SENTENCES` (36 câu), `shuffleArray()`, 14 câu Đố Chính Tả | **1 top-level helper (`shuffleArray`)** |
 | [`speech.js`](speech.js) | 774 dòng<br>(25.947 B) | Bộ điều phối âm thanh 3 tầng Nam/Nữ Edge Neural, mở khóa iOS an toàn, true LRU `blobCache` (800 mục), `prefetchKeys` giới hạn 4, `DynamicsCompressorNode`, ưu tiên ghi âm gia đình (IndexedDB) | **Class `SoundManager` (`46` methods)** |
 | [`learning_plus.js`](learning_plus.js) | 1.540 dòng<br>(69.236 B) | Lộ trình hôm nay, Leitner SRS (chặn khai thác sao thành thạo bằng `masteryAwarded` & giới hạn `30⭐/ngày`, ưu tiên ôn từ yếu/trễ), `"🔊 Đọc cả câu"` Decodable, Góc Phụ Huynh (chuyển hồ sơ nhiều bé, nút tải sẵn dữ liệu offline `precacheOfflinePack`, phím tắt thu âm từ yếu) | **30 top-level functions** + `customVoiceStore` |
 | [`story_scenes.js`](story_scenes.js) | 1.703 dòng<br>(80.908 B) | **Bộ dựng cảnh hoạt họa 60fps (`STORYBOARDS` cho toàn bộ 20 truyện Nhật `ja_story_1..20`, 6 truyện Việt, `traffic_hero`; `34` `BACKDROPS`, nhân vật/prop mới: Gấu, Rùa, Thủy cung, 6 tượng Jizo, Mặt trăng-Mây, Sinh vật biển, Sâu-Kén-Bướm, Bento, Sàn Sumo, Bồ công anh)** | **IIFE Module `window.storySceneRenderer` (`drawSceneAnimated`, `getSceneExtras`)** |
 | [`living_media.js`](living_media.js) | 1.367 dòng<br>(58.819 B) | **Rạp Phim Hoạt Hình 60fps Offline (`storyTheater` cho 26 truyện Việt–Nhật + Asagao + Giao thông), Kho Video Ba Mẹ (`customVideoStore` giới hạn 150MB/tệp & 600MB tổng + kiểm tra `storage.estimate()` + `referrerpolicy="no-referrer"` trên `youtube-nocookie.com`), `livingFX` & `dinoBuddy`** | **IIFE Module (`initLivingMedia`, `openStoryTheater`, `openVideoHub`, `livingFX`, `dinoBuddy`, `customVideoStore`)** |
 | [`dino_dragon_games.js`](dino_dragon_games.js) | 609 dòng<br>(25.646 B) | **4 Trò chơi Rồng & Khủng Long: Ấp Trứng Rồng (`8` màu trứng), Rồng Bắt Chữ, Cho Khủng Long Ăn Chữ (`EDIBLE_DINO_WORDS`) & Ấp Trứng Khủng Long Bí Ẩn (`10` trứng)** | **IIFE Module `window.dinoDragonGames`** |
-| [`app.js`](app.js) | 3.562 dòng<br>(141.669 B) | Điều phối toàn app, HiDPI Canvas 4 ô ly kèm nút Undo (`vnUndoStack` / `#btnCanvasUndo`), giới hạn sao thưởng thành thạo ngày, sao lưu tự động & xác nhận inline trước khi nhập JSON (`#parentImportConfirmRow`), 9 Mini-game & drawer `#sideNav` | **83 top-level functions** |
-| [`math.js`](math.js) | 1.932 dòng<br>(82.655 B) | Toán Lớp 1 VN & JP, Đồng hồ, Thước cm (`? cm` khi đố), Hình 2D/3D, Thứ; tích hợp `window.recordAnswer?.(...)` vào cả đúng và sai trên toàn bộ 4 dạng quiz (Giờ, Thước, Thứ, Hình) | **28 top-level functions** |
-| [`science_life.js`](science_life.js) | 645 dòng<br>(36.400 B) | Tự nhiên & Đời sống, cây Bìm Bìm `あさがお`, 5 Giác quan & **Phòng Thí Nghiệm Vật Nổi – Vật Chìm** tương tác | **9 top-level functions** |
-| [`ethics.js`](ethics.js) | 899 dòng<br>(45.236 B) | Đạo Đức Lớp 1: 12 bài học + 12 tình huống minh họa riêng (`sit_*.svg` & `sc_topic_1.jpg`), Đèn giao thông & Phân loại rác | **12 top-level functions** |
+| [`app.js`](app.js) | 3.598 dòng<br>(143.944 B) | Điều phối toàn app, HiDPI Canvas 4 ô ly kèm nút Undo (`vnUndoStack` / `#btnCanvasUndo`), **thẻ Tư thế ngồi viết & cầm bút 3 ngón BGD&ĐT (`renderVnPostureAndCapCard`)**, giới hạn sao thưởng ngày, 9 Mini-game & drawer `#sideNav` | **84 top-level functions** |
+| [`math.js`](math.js) | 2.321 dòng<br>(100.601 B) | Toán Lớp 1 KNTT 2026 & MEXT 小1: **Tính 3 số (`threeNums`: `3つの かず`)**, **Tab 6 Lời Văn & Vị Trí Không Gian (`Trên–Dưới–Trái–Phải–Giữa`, `なんばんめ`, 8 bài toán lời văn `math_wp_1..8`)**, Đồng hồ, Thước cm, Hình 2D/3D, `window.recordAnswer?.(...)` đầy đủ | **35 top-level functions** |
+| [`science_life.js`](science_life.js) | 669 dòng<br>(38.669 B) | **Tự nhiên & Xã hội** (đổi tên chuẩn KNTT 2026 & TT 17/2025) + `生活科`, **7 Chủ đề** (gồm Chủ đề 7 *Hoạt Động Trải Nghiệm & Quê Hương 2026*, `14` câu đố), trồng `あさがお`, 5 Giác quan & Thí nghiệm Nổi/Chìm | **9 top-level functions** |
+| [`ethics.js`](ethics.js) | 923 dòng<br>(47.019 B) | Đạo Đức & HĐTN 2026 + `道徳`: **13 bài học** (bổ sung *Công dân số & quy tắc 20-20-20 bảo vệ mắt*), **13 tình huống**, **18 câu Nên/Không Nên**, Đèn giao thông & Phân loại rác | **12 top-level functions** |
 | [`arts_pe.js`](arts_pe.js) | 918 dòng<br>(41.238 B) | Đàn Pianica 8 phím **theo ánh sáng (Follow-the-Lights)**, Pha màu, Vẽ tranh HiDPI (**4 mẫu tô màu** Khủng long/Shinkansen/Hoa anh đào/Ngôi nhà, cỡ cọ, **cọ Cầu Vồng**) & **HLV Thể Dục 15 giây** | **13 top-level functions** |
-| [`japanese.js`](japanese.js) | 4.581 dòng<br>(221.524 B) | Tiếng Nhật 小1: Hiragana (71), Katakana (46 + 25 Dakuon + 10 Yoon/Sokuon), 80 Kanji, **40 chữ hướng dẫn hoạt họa thứ tự nét chuẩn MEXT (`playJaStrokeDemo`)** + Undo, **20 Truyện Đọc 小1** (`ja_story_1..20`, chuẩn hóa 100% 80 Kanji cấp 小1) | **18 top-level functions** |
+| [`japanese.js`](japanese.js) | 4.666 dòng<br>(226.315 B) | Tiếng Nhật 小1 (**MEXT 令和6年度 光村図書 2024–2027**): Hiragana (71), Katakana (46+25+10), 80 Kanji, 40 nét mẫu MEXT, **Kỹ năng Quốc ngữ 小1 (`は・を・へ`, `くちばし・つぼみ`, `ものの なまえ`)**, 20 Truyện Đọc 小1 | **19 top-level functions** |
 | [`english.js`](english.js) | 696 dòng<br>(34.731 B) | Tiếng Anh Lớp 1 (`Jenny & Andrew`, 26 ABC, 8 chủ đề `64` từ, Đố vui & Ghép từ) | **10 top-level functions** |
 | [`dragons.js`](dragons.js) | 502 dòng<br>(23.507 B) | Vương Quốc Rồng (`8` loài), gầm rung & hạt theo nguyên tố, Đố vui, Lật thẻ, Ấp Trứng & Rồng Bắt Chữ | **7 top-level functions** |
 | [`arcade.js`](arcade.js) | 1.521 dòng<br>(59.653 B) | Giải Đua 3 Chặng: AI bám đuổi thực sự có sprint (`effectiveBase * 1.035`), Cổng Chữ thưởng `+12 🪙` sống + Nitro `145`, stun sai cổng + đọc lại đáp án, trần Xu Arcade `120 🪙/ngày` | **32 top-level functions** |
-| [`sw.js`](sw.js) | 144 dòng<br>(4.597 B) | Service Worker PWA (`baolong-shell-v20261129v22` + `baolong-media-v1`): tách cache Shell và Media bền vững, hỗ trợ `HTTP 206 Partial Content` tua/phát âm thanh offline (`handleMediaRangeRequest`), precache đủ 20 bìa SVG truyện Nhật | **1 top-level helper (`handleMediaRangeRequest`)** |
+| [`sw.js`](sw.js) | 144 dòng<br>(4.597 B) | Service Worker PWA (`baolong-shell-v20261129v23` + `baolong-media-v1`): tách cache Shell và Media bền vững, hỗ trợ `HTTP 206 Partial Content` tua/phát âm thanh offline (`handleMediaRangeRequest`), precache đủ 20 bìa SVG truyện Nhật | **1 top-level helper (`handleMediaRangeRequest`)** |
 
 ---
 
@@ -46,9 +46,9 @@ Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản v
 
 ---
 
-## 3. Kho Âm Thanh & Học Liệu (`2.452` cặp MP3 = `4.904` tệp = `89,63 MB`)
+## 3. Kho Âm Thanh & Học Liệu (`2.508` cặp MP3 = `5.016` tệp = `93,12 MB`)
 
-- **100% Microsoft Edge Neural Voices** (`2.452` MP3 Nữ + `2.452` MP3 Nam = `89,63 MB`), gồm toàn bộ `421` khóa âm thanh của `20` truyện Nhật `ja_story_1..20` (`71` khóa thay đổi của `ja_story_1..10` đã được tổng hợp lại + `200` khóa mới của `ja_story_11..20`) và `36` câu Decodable Phonics tiếng Việt.
+- **100% Microsoft Edge Neural Voices** (`2.508` MP3 Nữ + `2.508` MP3 Nam = `93,12 MB`), gồm toàn bộ `421` khóa của `20` truyện Nhật `ja_story_1..20`, `36` câu Decodable Phonics tiếng Việt và **56 cặp âm thanh mới bản cập nhật 2026** ([`tools/gen_2026_audio.py`](tools/gen_2026_audio.py): Chính tả/Tư thế viết VN, Toán Vị trí & Lời văn, Chủ đề 7 TN&XH, Đạo đức Công dân số 20-20-20, Quốc ngữ 小1 `令和6年度`).
 - Kết quả kiểm toán: **`small = 0`**, **`identical_FM = 0`**, **`gtts_fff384c4 = 0`**, **`missing = 0`**, **`orphans = 0`**.
 
 ---
@@ -57,15 +57,15 @@ Tài liệu này tổng hợp kiến trúc hàm, nội dung học tập, bản v
 
 ### A. Kiểm tra tĩnh tự động ([`tools/audit.py`](tools/audit.py))
 ```text
-DOM IDs: html=633, dyn_js=95, getElementById=587, missing=0
+DOM IDs: html=653, dyn_js=97, getElementById=607, missing=0
 Local Images: 81 referenced, missing=0
-CSS Classes: used=778, defined=820, missing=0
+CSS Classes: used=808, defined=851, missing=0
 A11y & Button types: checked 17 files, issues=0
-Audio MP3s: female=2452, male=2452, size_mb=89.63, small=0, identical_FM=0, gtts_fff384c4=0
+Audio MP3s: female=2508, male=2508, size_mb=93.12, small=0, identical_FM=0, gtts_fff384c4=0
 Puzzle checks: 229 lesson words + 12 hard cases verified
 Decodable Phonics: 36 sentences verified strictly against cumulative rimes, errors=0
 Fisher-Yates check: checked 16 JS files, biased_sorts=0
-Audio Keys: checked=2452, missing=0, orphans=0
+Audio Keys: checked=2508, missing=0, orphans=0
 Node syntax check: skipped (node not installed)
 Python JS structure check: 16 files checked
 Const reassign check: checked 16 JS files, errors=0
@@ -85,6 +85,7 @@ AUDIT PASSED: All DOM, CSS, A11y, Image, Audio, Puzzle & JS checks clean!
   - Xác nhận trực tiếp trên `http://127.0.0.1:8080/?v=20261129v22`: **9/9 mini-game Game Hub**, **5/5 chế độ Rồng**, **Giải đua 3D/2D**, **Việt/Toán/Đạo Đức/Khoa Học/Nghệ Thuật/Anh/Nhật/Video/Phụ Huynh** chạy sạch `0` lỗi console, `0` pageerror, `0` HTTP `>= 400`.
 
 - **Bổ sung Tab Giới Thiệu Web (`v21` → `v22`):** Thêm mục `[data-mode="about"]` (`ℹ️ Giới thiệu Web`) ở đầu Sidebar, nút `#btnOpenAboutTab` (`ℹ️ Giới thiệu`) trên thanh tiêu đề (đã sửa `flex-wrap: wrap` trên `.explorer-status-strip` để hiển thị gọn trên mobile `390×844`) và màn hình tổng quan `#aboutContainer` (6 thẻ tóm tắt tính năng bấm chuyển môn nhanh, hướng dẫn 3 bước cho người mới, cam kết an toàn/offline PWA), xác nhận `0` console/pageerror & `0` HTTP `>= 400` trên desktop & mobile.
+- **Đồng bộ Chương trình Lớp 1 Mới Nhất 2026 VN & JP (`v23`):** Cập nhật Toán (`Tính 3 số MEXT`, `Tab 6 Lời Văn & Vị Trí Không Gian`), Tiếng Việt (Chính tả `i/y`, Viết hoa & Tư thế ngồi viết 3 ngón), Tự nhiên & Xã hội (đổi tên chuẩn & Chủ đề 7 Trải Nghiệm), Đạo đức (Công dân số 20-20-20) và Tiếng Nhật (`令和6年度 光村図書`: `は・を・へ`, `くちばし・つぼみ`, `ものの なまえ`), kèm `56` cặp MP3 Edge Neural mới (`2.508` cặp tổng). Xác nhận trực tiếp trên `http://127.0.0.1:8080/index.html?v=20261129v23` Desktop `1280×800` & Mobile `390×844`: `0` console errors, `0` pageerrors, `0` HTTP `>= 400` và không tràn ngang trên mobile.
 
 ---
 

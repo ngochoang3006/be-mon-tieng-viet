@@ -98,7 +98,7 @@ const MATH_CLOCK_SCHEDULE = {
 };
 
 // State Toán Lớp 1
-let currentMathTab = 'numbers'; // 'numbers' | 'calc' | 'compare' | 'sequence' | 'geometry'
+let currentMathTab = 'numbers'; // 'numbers' | 'calc' | 'compare' | 'sequence' | 'geometry' | 'wordPos'
 let mathClockTickOn = false;
 let mathClockTickTimer = null;
 let mathClockSec = 0;
@@ -188,7 +188,7 @@ let mathBondTarget = 8;
 let mathBondSelectedA = 5;
 
 // Tab 2: Cộng & Trừ
-let mathCalcMode = 'max10'; // 'max10' | 'max20' | 'sakura' | 'max100' | 'onlyPlus' | 'onlyMinus'
+let mathCalcMode = 'max10'; // 'max10' | 'max20' | 'sakura' | 'max100' | 'onlyPlus' | 'onlyMinus' | 'threeNums'
 let mathCalcShowVisual = true;
 let mathCalcQuestions = [];
 let mathCalcIndex = 0;
@@ -239,7 +239,8 @@ function switchMathSubTab(subtab) {
     calc: ['mathPaneCalc', 'mathTabCalc'],
     compare: ['mathPaneCompare', 'mathTabCompare'],
     sequence: ['mathPaneSequence', 'mathTabSequence'],
-    geometry: ['mathPaneGeometry', 'mathTabGeometry']
+    geometry: ['mathPaneGeometry', 'mathTabGeometry'],
+    wordPos: ['mathPaneWordPos', 'mathTabWordPos']
   };
 
   Object.entries(tabs).forEach(([k, [paneId, btnId]]) => {
@@ -263,6 +264,7 @@ function switchMathSubTab(subtab) {
     renderMathRuler();
     renderMathDays();
   }
+  else if (subtab === 'wordPos') initMathWordPosTab();
 }
 
 function stopMathClockTick() {
@@ -465,10 +467,40 @@ function initMathCalcGame(mode = mathCalcMode) {
   let guard = 0;
   while (mathCalcQuestions.length < 10 && guard < 260) {
     guard++;
-    let a, b, ans, op, sakura = null;
-    const maxLim = mode === 'max100' ? 99 : (mode === 'max20' || mode === 'sakura' ? 20 : 10);
+    let a, b, c = 0, ans, op, op2 = null, mid = 0, isThree = false, sakura = null;
+    const maxLim = mode === 'max100' ? 99 : (mode === 'max20' || mode === 'sakura' || mode === 'threeNums' ? 20 : 10);
 
-    if (mode === 'sakura') {
+    if (mode === 'threeNums') {
+      isThree = true;
+      const pattern = ['++', '+-', '-+', '--'][mathCalcQuestions.length % 4];
+      op = pattern[0];
+      op2 = pattern[1];
+      if (pattern === '++') {
+        a = 2 + Math.floor(Math.random() * 6);
+        b = 1 + Math.floor(Math.random() * 5);
+        mid = a + b;
+        c = 1 + Math.floor(Math.random() * Math.max(2, 18 - mid));
+        ans = mid + c;
+      } else if (pattern === '+-') {
+        a = 3 + Math.floor(Math.random() * 7);
+        b = 2 + Math.floor(Math.random() * 7);
+        mid = a + b;
+        c = 1 + Math.floor(Math.random() * Math.max(1, mid - 1));
+        ans = mid - c;
+      } else if (pattern === '-+') {
+        a = 6 + Math.floor(Math.random() * 9);
+        b = 1 + Math.floor(Math.random() * (a - 2));
+        mid = a - b;
+        c = 1 + Math.floor(Math.random() * Math.max(2, 18 - mid));
+        ans = mid + c;
+      } else {
+        a = 8 + Math.floor(Math.random() * 10);
+        b = 2 + Math.floor(Math.random() * Math.max(2, a - 4));
+        mid = a - b;
+        c = 1 + Math.floor(Math.random() * Math.max(1, mid));
+        ans = mid - c;
+      }
+    } else if (mode === 'sakura') {
       op = Math.random() < 0.55 ? '+' : '-';
       if (op === '+') {
         const pair = sakuraAdd[Math.floor(Math.random() * sakuraAdd.length)];
@@ -519,7 +551,7 @@ function initMathCalcGame(mode = mathCalcMode) {
       }
     }
 
-    const sig = `${a}${op}${b}`;
+    const sig = isThree ? `${a}${op}${b}${op2}${c}` : `${a}${op}${b}`;
     if (usedPairs.has(sig)) continue;
     usedPairs.add(sig);
 
@@ -532,7 +564,7 @@ function initMathCalcGame(mode = mathCalcMode) {
     }
 
     mathCalcQuestions.push({
-      a, b, op, ans, sakura,
+      a, b, c, op, op2, mid, ans, isThree, sakura,
       choices: shuffleArray(Array.from(choices)),
       emoji: ['🦖', '🦕', '🚗', '🚅', '🍎', '⭐'][Math.floor(Math.random() * 6)]
     });
@@ -547,8 +579,26 @@ function initMathCalcGame(mode = mathCalcMode) {
   loadMathCalcQuestion();
 }
 
+function formatCalcEquation(q) {
+  const op1 = q.op === '-' ? '−' : '+';
+  if (q.isThree) {
+    const op2 = q.op2 === '-' ? '−' : '+';
+    return `${q.a} ${op1} ${q.b} ${op2} ${q.c}`;
+  }
+  return `${q.a} ${op1} ${q.b}`;
+}
+
 function speakCalcEquation(q, withResult = false, onEndCallback = null) {
   const opKey = q.op === '+' ? 'math_op_plus' : 'math_op_minus';
+  if (q.isThree) {
+    const op2Key = q.op2 === '+' ? 'math_op_plus' : 'math_op_minus';
+    const keys = withResult
+      ? [`math_v_${q.a}`, opKey, `math_v_${q.b}`, op2Key, `math_v_${q.c}`, 'math_eq_word', `math_v_${q.ans}`]
+      : [`math_v_${q.a}`, opKey, `math_v_${q.b}`, op2Key, `math_v_${q.c}`, 'math_q_eq'];
+    const fb = `${q.a} ${q.op === '+' ? 'cộng' : 'trừ'} ${q.b} ${q.op2 === '+' ? 'cộng' : 'trừ'} ${q.c} ${withResult ? `bằng ${q.ans}` : 'bằng mấy'}`;
+    window.soundMgr.playAudioSequence(keys, onEndCallback, fb);
+    return;
+  }
   const keys = withResult
     ? [`math_v_${q.a}`, opKey, `math_v_${q.b}`, 'math_eq_word', `math_v_${q.ans}`]
     : [`math_v_${q.a}`, opKey, `math_v_${q.b}`, 'math_q_eq'];
@@ -567,6 +617,20 @@ function renderCalcVisualBox(q) {
   }
   box.style.display = 'flex';
   box.innerHTML = '';
+
+  if (q.isThree) {
+    const op1Sym = q.op === '-' ? '−' : '+';
+    const op2Sym = q.op2 === '-' ? '−' : '+';
+    box.innerHTML = `
+      <div class="sakura-math-card">
+        <div class="sakura-step-badge">🔢 Tính 3 số từ trái sang phải (MEXT 小1: 3つの かず)</div>
+        <div class="sakura-explain" style="margin-top:6px;">
+          <div><strong>Bước 1:</strong> ${q.a} ${op1Sym} ${q.b} = <strong>${q.mid}</strong></div>
+          <div><strong>Bước 2:</strong> <strong>${q.mid}</strong> ${op2Sym} ${q.c} = <span class="sakura-qmark">?</span></div>
+        </div>
+      </div>`;
+    return;
+  }
 
   if (q.sakura) {
     if (q.sakura.type === 'add') {
@@ -700,8 +764,18 @@ function loadMathCalcQuestion() {
   document.getElementById('mathCalcScoreText').innerText = `⭐ ${mathCalcScore} điểm`;
 
   document.getElementById('mathEqA').innerText = q.a;
-  document.getElementById('mathEqOp').innerText = q.op;
+  document.getElementById('mathEqOp').innerText = q.op === '-' ? '−' : '+';
   document.getElementById('mathEqB').innerText = q.b;
+  const op2El = document.getElementById('mathEqOp2');
+  const eqCEl = document.getElementById('mathEqC');
+  if (op2El && eqCEl) {
+    op2El.style.display = q.isThree ? 'flex' : 'none';
+    eqCEl.style.display = q.isThree ? 'flex' : 'none';
+    if (q.isThree) {
+      op2El.innerText = q.op2 === '-' ? '−' : '+';
+      eqCEl.innerText = q.c;
+    }
+  }
   const ansSlot = document.getElementById('mathEqAns');
   ansSlot.innerText = '?';
   ansSlot.classList.remove('solved');
@@ -739,11 +813,13 @@ function loadMathCalcQuestion() {
         mathCalcScore += pts;
         addMathSessionScore(pts);
         const opWordKey = q.op === '+' ? 'math_op_plus' : 'math_op_minus';
-        window.recordAnswer?.(`math_${q.a}_${q.op}_${q.b}`, true, {
-          label: `${q.a} ${q.op} ${q.b} = ${q.ans}`,
-          mode: 'math',
-          audioKey: `math_v_${q.a},${opWordKey},math_v_${q.b},math_q_eq`
-        });
+        const op2WordKey = q.op2 === '+' ? 'math_op_plus' : 'math_op_minus';
+        const recId = q.isThree ? `math_${q.a}_${q.op}_${q.b}_${q.op2}_${q.c}` : `math_${q.a}_${q.op}_${q.b}`;
+        const recAudio = q.isThree
+          ? `math_v_${q.a},${opWordKey},math_v_${q.b},${op2WordKey},math_v_${q.c},math_q_eq`
+          : `math_v_${q.a},${opWordKey},math_v_${q.b},math_q_eq`;
+        const eqText = `${formatCalcEquation(q)} = ${q.ans}`;
+        window.recordAnswer?.(recId, true, { label: eqText, mode: 'math', audioKey: recAudio });
 
         document.getElementById('mathCalcStreakBadge').innerText = `🔥 Chuỗi x${mathCalcStreak}`;
         document.getElementById('mathCalcScoreText').innerText = `⭐ ${mathCalcScore} điểm`;
@@ -751,7 +827,7 @@ function loadMathCalcQuestion() {
         window.soundMgr.playCorrect();
         fireConfetti();
         if (typeof showToast === 'function') {
-          showToast(`🎉 Chuẩn luôn! ${q.a} ${q.op} ${q.b} = ${q.ans}!`);
+          showToast(`🎉 Chuẩn luôn! ${eqText}!`);
         }
 
         let calcAdvanced = false;
@@ -767,10 +843,15 @@ function loadMathCalcQuestion() {
       } else {
         btn.classList.add('wrong');
         const opWordKey = q.op === '+' ? 'math_op_plus' : 'math_op_minus';
-        window.recordAnswer?.(`math_${q.a}_${q.op}_${q.b}`, false, {
-          label: `${q.a} ${q.op} ${q.b} = ${q.ans}`,
+        const op2WordKey = q.op2 === '+' ? 'math_op_plus' : 'math_op_minus';
+        const recId = q.isThree ? `math_${q.a}_${q.op}_${q.b}_${q.op2}_${q.c}` : `math_${q.a}_${q.op}_${q.b}`;
+        const recAudio = q.isThree
+          ? `math_v_${q.a},${opWordKey},math_v_${q.b},${op2WordKey},math_v_${q.c},math_q_eq`
+          : `math_v_${q.a},${opWordKey},math_v_${q.b},math_q_eq`;
+        window.recordAnswer?.(recId, false, {
+          label: `${formatCalcEquation(q)} = ${q.ans}`,
           mode: 'math',
-          audioKey: `math_v_${q.a},${opWordKey},math_v_${q.b},math_q_eq`
+          audioKey: recAudio
         });
         mathCalcStreak = 0;
         document.getElementById('mathCalcStreakBadge').innerText = `🔥 Chuỗi x0`;
@@ -1929,4 +2010,312 @@ function renderMathDays() {
     };
     grid.appendChild(btn);
   });
+}
+
+// ========================================================
+// PHẦN 6: VỊ TRÍ KHÔNG GIAN & THỨ TỰ (VN KNTT 2026 & MEXT なんばんめ) + TOÁN LỜI VĂN
+// ========================================================
+const MATH_POSITIONS_DATA = [
+  { id: 'pos_up', icon: '⬆️', title: 'Ở trên (うえ)', desc: 'Nằm phía cao hơn vật khác. Ví dụ: Ngôi sao ở trên cùng trên kệ.', audioKey: 'math_pos_1' },
+  { id: 'pos_down', icon: '⬇️', title: 'Ở dưới (した)', desc: 'Nằm phía thấp hơn vật khác. Ví dụ: Tàu đồ chơi ở dưới gấu bông.', audioKey: 'math_pos_2' },
+  { id: 'pos_left', icon: '⬅️', title: 'Bên trái (ひだり)', desc: 'Nằm về phía tay trái của bé. Đầu đoàn tàu đang hướng sang trái.', audioKey: 'math_pos_3' },
+  { id: 'pos_right', icon: '➡️', title: 'Bên phải (みぎ)', desc: 'Nằm về phía tay phải của bé. Quả táo ở toa cuối cùng bên phải.', audioKey: 'math_pos_4' },
+  { id: 'pos_mid', icon: '↔️', title: 'Ở giữa (まんなか)', desc: 'Nằm ở chính giữa hai bạn hai bên. Gấu bông ở giữa sao và tàu.', audioKey: 'math_pos_5' },
+  { id: 'pos_order', icon: '🚆', title: 'Thứ tự (なんばんめ)', desc: 'Đếm từ trái sang phải: Thứ 1, Thứ 2, Thứ 3... Khác với đếm tổng cộng tất cả!', audioKey: 'math_pos_6' }
+];
+
+const MATH_POS_TRAIN_ITEMS = [
+  { id: 'train_1', pos: 1, icon: '🦖', name: 'T-Rex', ja: '1ばんめ' },
+  { id: 'train_2', pos: 2, icon: '🦕', name: 'Cổ Dài', ja: '2ばんめ' },
+  { id: 'train_3', pos: 3, icon: '🐉', name: 'Rồng Lửa', ja: '3ばんめ' },
+  { id: 'train_4', pos: 4, icon: '🚗', name: 'Xe Đỏ', ja: '4ばんめ' },
+  { id: 'train_5', pos: 5, icon: '🍎', name: 'Quả Táo', ja: '5ばんめ' }
+];
+
+const MATH_POS_SHELF_ITEMS = [
+  { id: 'shelf_top', slot: 'Ở trên', icon: '🌟', name: 'Ngôi sao' },
+  { id: 'shelf_mid', slot: 'Ở giữa', icon: '🐻', name: 'Gấu bông' },
+  { id: 'shelf_bot', slot: 'Ở dưới', icon: '🚂', name: 'Tàu hỏa' }
+];
+
+const MATH_POS_CHALLENGES = [
+  { prompt: 'Từ TRÁI sang PHẢI, chạm vào bạn đứng THỨ 3 (3ばんめ)!', targetId: 'train_3', audioKey: 'math_pos_q1', okMsg: 'Đúng rồi! Rồng Lửa đứng ở toa thứ 3 từ trái sang phải!' },
+  { prompt: 'Chạm vào bạn đứng ĐẦU TIÊN bên TRÁI đoàn tàu!', targetId: 'train_1', audioKey: 'math_pos_q2', okMsg: 'Chuẩn! T-Rex đứng đầu tiên bên trái đoàn tàu!' },
+  { prompt: 'Chạm vào món đồ nằm Ở TRÊN CÙNG trên kệ đồ chơi!', targetId: 'shelf_top', audioKey: 'math_pos_q3', okMsg: 'Tuyệt vời! Ngôi sao nằm ở tầng trên cùng!' },
+  { prompt: 'Chạm vào món đồ nằm Ở GIỮA trên kệ đồ chơi!', targetId: 'shelf_mid', audioKey: 'math_pos_q4', okMsg: 'Chính xác! Gấu bông nằm ở giữa Ngôi sao và Tàu hỏa!' },
+  { prompt: 'Chạm vào món đồ nằm Ở DƯỚI CÙNG trên kệ đồ chơi!', targetId: 'shelf_bot', audioKey: 'math_pos_q5', okMsg: 'Giỏi lắm! Tàu hỏa nằm ở tầng dưới cùng!' },
+  { prompt: 'Từ TRÁI sang PHẢI, chạm vào món ở toa THỨ 5 bên PHẢI nhất!', targetId: 'train_5', audioKey: 'math_pos_q6', okMsg: 'Xuất sắc! Quả Táo nằm ở toa thứ 5 bên phải nhất!' }
+];
+
+const MATH_WORD_PROBLEMS_DATA = [
+  {
+    id: 'wp1', badge: '🌸 KNTT: Thêm vào', emoji: '🐦',
+    prompt: 'Trên cành cây có 5 chú chim. Bay tới thêm 3 chú chim nữa. Hỏi trên cành cây có tất cả mấy chú chim?',
+    diagram: '5 🐦  +  3 🐦  =  ? 🐦',
+    ans: 8, choices: [6, 7, 8, 9],
+    explain: '5 + 3 = 8 chú chim',
+    audioKey: 'math_wp_1'
+  },
+  {
+    id: 'wp2', badge: '🌸 KNTT: Bớt đi', emoji: '🍬',
+    prompt: 'Bảo Long có 9 cái kẹo. Con chia cho em 4 cái kẹo. Hỏi Bảo Long còn lại mấy cái kẹo?',
+    diagram: '9 🍬  −  4 🍬  =  ? 🍬',
+    ans: 5, choices: [4, 5, 6, 13],
+    explain: '9 − 4 = 5 cái kẹo',
+    audioKey: 'math_wp_2'
+  },
+  {
+    id: 'wp3', badge: '🇯🇵 MEXT: なんばんめ', emoji: '🚅',
+    prompt: 'Xếp hàng lên tàu Shinkansen, phía trước Bảo Long có 3 bạn nhỏ. Hỏi Bảo Long đứng ở vị trí thứ mấy?',
+    diagram: '🧒 👧 👦  →  4️⃣ Bảo Long',
+    ans: 4, choices: [2, 3, 4, 5],
+    explain: '3 bạn phía trước + 1 là Bảo Long = vị trí thứ 4!',
+    audioKey: 'math_wp_3'
+  },
+  {
+    id: 'wp4', badge: '🦕 Cộng qua 10 (Sakura)', emoji: '🦖',
+    prompt: 'Hộp trái có 8 mô hình khủng long. Hộp phải có 5 mô hình khủng long. Cả hai hộp có tất cả bao nhiêu mô hình?',
+    diagram: '8 🦖  +  5 🦕  =  (8 + 2) + 3  =  ?',
+    ans: 13, choices: [12, 13, 14, 15],
+    explain: '8 + 5 = 13 mô hình',
+    audioKey: 'math_wp_4'
+  },
+  {
+    id: 'wp5', badge: '🎈 Trừ qua 10 (Sakura)', emoji: '🎈',
+    prompt: 'Cửa hàng có 14 quả bóng bay. Buổi sáng đã bán đi 6 quả. Hỏi cửa hàng còn lại bao nhiêu quả bóng bay?',
+    diagram: '14 🎈  −  6 🎈  =  (10 − 6) + 4  =  ?',
+    ans: 8, choices: [7, 8, 9, 10],
+    explain: '14 − 6 = 8 quả bóng bay',
+    audioKey: 'math_wp_5'
+  },
+  {
+    id: 'wp6', badge: '💯 KNTT HK2: Tròn chục', emoji: '🌷',
+    prompt: 'Lớp 1A trồng được 20 cây hoa, lớp 1B trồng được 30 cây hoa. Cả hai lớp trồng được tất cả bao nhiêu cây hoa?',
+    diagram: '2 chục (20)  +  3 chục (30)  =  ? cây',
+    ans: 50, choices: [10, 40, 50, 60],
+    explain: '20 + 30 = 50 cây hoa',
+    audioKey: 'math_wp_6'
+  },
+  {
+    id: 'wp7', badge: '🇯🇵 MEXT: 3つの かず', emoji: '🚌',
+    prompt: 'Trên xe buýt đang có 7 hành khách. Tới trạm đầu lên thêm 3 người, sau đó xuống 2 người. Trên xe bây giờ có mấy người?',
+    diagram: '7  +  3  −  2  =  10  −  2  =  ?',
+    ans: 8, choices: [6, 8, 9, 10],
+    explain: '7 + 3 = 10; 10 − 2 = 8 người',
+    audioKey: 'math_wp_7'
+  },
+  {
+    id: 'wp8', badge: '🍓 Cộng không nhớ < 20', emoji: '🍓',
+    prompt: 'Trong giỏ có 12 quả dâu tây đỏ và 6 quả dâu tây trắng. Trong giỏ có tất cả bao nhiêu quả dâu tây?',
+    diagram: '12 🍓  +  6 🤍  =  ? quả',
+    ans: 18, choices: [6, 16, 18, 20],
+    explain: '12 + 6 = 18 quả dâu tây',
+    audioKey: 'math_wp_8'
+  }
+];
+
+let mathPosChallengeIdx = 0;
+let mathWpList = [];
+let mathWpIdx = 0;
+let mathWpScore = 0;
+
+function initMathWordPosTab() {
+  renderMathPosCards();
+  renderMathPosScene();
+  initMathWordProblemGame();
+}
+
+function renderMathPosCards() {
+  const grid = document.getElementById('mathPosCardsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  MATH_POSITIONS_DATA.forEach(p => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'math-pos-card';
+    card.innerHTML = `
+      <div class="math-pos-ico">${p.icon}</div>
+      <div class="math-pos-title">${p.title}</div>
+      <div class="math-pos-desc">${p.desc}</div>
+    `;
+    card.onclick = () => {
+      window.soundMgr.playPop();
+      window.soundMgr.playAudioFile(p.audioKey, null, `${p.title}. ${p.desc}`);
+      addMathSessionScore(2);
+      if (typeof showToast === 'function') showToast(`${p.icon} ${p.title}`);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function renderMathPosScene() {
+  const promptEl = document.getElementById('mathPosChallengePrompt');
+  const stage = document.getElementById('mathPosSceneStage');
+  const btnHear = document.getElementById('btnHearMathPosChallenge');
+  if (!promptEl || !stage) return;
+
+  const ch = MATH_POS_CHALLENGES[mathPosChallengeIdx % MATH_POS_CHALLENGES.length];
+  promptEl.innerText = ch.prompt;
+  if (btnHear) {
+    btnHear.onclick = () => {
+      window.soundMgr.playClick();
+      window.soundMgr.playAudioFile(ch.audioKey, null, ch.prompt);
+    };
+  }
+
+  stage.innerHTML = `
+    <div class="math-pos-train-box">
+      <div class="math-pos-label">🚂 Đoàn tàu thứ tự (Đếm từ ⬅️ Trái sang ➡️ Phải):</div>
+      <div class="math-pos-train-row">
+        ${MATH_POS_TRAIN_ITEMS.map(item => `
+          <button type="button" class="math-pos-slot-btn" data-pid="${item.id}">
+            <span class="math-pos-num">${item.pos}</span>
+            <span class="math-pos-slot-ico">${item.icon}</span>
+            <span class="math-pos-slot-name">${item.name}</span>
+            <span class="math-pos-slot-ja">${item.ja}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="math-pos-shelf-box">
+      <div class="math-pos-label">📚 Kệ đồ chơi (Trên • Giữa • Dưới):</div>
+      <div class="math-pos-shelf-col">
+        ${MATH_POS_SHELF_ITEMS.map(item => `
+          <button type="button" class="math-pos-shelf-btn" data-pid="${item.id}">
+            <span class="math-pos-shelf-tag">${item.slot}</span>
+            <span style="font-size:24px;">${item.icon}</span>
+            <span style="font-weight:900; color:#1e293b;">${item.name}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  stage.querySelectorAll('button[data-pid]').forEach(btn => {
+    btn.onclick = () => {
+      const pid = btn.dataset.pid;
+      window.soundMgr.stopAll();
+      if (pid === ch.targetId) {
+        btn.classList.add('correct');
+        window.soundMgr.playCorrect();
+        fireConfetti();
+        addMathSessionScore(5);
+        awardStars?.(3, 'Định hướng vị trí siêu chuẩn!');
+        if (typeof showToast === 'function') showToast(`🎯 ${ch.okMsg}`);
+        const myNav = window.appNavEpoch || 0;
+        const myMathEp = mathEpoch;
+        window.soundMgr.playPraiseThen(false,
+          () => (window.appNavEpoch || 0) === myNav && mathEpoch === myMathEp && currentMathTab === 'wordPos',
+          () => {
+            mathPosChallengeIdx = (mathPosChallengeIdx + 1) % MATH_POS_CHALLENGES.length;
+            renderMathPosScene();
+          }
+        );
+      } else {
+        btn.classList.add('wrong');
+        window.soundMgr.playWrong();
+        window.soundMgr.speakTryAgain();
+      }
+    };
+  });
+}
+
+function initMathWordProblemGame() {
+  mathEpoch++;
+  mathWpList = shuffleArray(MATH_WORD_PROBLEMS_DATA);
+  mathWpIdx = 0;
+  mathWpScore = 0;
+  const playEl = document.getElementById('mathWpPlayStage');
+  const winEl = document.getElementById('mathWpVictoryStage');
+  if (playEl) playEl.style.display = 'block';
+  if (winEl) winEl.style.display = 'none';
+  loadMathWordProblemQuestion();
+}
+
+function loadMathWordProblemQuestion() {
+  if (mathWpIdx >= mathWpList.length) {
+    showMathWordProblemVictory();
+    return;
+  }
+  const q = mathWpList[mathWpIdx];
+  const myNav = window.appNavEpoch || 0;
+  const myMathEp = mathEpoch;
+
+  document.getElementById('mathWpProgressText').innerText = `Bài ${mathWpIdx + 1} / ${mathWpList.length}`;
+  document.getElementById('mathWpScoreText').innerText = `⭐ ${mathWpScore} điểm`;
+  document.getElementById('mathWpBadge').innerText = `${q.emoji} ${q.badge}`;
+  document.getElementById('mathWpPrompt').innerText = q.prompt;
+  document.getElementById('mathWpDiagram').innerText = `Sơ đồ gợi ý: ${q.diagram}`;
+
+  const btnHear = document.getElementById('btnHearMathWp');
+  if (btnHear) {
+    btnHear.onclick = () => {
+      window.soundMgr.playClick();
+      window.soundMgr.playAudioFile(q.audioKey, null, q.prompt);
+    };
+  }
+  setTimeout(() => {
+    if ((window.appNavEpoch || 0) === myNav && mathEpoch === myMathEp && currentMathTab === 'wordPos') {
+      window.soundMgr.playAudioFile(q.audioKey, null, q.prompt);
+    }
+  }, 80);
+
+  const optsGrid = document.getElementById('mathWpOptionsGrid');
+  optsGrid.innerHTML = '';
+  let locked = false;
+  shuffleArray(q.choices).forEach(num => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'math-ans-btn';
+    btn.innerText = num;
+    btn.onclick = () => {
+      if (locked || btn.classList.contains('correct') || btn.classList.contains('wrong')) return;
+      window.soundMgr.stopAll();
+      if (num === q.ans) {
+        locked = true;
+        btn.classList.add('correct');
+        mathWpScore += 15;
+        addMathSessionScore(15);
+        window.recordAnswer?.(`math_${q.id}`, true, {
+          label: `${q.explain}`,
+          mode: 'math',
+          audioKey: q.audioKey
+        });
+        document.getElementById('mathWpScoreText').innerText = `⭐ ${mathWpScore} điểm`;
+        window.soundMgr.playCorrect();
+        fireConfetti();
+        if (typeof showToast === 'function') showToast(`🎉 Chính xác! ${q.explain}!`);
+        window.soundMgr.playPraiseThen(false,
+          () => (window.appNavEpoch || 0) === myNav && mathEpoch === myMathEp && currentMathTab === 'wordPos',
+          () => {
+            mathWpIdx++;
+            loadMathWordProblemQuestion();
+          }
+        );
+      } else {
+        btn.classList.add('wrong');
+        window.recordAnswer?.(`math_${q.id}`, false, {
+          label: `${q.explain}`,
+          mode: 'math',
+          audioKey: q.audioKey
+        });
+        window.soundMgr.playWrong();
+        window.soundMgr.speakTryAgain();
+        if (typeof showToast === 'function') showToast(`💡 Nhìn sơ đồ gợi ý rồi đếm lại nhé: ${q.diagram}`);
+      }
+    };
+    optsGrid.appendChild(btn);
+  });
+}
+
+function showMathWordProblemVictory() {
+  fireConfetti();
+  window.soundMgr.playVictory();
+  window.soundMgr.playAudioFile('cheer_math_win', null, 'Hoan hô Bảo Long giải toán có lời văn siêu đỉnh quá!');
+  window.markDailyStep?.('play');
+  if (typeof awardStars === 'function') awardStars(15, 'Hoàn thành 8 bài Toán có lời văn Lớp 1!');
+  document.getElementById('mathWpPlayStage').style.display = 'none';
+  document.getElementById('mathWpVictoryStage').style.display = 'block';
+  document.getElementById('mathWpVictoryScore').innerText =
+    `Bảo Long đạt ${mathWpScore} điểm Toán Lời Văn và nhận thêm +15 ⭐ vào Kho Báu!`;
 }

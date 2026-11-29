@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ứng dụng học Tiếng Việt, Toán, Đạo đức, Tự nhiên Đời sống, Âm nhạc, Mỹ thuật, Tiếng Nhật Tiểu học và Tiếng Anh cho bé Bảo Long hoàn toàn offline.">
+  <meta name="description" content="Ứng dụng học Tiếng Việt, Toán, Tự nhiên &amp; Xã hội, Đạo đức, Hoạt động trải nghiệm, Âm nhạc, Mỹ thuật, Tiếng Nhật Tiểu học và Tiếng Anh chuẩn CT GDPT 2018 (KNTT 2026) &amp; MEXT 令和6年度 hoàn toàn offline.">
   <meta name="theme-color" content="#0284c7">
   <title>Bảo Long Thám Hiểm Tiếng Việt - Học Đọc &amp; Đánh Vần</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="images/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261129v22">
+  <link rel="stylesheet" href="style.css?v=20261129v23">
   <!-- Google Fonts chuẩn trẻ thơ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,9 +92,9 @@
             <span class="mode-ico">🧮</span>
             <span class="mode-label">Toán Lớp 1</span>
           </button>
-          <button type="button" class="mode-pill mode-pill-science" data-mode="science_life" title="Tự nhiên &amp; Đời sống">
+          <button type="button" class="mode-pill mode-pill-science" data-mode="science_life" title="Tự nhiên &amp; Xã hội">
             <span class="mode-ico">🌿</span>
-            <span class="mode-label">Tự nhiên &amp; Đời sống</span>
+            <span class="mode-label">Tự nhiên &amp; Xã hội</span>
           </button>
           <button type="button" class="mode-pill mode-pill-ethics" data-mode="ethics" title="Đạo Đức Lớp 1">
             <span class="mode-ico">🌱</span>
@@ -257,19 +257,19 @@
         <div class="section-header-flex">
           <div>
             <h3 class="section-blue-title" style="color: #be123c;">
-              <span>✍️</span> 6 Quy Tắc Chính Tả Vàng Lớp 1 (Không bao giờ viết sai!)
+              <span>✍️</span> 8 Quy Tắc Chính Tả &amp; Viết Hoa Lớp 1 (KNTT 2026)
             </h3>
-            <p class="section-sub-desc">Chạm từng thẻ quy tắc để nghe cô/ba đọc bí kíp phân biệt <strong>c / k, g / gh, ng / ngh, ch / tr, s / x, l / n</strong> nhé!</p>
+            <p class="section-sub-desc">Chạm từng thẻ để nghe cô/ba đọc bí kíp phân biệt <strong>c / k, g / gh, ng / ngh, ch / tr, s / x, l / n, i / y</strong> và quy tắc viết hoa tên riêng nhé!</p>
           </div>
           <button type="button" class="challenge-btn" id="btnStartOrthoQuiz" style="padding: 9px 18px; font-size: 14px;">
-            🎯 Chơi Đố Chính Tả (12 câu)
+            🎯 Chơi Đố Chính Tả (14 câu)
           </button>
         </div>
         <div class="orthography-rules-grid" id="orthographyRulesGrid"></div>
 
         <div id="orthoQuizStage" class="ortho-quiz-box" style="display: none;">
           <div class="game-score-row" style="margin-bottom: 10px;">
-            <span class="game-progress-text" id="orthoQuizProgress">Câu 1 / 12</span>
+            <span class="game-progress-text" id="orthoQuizProgress">Câu 1 / 14</span>
             <span class="game-stars" id="orthoQuizScore">⭐ 0 điểm</span>
             <button type="button" class="tool-chip" id="btnCloseOrthoQuiz">✖️ Đóng bài đố</button>
           </div>
@@ -282,6 +282,7 @@
           <div class="quiz-options-grid" id="orthoQuizOptionsGrid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; margin: 0 auto;"></div>
         </div>
       </div>
+      <div id="vnPostureHost"></div>
       <div id="minimalPairHost"></div>
     </section>
 
@@ -492,9 +493,9 @@
          ======================================================== -->
     <section id="mathContainer" style="display: none;">
       <div class="math-banner-box">
-        <div class="dino-badge">🧮 TOÁN LỚP 1 THÔNG MINH • CHUẨN TIỂU HỌC 🦖</div>
+        <div class="dino-badge">🧮 TOÁN LỚP 1 • CT GDPT 2018 (KNTT 2026) &amp; MEXT 令和6年度 算数 🦖</div>
         <h2 class="dino-banner-title">Vương Quốc Toán Học Của Bảo Long</h2>
-        <p class="dino-banner-desc">Cùng Khủng Long và Tàu Shinkansen học đếm số 0–100, làm phép Cộng Trừ có hình minh họa, So sánh &gt; &lt; =, Tìm số bí ẩn, Hình học và Xem Đồng hồ cực dễ hiểu nhé!</p>
+        <p class="dino-banner-desc">Học đếm số 0–100, Cộng Trừ &amp; Tính 3 số (3つの かず), So sánh &gt; &lt; =, Tìm số bí ẩn, Toán Lời Văn – Vị Trí Không Gian (なんばんめ), Hình 2D/3D, Thước cm &amp; Đồng hồ cực dễ hiểu!</p>
         <div class="math-session-badge" id="mathSessionStars">⭐ Điểm Toán hôm nay: 0</div>
       </div>
 
@@ -514,6 +515,9 @@
         </button>
         <button type="button" class="game-tab-btn" id="mathTabGeometry" onclick="switchMathSubTab('geometry')">
           <span>📐</span><span>Hình &amp; Đồng Hồ</span>
+        </button>
+        <button type="button" class="game-tab-btn" id="mathTabWordPos" onclick="switchMathSubTab('wordPos')">
+          <span>📝</span><span>Lời Văn &amp; Vị Trí</span>
         </button>
       </div>
 
@@ -621,6 +625,7 @@
             <button type="button" class="tool-chip math-calc-filter" data-mode="max100">💯 Phạm vi 100 (HK2)</button>
             <button type="button" class="tool-chip math-calc-filter" data-mode="onlyPlus">➕ Chỉ Cộng</button>
             <button type="button" class="tool-chip math-calc-filter" data-mode="onlyMinus">➖ Chỉ Trừ</button>
+            <button type="button" class="tool-chip math-calc-filter" data-mode="threeNums">🔢 Tính 3 số (MEXT)</button>
             <button type="button" class="tool-chip" id="btnToggleCalcVisual" style="background:#fef9c3; color:#854d0e; border-color:#facc15;">👁️ Hình đếm: BẬT</button>
           </div>
 
@@ -628,6 +633,8 @@
             <div class="math-eq-box" id="mathEqA">4</div>
             <div class="math-eq-op" id="mathEqOp">+</div>
             <div class="math-eq-box" id="mathEqB">3</div>
+            <div class="math-eq-op" id="mathEqOp2" style="display: none;">+</div>
+            <div class="math-eq-box" id="mathEqC" style="display: none;">2</div>
             <div class="math-eq-op">=</div>
             <div class="math-eq-ans" id="mathEqAns">?</div>
           </div>
@@ -846,6 +853,57 @@
           </div>
         </div>
       </div>
+
+      <!-- PANE 6: TOÁN CÓ LỜI VĂN & VỊ TRÍ KHÔNG GIAN (KNTT 2026 & MEXT なんばんめ) -->
+      <div class="math-sub-pane" id="mathPaneWordPos" style="display: none;">
+        <div class="alpha-section-card" style="border-color: #f9a8d4; border-bottom-color: #ec4899;">
+          <div class="section-header-flex" style="margin-bottom: 10px;">
+            <div>
+              <h3 class="section-blue-title" style="color: #be185d; margin: 0;">
+                <span>🧭</span> Vị Trí Không Gian (KNTT) &amp; Thứ Tự なんばんめ (MEXT 小1)
+              </h3>
+              <p class="section-sub-desc" style="margin: 4px 0 0 0;">Chạm từng thẻ để nghe phân biệt Trên – Dưới – Trái – Phải – Giữa – Thứ tự, rồi thử sức trên Đoàn Tàu nhé!</p>
+            </div>
+          </div>
+          <div class="math-pos-cards-grid" id="mathPosCardsGrid"></div>
+
+          <div class="math-pos-scene-box">
+            <div class="section-header-flex" style="margin-bottom: 10px;">
+              <div style="font-size: 16px; font-weight: 900; color: #9d174d;" id="mathPosChallengePrompt">Từ TRÁI sang PHẢI, chạm vào bạn đứng THỨ 3!</div>
+              <button type="button" class="btn-hear-hint" id="btnHearMathPosChallenge"><span>🔊</span> Nghe câu đố vị trí</button>
+            </div>
+            <div id="mathPosSceneStage"></div>
+          </div>
+        </div>
+
+        <div class="alpha-section-card" style="margin-top: 18px; border-color: #93c5fd; border-bottom-color: #0284c7;">
+          <div id="mathWpPlayStage">
+            <div class="game-score-row">
+              <span class="game-progress-text" id="mathWpProgressText">Bài 1 / 8</span>
+              <span class="game-stars" id="mathWpScoreText">⭐ 0 điểm</span>
+            </div>
+            <div class="math-wp-card">
+              <div class="math-wp-badge" id="mathWpBadge">🌸 KNTT: Thêm vào</div>
+              <div class="math-wp-prompt" id="mathWpPrompt">Đang tải đề toán...</div>
+              <div class="math-wp-diagram" id="mathWpDiagram">5 + 3 = ?</div>
+              <button type="button" class="btn-hear-hint" id="btnHearMathWp" style="margin: 10px auto 0 auto;">
+                <span>🔊</span> Nghe đọc đề toán
+              </button>
+            </div>
+            <div class="math-options-grid" id="mathWpOptionsGrid"></div>
+          </div>
+
+          <div id="mathWpVictoryStage" class="game-victory-box" style="display: none;">
+            <div class="victory-emojis">📝🚂🏆🌟</div>
+            <h2 class="victory-title" style="color: #0284c7;">SIÊU GIẢI TOÁN CÓ LỜI VĂN!</h2>
+            <p class="victory-desc" id="mathWpVictoryScore">Bảo Long đã hoàn thành 8 bài Toán có lời văn Lớp 1!</p>
+            <div class="victory-actions">
+              <button type="button" class="challenge-btn" onclick="initMathWordProblemGame()">🔄 Giải 8 bài mới</button>
+              <button type="button" class="home-btn" onclick="switchMathSubTab('calc')">➕ Luyện Tính 3 Số</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ========================================================
@@ -853,16 +911,16 @@
          ======================================================== -->
     <section id="ethicsContainer" style="display: none;">
       <div class="ethics-banner-box">
-        <div class="dino-badge">🌱 ĐẠO ĐỨC &amp; GIÁO DỤC CÔNG DÂN • BÉ NGOAN VĂN MINH 🇻🇳🇯🇵</div>
-        <h2 class="dino-banner-title">Vườn Ươm Bé Ngoan &amp; Công Dân Nhí Bảo Long</h2>
-        <p class="dino-banner-desc">Học cách lễ phép chào hỏi, trung thực nhận lỗi, yêu thương ba mẹ bạn bè, tuân thủ Đèn Giao Thông và phân loại rác bảo vệ Trái Đất!</p>
+        <div class="dino-badge">🌱 ĐẠO ĐỨC &amp; HĐTN 2026 (KNTT • TT 17/2025) &amp; MEXT 道徳 🇻🇳🇯🇵</div>
+        <h2 class="dino-banner-title">Vườn Ươm Bé Ngoan &amp; Công Dân Số Bảo Long</h2>
+        <p class="dino-banner-desc">Học lễ phép chào hỏi, trung thực, an toàn không gian số &amp; quy tắc 20-20-20 bảo vệ mắt, tuân thủ Đèn Giao Thông và Sống Xanh bảo vệ Trái Đất!</p>
         <div class="math-session-badge" id="ethicsSessionStars">⭐ Điểm Bé Ngoan: 0</div>
       </div>
 
       <!-- 4 Chế độ Đạo Đức & GDCD -->
       <div class="ethics-subnav">
         <button type="button" class="game-tab-btn active" id="ethicsTabLessons" onclick="switchEthicsSubTab('lessons')">
-          <span>💝</span><span id="ethicsTabLessonsLabel">12 Thói Quen Đẹp</span>
+          <span>💝</span><span id="ethicsTabLessonsLabel">13 Thói Quen Đẹp</span>
         </button>
         <button type="button" class="game-tab-btn" id="ethicsTabSituations" onclick="switchEthicsSubTab('situations')">
           <span>🎭</span><span>Xử Lý Tình Huống</span>
@@ -879,11 +937,11 @@
       <div class="ethics-sub-pane" id="ethicsPaneLessons">
         <div class="section-header-flex" style="margin-bottom: 14px;">
           <div>
-            <h3 class="section-blue-title" style="color: #0f766e;"><span>💝</span> <span id="ethicsLessonsHeading">12 Bài Học Bé Ngoan Lớp 1 (Chạm thẻ để nghe!)</span></h3>
-            <p class="section-sub-desc" style="margin-bottom: 0;">Mỗi thói quen đẹp giúp Bảo Long trở thành cậu bé tự tin, nhân ái và được mọi người yêu quý.</p>
+            <h3 class="section-blue-title" style="color: #0f766e;"><span>💝</span> <span id="ethicsLessonsHeading">13 Bài Học Bé Ngoan &amp; Công Dân Số 2026 (Chạm để nghe!)</span></h3>
+            <p class="section-sub-desc" style="margin-bottom: 0;">Mỗi thói quen đẹp giúp Bảo Long trở thành cậu bé tự tin, nhân ái và an toàn trên không gian số.</p>
           </div>
           <button type="button" class="tool-chip tool-chip-listen" id="btnAutoPlayEthics">
-            <span>🎧</span> Nghe cả 12 bài
+            <span>🎧</span> Nghe cả 13 bài
           </button>
         </div>
         <div class="ethics-lessons-grid" id="ethicsLessonsGrid"></div>
@@ -1172,9 +1230,9 @@
          ======================================================== -->
     <section id="japaneseContainer" style="display: none;">
       <div class="ja-banner-box">
-        <div class="dino-badge" style="background: #e11d48; color: #fff;">🇯🇵 TIẾNG NHẬT LỚP 1 (MEXT 小学1年生) • QUỐC NGỮ NHẬT BẢN</div>
+        <div class="dino-badge" style="background: #e11d48; color: #fff;">🇯🇵 TIẾNG NHẬT LỚP 1 • MEXT 令和6年度改訂 (2024–2027) 小学1年生</div>
         <h2 class="dino-banner-title">Ngôi Trường Tiếng Nhật Của Bảo Long (小学1年生)</h2>
-        <p class="dino-banner-desc">Trọn bộ lớp 1 Nhật Bản cho Bảo Long: 46+25 chữ Hiragana, 46 chữ Katakana (đọc tên Khủng Long!), 80 chữ Kanji chuẩn Bộ GD Nhật, 8 chủ đề Từ vựng, 20 Truyện đọc 小1, Tập viết ô vuông Masume và Đố vui giọng Nam/Nữ chuẩn!</p>
+        <p class="dino-banner-desc">Chuẩn Quốc ngữ 小1 (光村図書 令和6年度): 71 Hiragana, 46+35 Katakana, 80 Kanji có nét viết Masume, 8 chủ đề Từ vựng + Trợ từ (は・を・へ) &amp; văn giải thích (くちばし・ものの なまえ) và 20 Truyện đọc 小1!</p>
         <div class="math-session-badge" id="jaSessionStars">⭐ Điểm Tiếng Nhật: 0</div>
       </div>
 
@@ -1263,6 +1321,7 @@
           </button>
         </div>
         <div class="cards-grid" id="jaVocabGrid"></div>
+        <div id="jaMextSkillsHost"></div>
       </div>
 
       <!-- PANE 5: ĐỌC TRUYỆN QUỐC NGỮ NHẬT LỚP 1 (小1 国語) -->
@@ -1372,15 +1431,15 @@
          ======================================================== -->
     <section id="scienceContainer" style="display: none;">
       <div class="science-banner-box">
-        <div class="dino-badge" style="background: #059669; color: #fff;">🌿 TỰ NHIÊN &amp; XÃ HỘI (VN) • SEIKATSUKA 生活科 (JP)</div>
-        <h2 class="dino-banner-title" style="color: #065f46;">Vườn Khoa Học &amp; Đời Sống Quanh Bảo Long</h2>
-        <p class="dino-banner-desc">Khám phá Gia đình, Trường lớp, Nghề nghiệp, 5 Giác quan, 4 Mùa Xuân Hạ Thu Đông và tự tay trồng hoa Bìm Bìm Nhật Bản (あさがお)!</p>
+        <div class="dino-badge" style="background: #059669; color: #fff;">🌿 TỰ NHIÊN &amp; XÃ HỘI (CT GDPT 2018 • KNTT 2026) • SEIKATSUKA 生活科</div>
+        <h2 class="dino-banner-title" style="color: #065f46;">Tự Nhiên, Xã Hội &amp; Hoạt Động Trải Nghiệm</h2>
+        <p class="dino-banner-desc">7 Chủ đề chuẩn KNTT 2026 &amp; Thông tư 17/2025: Gia đình, Trường lớp, Cộng đồng, Sinh vật, 5 Giác quan, Thời tiết 4 mùa, Trải nghiệm góc học tập &amp; Trồng hoa Bìm Bìm (あさがお)!</p>
         <div class="math-session-badge" id="scienceSessionStars">⭐ Điểm Khám Phá Khoa Học: 0</div>
       </div>
 
       <div class="lang-subnav">
         <button type="button" class="game-tab-btn active" id="scienceTabTopics" onclick="switchScienceSubTab('topics')">
-          <span>🌱</span><span>6 Chủ Đề Lớp 1</span>
+          <span>🌱</span><span>7 Chủ Đề Lớp 1</span>
         </button>
         <button type="button" class="game-tab-btn" id="scienceTabLab" onclick="switchScienceSubTab('lab')">
           <span>🌺</span><span>Trồng Asagao &amp; 5 Giác Quan</span>
@@ -1969,10 +2028,10 @@
     <!-- KHU VỰC GIỚI THIỆU WEBSITE CHO NGƯỜI LẦN ĐẦU TRUY CẬP -->
     <section id="aboutContainer" style="display: none;">
       <div class="about-hero-card">
-        <div class="about-badge">🦖 HỆ THỐNG HỌC TẬP SONG NGỮ LỚP 1 • MIỄN PHÍ &amp; OFFLINE 100%</div>
+        <div class="about-badge">🦖 CHUẨN CHƯƠNG TRÌNH MỚI NHẤT 2026 • VIỆT NAM KNTT &amp; NHẬT BẢN MEXT 小1</div>
         <h2 class="about-title">Chào mừng đến với Bảo Long Thám Hiểm Việt – Nhật!</h2>
         <p class="about-desc">
-          Đây là <strong>ngôi trường học tập &amp; vui chơi tương tác toàn diện dành cho trẻ 6 tuổi (Lớp 1)</strong>, kết hợp song song chương trình Tiểu học Việt Nam (CT GDPT 2018) và Tiểu học Nhật Bản (MEXT 小学1年生). Toàn bộ hình ảnh minh họa, truyện hoạt họa 60fps và hơn <strong>2.452 cặp âm thanh giọng Nữ &amp; Nam tự nhiên</strong> chạy trực tiếp trên trình duyệt — không quảng cáo, không cần tài khoản và hoạt động ngay cả khi mất mạng!
+          Đây là <strong>ngôi trường học tập &amp; vui chơi tương tác toàn diện dành cho học sinh Lớp 1 (2026)</strong>, cập nhật sát <strong>CT GDPT 2018 Việt Nam (QĐ 3588/QĐ-BGDĐT bộ SGK thống nhất Kết nối tri thức với cuộc sống 2026–2027 &amp; Thông tư 17/2025/TT-BGDĐT)</strong> song song với <strong>MEXT 小学1年生 Nhật Bản (hiệu lực 令和8年度 / 2026 cùng SGK cải cách 令和6年度 光村図書 &amp; 東京書籍)</strong>. Toàn bộ tranh vẽ, truyện hoạt họa 60fps và <strong>2.508+ cặp âm thanh giọng Nữ &amp; Nam tự nhiên</strong> hoạt động 100% offline!
         </p>
         <div class="about-cta-row">
           <button type="button" class="challenge-btn" onclick="switchMode('vocab')">📖 Bắt đầu học Tiếng Việt</button>
@@ -1988,18 +2047,18 @@
         <div class="about-features-grid">
           <button type="button" class="about-feature-card" onclick="switchMode('vocab')">
             <div class="about-fc-icon">🇻🇳</div>
-            <div class="about-fc-title">Tiếng Việt Lớp 1 Trọn Năm</div>
-            <p class="about-fc-desc">29 chữ cái, 11 phụ âm ghép, 6 thanh điệu, 6 quy tắc chính tả, 12 bài từ mới, 12 bài đánh vần kèm 36 câu giải mã, 6 truyện đọc hiểu &amp; bảng tập viết 4 ô ly.</p>
+            <div class="about-fc-title">Tiếng Việt KNTT 2026 Trọn Năm</div>
+            <p class="about-fc-desc">29 chữ cái, 11 phụ âm ghép, 6 thanh điệu, 8 quy tắc chính tả (gồm i/y &amp; viết hoa), tư thế ngồi viết 3 ngón, 12 bài từ mới–đánh vần, 36 câu giải mã, 6 truyện đọc &amp; tập viết 4 ô ly.</p>
           </button>
           <button type="button" class="about-feature-card" onclick="switchMode('japanese')">
             <div class="about-fc-icon">🇯🇵</div>
-            <div class="about-fc-title">Tiếng Nhật 小1 (MEXT)</div>
-            <p class="about-fc-desc">71 Hiragana, 46 Katakana (+ 25 đục &amp; 10 âm ghép), 80 Kanji có hoạt họa thứ tự nét chuẩn MEXT trên ô Masume, 8 chủ đề từ vựng, 20 Truyện Đọc 小1 &amp; Đố vui Nhật.</p>
+            <div class="about-fc-title">Tiếng Nhật 小1 (令和6年度)</div>
+            <p class="about-fc-desc">71 Hiragana, 46+35 Katakana, 80 Kanji có hoạt họa nét chuẩn MEXT, 8 chủ đề từ vựng + trợ từ (は・を・へ), mẫu văn hỏi–đáp (くちばし・つぼみ), phân loại từ (ものの なまえ) &amp; 20 Truyện đọc 小1.</p>
           </button>
           <button type="button" class="about-feature-card" onclick="switchMode('math')">
             <div class="about-fc-icon">🧮</div>
-            <div class="about-fc-title">Toán, Khoa Học &amp; Đạo Đức</div>
-            <p class="about-fc-desc">Toán 0–100 song ngữ Việt–Nhật, Sakura tách gộp, đồng hồ, thước cm, hình 2D/3D; Tự nhiên trồng Asagao &amp; Thí nghiệm Nổi/Chìm; Đạo Đức 12 bài học, đèn GT &amp; Sống Xanh.</p>
+            <div class="about-fc-title">Toán, TN&amp;XH &amp; Đạo Đức 2026</div>
+            <p class="about-fc-desc">Toán 0–100, Tính 3 số (MEXT), Toán lời văn &amp; Vị trí (なんばんめ), đồng hồ/thước cm/hình 2D–3D; Tự nhiên &amp; Xã hội 7 chủ đề + trồng Asagao; Đạo Đức 13 bài (gồm Công dân số 20-20-20) &amp; Sống Xanh.</p>
           </button>
           <button type="button" class="about-feature-card" onclick="switchMode('arts_pe')">
             <div class="about-fc-icon">🎨</div>
@@ -2083,6 +2142,7 @@
 
       <!-- Khung vẽ Canvas 4 ô ly cho bé tập đồ nét chữ -->
       <div class="canvas-container" id="canvasDrawingBox">
+        <div class="vn-posture-pill">📏 Ngồi thẳng lưng • Mắt cách vở 25–30 cm • Cầm bút bằng 3 ngón tay</div>
         <p style="font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 6px;">Bảo Long dùng ngón tay hoặc chuột để tô theo nét mờ trên bảng ô ly nhé:</p>
         <canvas id="drawingCanvas"></canvas>
         <div class="canvas-controls">
@@ -2261,25 +2321,25 @@
   <canvas id="confettiCanvas"></canvas>
 
   <!-- Scripts -->
-  <script defer src="data.js?v=20261129v22"></script>
-  <script defer src="speech.js?v=20261129v22"></script>
-  <script defer src="math.js?v=20261129v22"></script>
-  <script defer src="ethics.js?v=20261129v22"></script>
-  <script defer src="english.js?v=20261129v22"></script>
-  <script defer src="japanese.js?v=20261129v22"></script>
-  <script defer src="science_life.js?v=20261129v22"></script>
-  <script defer src="arts_pe.js?v=20261129v22"></script>
-  <script defer src="arcade.js?v=20261129v22"></script>
-  <script defer src="dragons.js?v=20261129v22"></script>
-  <script defer src="learning_plus.js?v=20261129v22"></script>
-  <script defer src="dino_dragon_games.js?v=20261129v22"></script>
-  <script defer src="story_scenes.js?v=20261129v22"></script>
-  <script defer src="living_media.js?v=20261129v22"></script>
-  <script defer src="app.js?v=20261129v22"></script>
+  <script defer src="data.js?v=20261129v23"></script>
+  <script defer src="speech.js?v=20261129v23"></script>
+  <script defer src="math.js?v=20261129v23"></script>
+  <script defer src="ethics.js?v=20261129v23"></script>
+  <script defer src="english.js?v=20261129v23"></script>
+  <script defer src="japanese.js?v=20261129v23"></script>
+  <script defer src="science_life.js?v=20261129v23"></script>
+  <script defer src="arts_pe.js?v=20261129v23"></script>
+  <script defer src="arcade.js?v=20261129v23"></script>
+  <script defer src="dragons.js?v=20261129v23"></script>
+  <script defer src="learning_plus.js?v=20261129v23"></script>
+  <script defer src="dino_dragon_games.js?v=20261129v23"></script>
+  <script defer src="story_scenes.js?v=20261129v23"></script>
+  <script defer src="living_media.js?v=20261129v23"></script>
+  <script defer src="app.js?v=20261129v23"></script>
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261129v22').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=20261129v23').catch(() => {});
       });
     }
   </script>

@@ -241,7 +241,7 @@ def extract_explicit_audio_keys():
     CLOSED_PFX = (
         "oq_", "ort_", "sc_", "ethics_", "art_", "arcade_", "cheer_",
         "story_vn_", "decod_", "mp_tone_", "dquiz", "vquiz_", "drquiz_", "tone_",
-        "ja_st", "ja_story_"
+        "ja_st", "ja_story_", "ja_mext_"
     )
     no_sw = re.sub(r"\.startsWith\([^)]+\)", "", all_js)
     for s in re.findall(r"""["']([a-zA-Z0-9_À-ỹ-]+)["']""", no_sw):
@@ -350,7 +350,7 @@ def extract_explicit_audio_keys():
         used.add(f"math_cm_{cm}")
     for cm in range(1, 13):
         used.add(f"math_cm_opt_{cm}")
-    for lit in re.findall(r"'(math_(?:op|q|cmp|shape|solid|eq|blank|and)[^']*)'", math_js):
+    for lit in re.findall(r"'(math_(?:op|q|cmp|shape|solid|eq|blank|and|pos|wp)[^']*)'", math_js):
         used.add(lit)
 
     # Ethics dynamic keys

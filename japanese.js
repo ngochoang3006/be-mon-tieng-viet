@@ -4022,6 +4022,91 @@ function renderJaVocabTab() {
       nextJaWord();
     };
   }
+  renderJaMext2026Skills();
+}
+
+const JA_MEXT_2026_SKILLS_DATA = [
+  {
+    id: 'ja_mext_1', group: 'Trợ từ は (wa)', ja: 'ぼくは １ねんせいです。', romaji: 'Boku wa ichinensei desu.',
+    vi: 'Tớ là học sinh lớp 1 (Chữ は đọc là wa khi làm trợ từ chủ đề!).', audioKey: 'ja_mext_1'
+  },
+  {
+    id: 'ja_mext_2', group: 'Trợ từ を (o)', ja: 'ほんを よみます。', romaji: 'Hon o yomimasu.',
+    vi: 'Đọc quyển sách (Chữ を nối hành động với đồ vật!).', audioKey: 'ja_mext_2'
+  },
+  {
+    id: 'ja_mext_3', group: 'Trợ từ へ (e)', ja: 'がっこうへ いきます。', romaji: 'Gakkou e ikimasu.',
+    vi: 'Đi tới trường học (Chữ へ đọc là e chỉ hướng đi đến!).', audioKey: 'ja_mext_3'
+  },
+  {
+    id: 'ja_mext_4', group: 'Hỏi–Đáp (くちばし)', ja: 'これは なんでしょう。きつつきの くちばしです。', romaji: 'Kore wa nan deshou. Kitsutsuki no kuchibashi desu.',
+    vi: 'Đây là gì? Là mỏ chim gõ kiến (Mẫu văn hỏi–đáp bài くちばし 小1!).', audioKey: 'ja_mext_4'
+  },
+  {
+    id: 'ja_mext_5', group: 'Giải thích (くちばし)', ja: 'きつつきは かたい きに あなを あけます。', romaji: 'Kitsutsuki wa katai ki ni ana o akemasu.',
+    vi: 'Chim gõ kiến đục lỗ trên thân cây cứng (Giải thích công dụng trong SGK 光村図書!).', audioKey: 'ja_mext_5'
+  },
+  {
+    id: 'ja_mext_6', group: 'Quan sát (つぼみ)', ja: 'あさがおの つぼみは くるくる まいて います。', romaji: 'Asagao no tsubomi wa kurukuru maite imasu.',
+    vi: 'Nụ hoa bìm bìm cuộn tròn xoắn ốc trước khi bung nở (Bài つぼみ!).', audioKey: 'ja_mext_6'
+  },
+  {
+    id: 'ja_mext_7', group: 'Nhóm tên (ものの なまえ)', ja: 'りんご・みかん・いちごは くだものです。', romaji: 'Ringo, mikan, ichigo wa kudamono desu.',
+    vi: 'Táo, cam, dâu tây thuộc nhóm Trái cây (くだもの — Phân loại danh từ HK2!).', audioKey: 'ja_mext_7'
+  },
+  {
+    id: 'ja_mext_8', group: 'Nhóm tên (ものの なまえ)', ja: 'たい・まぐろ・さけは さかなです。', romaji: 'Tai, maguro, sake wa sakana desu.',
+    vi: 'Cá tráp, cá ngừ, cá hồi thuộc nhóm Cá (さかな — Cửa hàng cá bài ものの なまえ!).', audioKey: 'ja_mext_8'
+  },
+  {
+    id: 'ja_mext_9', group: 'Nhóm tên (ものの なまえ)', ja: 'えんぴつ・けしゴム・ノートは ぶんぼうぐです。', romaji: 'Enpitsu, keshigomu, nooto wa bunbougu desu.',
+    vi: 'Bút chì, cục tẩy, vở thuộc nhóm Đồ dùng học tập (ぶんぼうぐ!).', audioKey: 'ja_mext_9'
+  }
+];
+
+function renderJaMext2026Skills() {
+  const host = document.getElementById('jaMextSkillsHost');
+  if (!host) return;
+  host.innerHTML = `
+    <div class="alpha-section-card" style="margin-top: 20px; border-color: #fda4af; border-bottom-color: #e11d48;">
+      <div class="section-header-flex" style="margin-bottom: 10px;">
+        <div>
+          <h3 class="section-blue-title" style="color: #be123c; margin: 0;">
+            <span>📘</span> Kỹ Năng Quốc Ngữ 小1 Mới Nhất (令和6年度 光村図書 2024–2027)
+          </h3>
+          <p class="section-sub-desc" style="margin: 4px 0 0 0;">Chạm từng thẻ để nghe 3 trợ từ vàng (は・を・へ), mẫu văn Hỏi–Đáp (くちばし・つぼみ) và Phân loại danh từ (ものの なまえ)!</p>
+        </div>
+      </div>
+      <div class="ja-mext-skills-grid" id="jaMextSkillsGrid"></div>
+    </div>
+  `;
+  const grid = document.getElementById('jaMextSkillsGrid');
+  if (!grid) return;
+  JA_MEXT_2026_SKILLS_DATA.forEach(item => {
+    const learned = typeof explorerState !== 'undefined' && explorerState.learnedIds?.includes(item.id);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `ja-mext-skill-card ${learned ? 'is-learned' : ''}`;
+    card.innerHTML = `
+      <div class="ja-mext-badge">${item.group} ${learned ? '⭐' : ''}</div>
+      <div class="ja-mext-jp">${item.ja}</div>
+      <div class="ja-mext-romaji">${item.romaji}</div>
+      <div class="ja-mext-vi">${item.vi}</div>
+    `;
+    card.onclick = () => {
+      stopJaAutoPlay();
+      window.soundMgr.playPop();
+      window.soundMgr.playAudioFile(item.audioKey, null, item.ja);
+      addJaScore(2);
+      if (typeof markWordLearned === 'function' && markWordLearned(item.id)) {
+        card.classList.add('is-learned');
+        const b = card.querySelector('.ja-mext-badge');
+        if (b && !b.innerText.includes('⭐')) b.innerText += ' ⭐';
+      }
+      if (typeof showToast === 'function') showToast(`🇯🇵 ${item.ja}`);
+    };
+    grid.appendChild(card);
+  });
 }
 
 // ========================================================

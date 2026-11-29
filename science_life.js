@@ -1,5 +1,5 @@
 // ========================================================
-// MÔN TỰ NHIÊN & XÃ HỘI (VN GDPT 2018) + SEIKATSUKA / 生活科 (JP MEXT)
+// MÔN TỰ NHIÊN & XÃ HỘI (CT GDPT 2018 • KNTT 2026 & TT 17/2025) + SEIKATSUKA / 生活科 (JP MEXT)
 // Dành cho Bảo Long 6 tuổi (Chạm nghe toàn phần, không cần biết đọc trước)
 // ========================================================
 
@@ -74,6 +74,18 @@ const SCIENCE_TOPICS_DATA = [
       { id: 'sc_card_22', icon: '🌙', title: 'Mặt Trăng & Vì Sao', ja: 'おつきさま・ほし', desc: 'Ban đêm Mặt Trăng tròn hoặc khuyết tỏa sáng dịu dàng cùng hàng ngàn ngôi sao.' },
       { id: 'sc_card_23', icon: '🌸', title: '4 Mùa Xuân Hạ Thu Đông', ja: 'はる・なつ・あき・ふゆ', desc: 'Xuân hoa đào nở, Hạ nắng biển xanh, Thu lá phong đỏ, Đông tuyết trắng và áo ấm.' },
       { id: 'sc_card_24', icon: '🌍', title: 'Tiết kiệm nước & Trồng cây', ja: 'みどりをふやそう', desc: 'Khóa vòi nước sau khi dùng, tắt đèn khi ra khỏi phòng giúp Trái Đất luôn xanh tươi!' }
+    ]
+  },
+  {
+    id: 'experience_life',
+    image: 'images/science/sc_topic_2.jpg',
+    badge: '🌟 Chủ đề 7: Trải Nghiệm 2026',
+    title: 'Hoạt Động Trải Nghiệm & Quê Hương Văn Minh',
+    cards: [
+      { id: 'sc_card_25', icon: '🗂️', title: 'Sắp xếp góc học tập', ja: 'せいりせいとん', desc: 'Bàn học gọn gàng, đèn đặt bên trái tránh sấp bóng và xếp sách vở ngăn nắp theo môn.' },
+      { id: 'sc_card_26', icon: '☔', title: 'Ứng phó mưa bão, nắng nóng', ja: 'てんきとあんぜん', desc: 'Mưa giông sấm sét không trú dưới cây to; nắng gắt đội mũ và uống nước đầy đủ.' },
+      { id: 'sc_card_27', icon: '🏛️', title: 'Quê hương & Địa phương mới', ja: 'ちいき・ふるさと', desc: 'Yêu quý quê hương theo địa giới hành chính mới 2025–2026, giữ khu phố xanh sạch đẹp.' },
+      { id: 'sc_card_28', icon: '🪁', title: 'Trò chơi dân gian Việt–Nhật', ja: 'むかしあそび', desc: 'Khám phá kéo co, ô ăn quan Việt Nam và Kendama, Koma quay trong môn 生活科 Nhật.' }
     ]
   }
 ];
@@ -166,6 +178,18 @@ const SCIENCE_QUIZ_DATA = [
     { key: 'sc_opt_under_tree', icon: '🌳', text: 'Đứng dưới cây to' },
     { key: 'sc_opt_fly_kite', icon: '🪁', text: 'Chạy ra thả diều' },
     { key: 'sc_opt_swim_pond', icon: '🏊', text: 'Bơi ngoài ao hồ' }
+  ]},
+  { id: 'sc_q13', q: 'Trong góc học tập Lớp 1, khi bé viết bằng tay phải thì nên đặt đèn bàn ở bên nào?', ans: 'Bên tay trái để khỏi sấp bóng', opts: [
+    { key: 'sc_opt_lamp_left', icon: '💡', text: 'Bên tay trái để khỏi sấp bóng' },
+    { key: 'sc_opt_lamp_under', icon: '🪑', text: 'Đặt dưới gầm bàn tối om' },
+    { key: 'sc_opt_lamp_back', icon: '🙈', text: 'Đặt sau lưng che ánh sáng' },
+    { key: 'sc_opt_lamp_off', icon: '🌑', text: 'Tắt đèn đọc trong bóng tối' }
+  ]},
+  { id: 'sc_q14', q: 'Hoạt động nào là trò chơi dân gian bổ ích trong Hoạt động trải nghiệm Việt – Nhật (生活科)?', ans: 'Ô ăn quan và Kendama', opts: [
+    { key: 'sc_opt_folk_game', icon: '🪁', text: 'Ô ăn quan và Kendama' },
+    { key: 'sc_opt_play_outlet', icon: '🔌', text: 'Chọc que vào ổ điện' },
+    { key: 'sc_opt_push_stair', icon: '🏃', text: 'Xô đẩy trên cầu thang' },
+    { key: 'sc_opt_litter_yard', icon: '🗑️', text: 'Vứt rác ra sân trường' }
   ]}
 ];
 
@@ -565,11 +589,11 @@ function loadScienceQuizQuestion() {
     window.soundMgr.playVictory();
     window.soundMgr.playAudioFile('cheer_vn_win', null, 'Hoan hô Bảo Long siêu giỏi!');
     window.markDailyStep?.('play');
-    if (typeof awardStars === 'function') awardStars(15, 'Nhà Thám Hiểm Khoa Học & Đời Sống!');
+    if (typeof awardStars === 'function') awardStars(15, 'Nhà Thám Hiểm Tự Nhiên & Xã Hội!');
     document.getElementById('scienceQuizPlayStage').style.display = 'none';
     document.getElementById('scienceQuizVictoryStage').style.display = 'block';
     document.getElementById('scienceQuizVictoryScore').innerText =
-      `Bảo Long hoàn thành 8 câu Tự nhiên & Đời sống đạt ${scienceQuizScore} điểm (+15 ⭐)!`;
+      `Bảo Long hoàn thành 8 câu Tự nhiên & Xã hội đạt ${scienceQuizScore} điểm (+15 ⭐)!`;
     return;
   }
 

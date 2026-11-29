@@ -1,8 +1,7 @@
 // ========================================================
-// BỘ MÔN ĐẠO ĐỨC & GIÁO DỤC CÔNG DÂN LỚP 1 CHO BÉ BẢO LONG (6 TUỔI)
-// Chuẩn chương trình Lớp 1 Việt Nam kết hợp nếp sống văn minh Việt - Nhật
-// Gồm 4 phần: 12 Bài học thói quen đẹp, 12 Tình huống nhập vai (8 câu/lượt),
-// Game Nên/Không Nên (16 câu, 10 câu/lượt), Đèn Giao Thông & Phân Loại Rác (10 món, 8 món/lượt)
+// BỘ MÔN ĐẠO ĐỨC & HĐTN LỚP 1 (CT GDPT 2018 • KNTT 2026 & TT 17/2025) + MEXT 道徳
+// Gồm 4 phần: 13 Bài học thói quen đẹp (gồm Công dân số & 20-20-20), 13 Tình huống nhập vai (8 câu/lượt),
+// Game Nên/Không Nên (18 câu, 10 câu/lượt), Đèn Giao Thông & Phân Loại Rác (10 món, 8 món/lượt)
 // ========================================================
 
 const ETHICS_LESSONS_DATA = [
@@ -137,6 +136,17 @@ const ETHICS_LESSONS_DATA = [
     summary: 'Ăn hết cơm trong bát không bỏ thừa, luôn nói Itadakimasu / Con mời ba mẹ và khóa vòi nước sau khi dùng.',
     practice: 'Lấy lượng cơm thức ăn vừa đủ ăn hết sạch sẽ mỗi bữa.',
     audioKey: 'ethics_lesson_12'
+  },
+  {
+    id: 'eth_13',
+    image: 'images/ethics/eth_10.svg',
+    badge: '💻 CÔNG DÂN SỐ 2026',
+    title: 'An toàn trên mạng & Quy tắc 20-20-20 bảo vệ mắt',
+    icon: '📱',
+    ja: 'デジタルあんぜん・めをまもる',
+    summary: 'Chỉ xem màn hình khi ba mẹ cho phép, không bấm vào bảng quảng cáo lạ và nhớ nhìn xa 20 giây sau mỗi 20 phút.',
+    practice: 'Mỗi 20 phút học trên màn hình, nhìn ra cây xanh ngoài cửa sổ 20 giây!',
+    audioKey: 'ethics_lesson_13'
   }
 ];
 
@@ -284,6 +294,18 @@ const ETHICS_SITUATIONS_DATA = [
       { text: 'Đưa cho cô giáo chủ nhiệm để tìm trả lại cho bạn bị mất', isGood: true, feedback: 'Trái tim thật thà trung thực quá! Bạn mất đồ chắc sẽ vui lắm!' },
       { text: 'Giấu nhanh vào túi quần mang về nhà làm của riêng mình', isGood: false, feedback: 'Nhặt được của rơi trả lại người mất mới là bé ngoan trung thực nhé!' }
     ]
+  },
+  {
+    id: 'sit13',
+    image: 'images/ethics/eth_10.svg',
+    badge: '📱 An toàn không gian số 2026',
+    audioKey: 'ethics_sit_13',
+    icon: '💻',
+    question: 'Đang học trên máy tính bảng thì hiện ra bảng lạ bảo bấm vào để nhận quà miễn phí. Bảo Long làm gì?',
+    options: [
+      { text: 'Không tự bấm vào bảng lạ mà gọi ba mẹ kiểm tra giúp ngay', isGood: true, feedback: 'Chuẩn công dân số nhí! Không bấm link lạ giúp bảo vệ máy và gia đình an toàn!' },
+      { text: 'Tò mò bấm ngay vào nút nhận quà nhấp nháy', isGood: false, feedback: 'Cẩn thận nhé! Bảng lạ có thể không an toàn, hãy luôn hỏi ba mẹ trước!' }
+    ]
   }
 ];
 
@@ -303,7 +325,9 @@ const ETHICS_TF_DATA = [
   { id: 'tf13', icon: '🍚', text: 'Ăn hết thức ăn trong bát và không kén chọn bỏ mứa', shouldDo: true, reason: 'Quý trọng công sức của ba mẹ và bác nông dân!', audioKey: 'ethics_tf_13' },
   { id: 'tf14', icon: '🔌', text: 'Cầm kéo sắt hoặc que chọc vào lỗ ổ cắm điện', shouldDo: false, reason: 'Vô cùng nguy hiểm! Tuyệt đối không nghịch ổ điện!', audioKey: 'ethics_tf_14' },
   { id: 'tf15', icon: '👂', text: 'Giơ tay xin phép cô giáo rồi mới phát biểu trong lớp', shouldDo: true, reason: 'Giữ nề nếp trật tự lắng nghe khi cô và bạn nói.', audioKey: 'ethics_tf_15' },
-  { id: 'tf16', icon: '🐕', text: 'Chọc phá kéo đuôi con chó hoặc con mèo lạ ngoài đường', shouldDo: false, reason: 'Con vật hoảng sợ có thể cắn gây thương tích nguy hiểm!', audioKey: 'ethics_tf_16' }
+  { id: 'tf16', icon: '🐕', text: 'Chọc phá kéo đuôi con chó hoặc con mèo lạ ngoài đường', shouldDo: false, reason: 'Con vật hoảng sợ có thể cắn gây thương tích nguy hiểm!', audioKey: 'ethics_tf_16' },
+  { id: 'tf17', icon: '👀', text: 'Thực hành quy tắc 20-20-20: xem màn hình 20 phút thì nghỉ nhìn xa bảo vệ mắt', shouldDo: true, reason: 'Giúp đôi mắt Bảo Long luôn sáng khỏe không bị mỏi hay cận thị!', audioKey: 'ethics_tf_17' },
+  { id: 'tf18', icon: '📱', text: 'Tự ý bấm vào quảng cáo lạ hoặc nhắn tin cho người chưa quen trên mạng', shouldDo: false, reason: 'Bé lớp 1 luôn cần ba mẹ hướng dẫn khi dùng thiết bị kết nối mạng!', audioKey: 'ethics_tf_18' }
 ];
 
 const ECO_TRASH_ITEMS = [

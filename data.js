@@ -1,4 +1,4 @@
-// Dữ liệu học tiếng Việt cho Bé Bảo Long (6 tuổi - sống tại Nhật Bản)
+// Dữ liệu học Tiếng Việt Lớp 1 (CT GDPT 2018 • Bộ SGK Thống Nhất KNTT 2026–2027) cho Bé Bảo Long
 // Chuẩn hóa phát âm và đánh vần ngữ âm tiếng Việt chuẩn: BỜ A BA, ĐỜ A ĐA, CỜ A CA, CA E KÉ...
 // Kho từ vựng 8 bài + 11 Phụ âm ghép + 5 bài Tập Đánh Vần + Thế giới Khủng Long & Xe Cộ ảnh thật + 7 Minigames
 
@@ -1054,7 +1054,9 @@ const ORTHOGRAPHY_RULES_DATA = [
   { id: 'ort_ngngh', pair: 'NG / NGH', title: 'Chữ NGH chỉ đi với i, e, ê', rule: 'NGH gồm 3 chữ cái đi với E, Ê, I (nghe, nghé, nghỉ). NG đi với âm còn lại (ngựa, ngủ)!', example: '👂 nghe, 🐃 nghé  |  🐴 ngựa, 😴 ngủ', audioKey: 'ort_ngngh' },
   { id: 'ort_sx', pair: 'S / X', title: 'Phân biệt S cong lưỡi & X nhẹ', rule: 'S thường gặp ở tên cây cối, con vật, cảnh vật (sâu, sóc, sáo, sen, sông). X thường gặp ở đồ vật, màu sắc, hoạt động (xe, xôi, xanh, xòe)!', example: '📚 sách, 🐛 sâu  |  🚗 xe, 🌿 xanh', audioKey: 'ort_sx' },
   { id: 'ort_chtr', pair: 'CH / TR', title: 'Phân biệt CH & TR cong lưỡi', rule: 'CH hay chỉ đồ dùng, người thân, vật nuôi (chén, chổi, chú, chị, chó). TR hay chỉ thiên nhiên, trường lớp, vị trí (tre, trăng, trời, trường)!', example: '🐶 chó, 🥢 chén  |  🌙 trăng, 🎋 tre', audioKey: 'ort_chtr' },
-  { id: 'ort_ln', pair: 'L / N', title: 'Phân biệt L uốn lưỡi & N âm mũi', rule: 'Phát âm chuẩn từng chữ: L chạm nhẹ vòm trên (lá, lúa, lớp, lịch). N nhẹ mũi (nến, nấm, nai, nước)!', example: '🍃 lá, 🌾 lúa  |  💧 nước, 🦌 nai', audioKey: 'ort_ln' }
+  { id: 'ort_ln', pair: 'L / N', title: 'Phân biệt L uốn lưỡi & N âm mũi', rule: 'Phát âm chuẩn từng chữ: L chạm nhẹ vòm trên (lá, lúa, lớp, lịch). N nhẹ mũi (nến, nấm, nai, nước)!', example: '🍃 lá, 🌾 lúa  |  💧 nước, 🦌 nai', audioKey: 'ort_ln' },
+  { id: 'ort_iy', pair: 'I / Y', title: 'Phân biệt I ngắn và Y dài', rule: 'Sau phụ âm đầu quen thuộc viết I (bi, chị, nghỉ). Viết Y ở đầu tiếng không có phụ âm (y tá, yêu quý) hoặc sau âm đệm U (quyển, thủy, tuyết)!', example: '👩‍⚕️ y tá, ❤️ yêu  |  🔮 bi, 🛌 nghỉ', audioKey: 'ort_iy' },
+  { id: 'ort_hoa', pair: 'A / a', title: 'Quy tắc Viết Hoa Đầu Câu & Tên Riêng', rule: 'Luôn viết HOA chữ cái đầu câu sau dấu chấm và viết hoa tất cả các tiếng trong Tên Riêng người, địa danh (Bảo Long, Hà Nội, Việt Nam, Nhật Bản)!', example: '🧑 Bảo Long  |  🇻🇳 Hà Nội, 🇯🇵 Nhật Bản', audioKey: 'ort_hoa' }
 ];
 
 const ORTHOGRAPHY_QUIZ_DATA = [
@@ -1069,7 +1071,9 @@ const ORTHOGRAPHY_QUIZ_DATA = [
   { id: 'oq9', blankWord: 'mặt ...ăng', target: 'tr', options: ['tr', 'ch'], fullWord: 'mặt trăng', ruleNote: 'Thiên nhiên mặt trăng viết TR!' },
   { id: 'oq10', blankWord: 'con ...ó', target: 'ch', options: ['ch', 'tr'], fullWord: 'con chó', ruleNote: 'Con chó viết bằng chữ CH!' },
   { id: 'oq11', blankWord: 'chiếc ...á', target: 'l', options: ['l', 'n'], fullWord: 'chiếc lá', ruleNote: 'Chiếc lá viết chữ L!' },
-  { id: 'oq12', blankWord: 'cây ...ến', target: 'n', options: ['n', 'l'], fullWord: 'cây nến', ruleNote: 'Cây nến viết chữ N!' }
+  { id: 'oq12', blankWord: 'cây ...ến', target: 'n', options: ['n', 'l'], fullWord: 'cây nến', ruleNote: 'Cây nến viết chữ N!' },
+  { id: 'oq13', blankWord: '... tá', target: 'y', options: ['y', 'i'], fullWord: 'y tá', ruleNote: 'Đầu tiếng y tá đứng một mình viết Y dài!' },
+  { id: 'oq14', blankWord: 'viên b...', target: 'i', options: ['i', 'y'], fullWord: 'viên bi', ruleNote: 'Sau phụ âm B trong viên bi ta viết I ngắn!' }
 ];
 
 // 6 BÀI TẬP ĐỌC & ĐỌC HIỂU HỌC KỲ 2 TIẾNG VIỆT LỚP 1
